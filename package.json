@@ -1,0 +1,20 @@
+{
+  "name": "datainvest",
+  "private": true,
+  "version": "0.1.0",
+  "description": "DataInvest investment platform monorepo",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @datainvest/api start:dev",
+    "dev:web": "pnpm --filter @datainvest/web dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "db:up": "docker compose -f infra/docker-compose.yml up -d",
+    "db:down": "docker compose -f infra/docker-compose.yml down",
+    "dev": "pnpm --filter @datainvest/web dev"
+  }
+}

@@ -1,0 +1,44 @@
+import 'dotenv/config';
+
+function required(name: string, fallback?: string): string {
+  const v = process.env[name] ?? fallback;
+  if (v === undefined || v === '') throw new Error(`Missing environment variable ${name}`);
+  return v;
+}
+
+const appEnv = process.env.APP_ENV ?? 'development';
+
+export const env = {
+  nodeEnv: process.env.NODE_ENV ?? 'development',
+  appEnv, // development | staging | production
+  isProduction: appEnv === 'production',
+  /** Lets developers try money flows before the legal documents exist. Ignored in production. */
+  testMode: process.env.TEST_MODE === '1' && appEnv !== 'production',
+  port: Number(process.env.PORT ?? 4000),
+  databaseUrl: required('DATABASE_URL'),
+  redisUrl: process.env.REDIS_URL ?? 'redis://localhost:6379',
+  jwtAccessSecret: required('JWT_ACCESS_SECRET'),
+  fieldEncryptionKey: required('FIELD_ENCRYPTION_KEY'),
+  hmacKey: required('HMAC_KEY'),
+  smtpHost: process.env.SMTP_HOST ?? 'localhost',
+  smtpPort: Number(process.env.SMTP_PORT ?? 1025),
+  smtpUser: process.env.SMTP_USER,
+  smtpPass: process.env.SMTP_PASS,
+  mailFrom: process.env.MAIL_FROM ?? 'DataInvest <no-reply@datainvest.local>',
+  s3Endpoint: process.env.S3_ENDPOINT,
+  s3Region: process.env.S3_REGION ?? 'ap-southeast-5',
+  s3Bucket: process.env.S3_BUCKET ?? 'datainvest-private',
+  s3AccessKey: process.env.S3_ACCESS_KEY ?? '',
+  s3SecretKey: process.env.S3_SECRET_KEY ?? '',
+  webOrigins: (process.env.WEB_ORIGINS ?? 'http://localhost:3000').split(',').map((s) => s.trim()),
+};
+
+if (env.isProduction) {
+  if (env.jwtAccessSecret.length < 32 || env.hmacKey.length < 32) {
+    throw new Error('Secrets are too short for production');
+  }
+  if (/^0+$/.test(env.fieldEncryptionKey)) throw new Error('Set a real FIELD_ENCRYPTION_KEY for production');
+}
+if (!/^[0-9a-fA-F]{64}$/.test(env.fieldEncryptionKey)) {
+  throw new Error('FIELD_ENCRYPTION_KEY must be 64 hex characters (32 bytes)');
+}

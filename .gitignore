@@ -1,0 +1,13 @@
+node_modules
+dist
+.next
+.expo
+.env
+.env.*
+!.env.example
+*.log
+coverage
+.DS_Store
+uploads
+src/generated
+.dev-db

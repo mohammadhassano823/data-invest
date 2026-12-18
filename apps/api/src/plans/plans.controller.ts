@@ -1,0 +1,42 @@
+import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
+import { ClientIp, CurrentUser, Public, Roles, type AuthUser } from '../common/decorators';
+import { PlanDto, PlanStatusDto, PreviewDto } from './plans.dto';
+import { PlansService } from './plans.service';
+
+@Controller('plans')
+export class PublicPlansController {
+  constructor(private readonly plans: PlansService) {}
+
+  @Public() @Get()
+  list() { return this.plans.publicList(); }
+
+  @Public() @Get(':id')
+  get(@Param('id', ParseUUIDPipe) id: string) { return this.plans.publicGet(id); }
+
+  @Public() @Post(':id/preview') @HttpCode(200)
+  preview(@Param('id', ParseUUIDPipe) id: string, @Body() dto: PreviewDto) { return this.plans.preview(id, dto); }
+}
+
+@Controller('admin/plans')
+@Roles('SUPER_ADMIN')
+export class AdminPlansController {
+  constructor(private readonly plans: PlansService) {}
+
+  @Get() list() { return this.plans.adminList(); }
+  @Get(':id') get(@Param('id', ParseUUIDPipe) id: string) { return this.plans.adminGet(id); }
+
+  @Post()
+  create(@Body() dto: PlanDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.create(dto, u, ip); }
+
+  @Patch(':id/draft')
+  update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: PlanDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.updateDraft(id, dto, u, ip); }
+
+  @Post(':id/publish') @HttpCode(200)
+  publish(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.publish(id, u, ip); }
+
+  @Post(':id/new-version') @HttpCode(200)
+  newVersion(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.newVersion(id, u, ip); }
+
+  @Post(':id/status') @HttpCode(200)
+  status(@Param('id', ParseUUIDPipe) id: string, @Body() dto: PlanStatusDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.setStatus(id, dto.status, dto.reason, u, ip); }
+}

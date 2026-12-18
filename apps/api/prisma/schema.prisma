@@ -1,0 +1,1095 @@
+// DataInvest database schema.
+// Source: "Investment Platform master build requirements" (sections 3-7).
+// Rules enforced at database level (see migrations/_immutable.sql):
+//   - ledger lines, audit log, status history, accepted terms, plan versions are append-only
+//   - account balances can never go below zero
+// All money is Decimal(18,2) in MYR. All calculation is done on the server.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum Role {
+  SUPER_ADMIN
+  AGENT
+  INVESTOR
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  CLOSED
+}
+
+enum OtpPurpose {
+  EMAIL_VERIFY
+  LOGIN
+  PASSWORD_RESET
+  BANK_ACCOUNT
+  WITHDRAWAL
+}
+
+enum LegalDocType {
+  TERMS
+  PRIVACY
+  RISK_DISCLOSURE
+  INVESTOR_AGREEMENT
+}
+
+enum KycStatus {
+  NOT_SUBMITTED
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  RESUBMISSION_REQUIRED
+}
+
+enum KycDocumentType {
+  ID_FRONT
+  ID_BACK
+  SELFIE
+  PROOF_OF_ADDRESS
+}
+
+enum AgentStatus {
+  APPLIED
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum BankAccountStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  DISABLED
+}
+
+enum PlanStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  PAUSED
+  CLOSED
+}
+
+enum ProfitMethod {
+  FIXED_AMOUNT
+  PERCENT_FULL_TERM
+  PERCENT_PER_PERIOD
+}
+
+enum DurationUnit {
+  DAYS
+  MONTHS
+}
+
+enum ProfitPeriod {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum PayoutTiming {
+  DAILY
+  WEEKLY
+  MONTHLY
+  AT_MATURITY
+}
+
+enum StartRule {
+  ON_APPROVAL
+  ON_PAYMENT_VERIFICATION
+  FIXED_DATE
+}
+
+enum PrincipalRule {
+  WITH_LAST_PROFIT
+  SEPARATE
+}
+
+enum InvestmentStatus {
+  PENDING
+  PAYMENT_PENDING
+  UNDER_REVIEW
+  ACTIVE
+  MATURED
+  RETURN_PROCESSING
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum FundingSource {
+  WALLET
+  BANK_TRANSFER
+}
+
+enum ReturnStatus {
+  SCHEDULED
+  DUE
+  ON_HOLD
+  REALIZED
+  APPROVED
+  PAID
+}
+
+enum DepositStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum WithdrawalStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  PROCESSING
+  PAID
+  FAILED
+  REJECTED
+  CANCELLED
+}
+
+enum ProfitSource {
+  BUSINESS_ACTIVITY
+  OWNER_CONTRIBUTION
+}
+
+// Money accounts (section 6)
+enum LedgerAccountType {
+  INVESTOR_MONEY_BANK
+  COMPANY_BANK
+  CAPITAL_IN_BUSINESS
+  INVESTOR_AVAILABLE
+  INVESTOR_RESERVED
+  INVESTOR_INVESTED
+  RETURN_POOL
+  AGENT_PAYABLE
+  COMMISSION_COST
+  FEE_INCOME
+  SHARE_MONEY
+  OWNER_MONEY
+  EXTERNAL // outside bank transfer / business activity / agent bank (the "other side")
+}
+
+enum JournalType {
+  DEPOSIT_APPROVED
+  RESERVE
+  RELEASE
+  INVESTMENT_ACTIVATED
+  PRINCIPAL_SENT_TO_BUSINESS
+  PRINCIPAL_RETURNED_FROM_BUSINESS
+  PROFIT_RECEIVED
+  OWNER_CONTRIBUTION
+  RETURN_PAID
+  PRINCIPAL_RETURNED
+  WITHDRAWAL_PAID
+  FEE_TRANSFER
+  COMMISSION_APPROVED
+  COMMISSION_PAID
+  SHARE_ISSUED
+  DIVIDEND_PAID
+  CORRECTION
+  REVERSAL
+}
+
+enum CommissionStatus {
+  PENDING
+  APPROVED
+  PAID
+  REVERSED
+}
+
+enum ShareOrderStatus {
+  PENDING
+  PAYMENT_PENDING
+  UNDER_REVIEW
+  ALLOTTED
+  REJECTED
+  CANCELLED
+}
+
+enum TicketStatus {
+  OPEN
+  ANSWERED
+  CLOSED
+}
+
+enum NotificationType {
+  SYSTEM
+  KYC
+  DEPOSIT
+  WITHDRAWAL
+  INVESTMENT
+  RETURN
+  COMMISSION
+  SECURITY
+  SUPPORT
+  ANNOUNCEMENT
+}
+
+enum DeliveryChannel {
+  EMAIL
+  PUSH
+}
+
+enum DeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+enum AnnouncementAudience {
+  ALL
+  INVESTORS
+  AGENTS
+}
+
+enum ComplianceDocStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum CapitalDirection {
+  SENT_TO_BUSINESS
+  RECEIVED_FROM_BUSINESS
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  HIDDEN
+}
+
+// ───────────────────────────── Users & access ─────────────────────────────
+
+model User {
+  id                String     @id @default(uuid())
+  email             String     @unique
+  phone             String     @unique
+  passwordHash      String
+  role              Role
+  status            UserStatus @default(ACTIVE)
+  mustChangePassword Boolean    @default(false)
+  emailVerifiedAt   DateTime?
+  failedLogins      Int        @default(0)
+  lockedUntil       DateTime?
+  lastLoginAt       DateTime?
+  closureRequestedAt DateTime?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  investor          Investor?
+  agent             Agent?
+  sessions          Session[]
+  otps              OtpCode[]
+  consents          Consent[]
+  notifications     Notification[]
+  tickets           SupportTicket[]
+  deviceTokens      DeviceToken[]
+  ledgerAccounts    LedgerAccount[]
+
+  @@index([role, status])
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  refreshHash  String   @unique
+  device       String?
+  ipAddress    String?
+  location     String?
+  startedAt    DateTime @default(now())
+  lastActiveAt DateTime @default(now())
+  expiresAt    DateTime
+  revokedAt    DateTime?
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+}
+
+model OtpCode {
+  id         String     @id @default(uuid())
+  userId     String?
+  user       User?      @relation(fields: [userId], references: [id])
+  email      String?
+  purpose    OtpPurpose
+  codeHash   String
+  attempts   Int        @default(0)
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime   @default(now())
+
+  @@index([userId, purpose])
+  @@index([email, purpose])
+  @@index([expiresAt])
+}
+
+model LegalDocument {
+  id          String       @id @default(uuid())
+  type        LegalDocType
+  version     Int
+  title       String
+  text        String
+  status      ContentStatus @default(DRAFT)
+  publishedAt DateTime?
+  createdById String?
+  createdAt   DateTime     @default(now())
+
+  consents    Consent[]
+
+  @@unique([type, version])
+}
+
+model Consent {
+  id          String        @id @default(uuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id])
+  documentId  String
+  document    LegalDocument @relation(fields: [documentId], references: [id])
+  ipAddress   String?
+  acceptedAt  DateTime      @default(now())
+
+  @@unique([userId, documentId])
+}
+
+// ───────────────────────────── People ─────────────────────────────
+
+model Investor {
+  id            String    @id @default(uuid())
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id])
+  fullName      String
+  dateOfBirth   DateTime? @db.Date
+  country       String
+  address       String?
+  kycStatus     KycStatus @default(NOT_SUBMITTED)
+  agentId       String?
+  agent         Agent?    @relation(fields: [agentId], references: [id])
+  referredByCode String?
+  notifyEmail   Boolean   @default(true)
+  notifyPush    Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  kycSubmissions KycSubmission[]
+  bankAccounts   BankAccount[]
+  investments    Investment[]
+  deposits       Deposit[]
+  withdrawals    Withdrawal[]
+  shareOrders    ShareOrder[]
+  shareholdings  Shareholding[]
+  notes          PrivateNote[]
+  agentChanges   AgentChange[]
+
+  @@index([kycStatus])
+  @@index([agentId])
+}
+
+model Agent {
+  id            String      @id @default(uuid())
+  userId        String      @unique
+  user          User        @relation(fields: [userId], references: [id])
+  fullName      String
+  country       String
+  experienceNote String?
+  referralCode  String?     @unique
+  status        AgentStatus @default(APPLIED)
+  approvedAt    DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  investors     Investor[]
+  bankAccounts  BankAccount[]
+  commissions   Commission[]
+  fromChanges   AgentChange[] @relation("fromAgent")
+  toChanges     AgentChange[] @relation("toAgent")
+}
+
+model AgentChange {
+  id           String   @id @default(uuid())
+  investorId   String
+  investor     Investor @relation(fields: [investorId], references: [id])
+  fromAgentId  String?
+  fromAgent    Agent?   @relation("fromAgent", fields: [fromAgentId], references: [id])
+  toAgentId    String?
+  toAgent      Agent?   @relation("toAgent", fields: [toAgentId], references: [id])
+  reason       String
+  changedById  String
+  createdAt    DateTime @default(now())
+}
+
+model PrivateNote {
+  id          String   @id @default(uuid())
+  investorId  String
+  investor    Investor @relation(fields: [investorId], references: [id])
+  note        String
+  createdById String
+  createdAt   DateTime @default(now())
+}
+
+// ───────────────────────────── KYC & bank accounts ─────────────────────────────
+
+model KycSubmission {
+  id             String    @id @default(uuid())
+  investorId     String
+  investor       Investor  @relation(fields: [investorId], references: [id])
+  attempt        Int
+  legalName      String
+  idType         String
+  idNumberEnc    String    // AES-GCM encrypted
+  idNumberLast4  String
+  idNumberHash   String    // HMAC for duplicate detection
+  dateOfBirth    DateTime  @db.Date
+  address        String
+  status         KycStatus @default(SUBMITTED)
+  reviewerId     String?
+  decisionNote   String?
+  decidedAt      DateTime?
+  submittedAt    DateTime  @default(now())
+
+  documents      KycDocument[]
+
+  @@unique([investorId, attempt])
+  @@index([idNumberHash])
+  @@index([status])
+}
+
+model KycDocument {
+  id            String          @id @default(uuid())
+  submissionId  String
+  submission    KycSubmission   @relation(fields: [submissionId], references: [id])
+  type          KycDocumentType
+  storageKey    String
+  mimeType      String
+  sizeBytes     Int
+  createdAt     DateTime        @default(now())
+}
+
+model BankAccount {
+  id                String            @id @default(uuid())
+  investorId        String?
+  investor          Investor?         @relation(fields: [investorId], references: [id])
+  agentId           String?
+  agent             Agent?            @relation(fields: [agentId], references: [id])
+  bankName          String
+  holderName        String
+  accountNumberEnc  String
+  accountLast4      String
+  accountHash       String
+  status            BankAccountStatus @default(PENDING)
+  decisionNote      String?
+  verifiedById      String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  withdrawals       Withdrawal[]
+
+  @@index([accountHash])
+  @@index([investorId])
+  @@index([agentId])
+}
+
+model PaymentMethod {
+  id            String   @id @default(uuid())
+  name          String
+  bankName      String
+  accountName   String
+  accountNumber String
+  instructions  String
+  minAmount     Decimal  @db.Decimal(18, 2)
+  maxAmount     Decimal  @db.Decimal(18, 2)
+  displayOrder  Int      @default(0)
+  enabled       Boolean  @default(false) // switched off until client checks it
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  deposits      Deposit[]
+}
+
+// ───────────────────────────── Plans ─────────────────────────────
+
+model Plan {
+  id         String     @id @default(uuid())
+  code       String     @unique
+  status     PlanStatus @default(DRAFT)
+  isPublic   Boolean    @default(true)
+  category   String?
+  currentVersionId String? @unique
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  versions   PlanVersion[] @relation("planVersions")
+  currentVersion PlanVersion? @relation("currentVersion", fields: [currentVersionId], references: [id])
+  commissionRules CommissionRule[]
+}
+
+// Locked once published. A change creates a new version (rule 4).
+model PlanVersion {
+  id               String        @id @default(uuid())
+  planId           String
+  plan             Plan          @relation("planVersions", fields: [planId], references: [id])
+  version          Int
+  name             String
+  description      String
+  imageKey         String?
+  amountFixed      Boolean       @default(false)
+  minAmount        Decimal       @db.Decimal(18, 2)
+  maxAmount        Decimal       @db.Decimal(18, 2)
+  amountStep       Decimal?      @db.Decimal(18, 2)
+  profitMethod     ProfitMethod
+  roiPercent       Decimal?      @db.Decimal(9, 4)
+  fixedProfit      Decimal?      @db.Decimal(18, 2)
+  profitPeriod     ProfitPeriod?
+  durationValue    Int
+  durationUnit     DurationUnit
+  startRule        StartRule
+  fixedStartDate   DateTime?     @db.Date
+  payoutTiming     PayoutTiming
+  principalRule    PrincipalRule @default(WITH_LAST_PROFIT)
+  totalCapacity    Decimal       @db.Decimal(18, 2)
+  perInvestorLimit Decimal       @db.Decimal(18, 2)
+  opensAt          DateTime?
+  closesAt         DateTime?
+  allowedCountries String[]
+  planTerms        String
+  riskDisclosure   String
+  documentKeys     String[]
+  createdById      String
+  publishedAt      DateTime?
+  createdAt        DateTime      @default(now())
+
+  currentOf        Plan?         @relation("currentVersion")
+  investments      Investment[]
+
+  @@unique([planId, version])
+}
+
+// ───────────────────────────── Investments ─────────────────────────────
+
+model Investment {
+  id                String           @id @default(uuid())
+  reference         String           @unique
+  investorId        String
+  investor          Investor         @relation(fields: [investorId], references: [id])
+  planVersionId     String
+  planVersion       PlanVersion      @relation(fields: [planVersionId], references: [id])
+  amount            Decimal          @db.Decimal(18, 2)
+  projectedProfit   Decimal          @db.Decimal(18, 2)
+  fundingSource     FundingSource
+  status            InvestmentStatus @default(PENDING)
+  // Copy of the terms the investor accepted (rule 5). Never edited.
+  acceptedTerms     Json
+  acceptedAt        DateTime         @default(now())
+  acceptedIp        String?
+  startDate         DateTime?        @db.Date
+  maturityDate      DateTime?        @db.Date
+  expiresAt         DateTime?
+  rejectionReason   String?
+  agentId           String?          // agent at the time of investment (for commission)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  deposit           Deposit?
+  returns           ReturnSchedule[]
+  commission        Commission?
+
+  @@index([investorId, status])
+  @@index([planVersionId])
+  @@index([status, expiresAt])
+  @@index([maturityDate])
+}
+
+model StatusHistory {
+  id          String   @id @default(uuid())
+  entityType  String   // INVESTMENT, DEPOSIT, WITHDRAWAL, KYC, ...
+  entityId    String
+  fromStatus  String?
+  toStatus    String
+  actorId     String?
+  reason      String?
+  createdAt   DateTime @default(now())
+
+  @@index([entityType, entityId])
+}
+
+model ReturnSchedule {
+  id            String       @id @default(uuid())
+  investmentId  String
+  investment    Investment   @relation(fields: [investmentId], references: [id])
+  number        Int
+  dueDate       DateTime     @db.Date
+  profit        Decimal      @db.Decimal(18, 2)
+  principal     Decimal      @db.Decimal(18, 2)
+  status        ReturnStatus @default(SCHEDULED)
+  holdReason    String?
+  paidAt        DateTime?
+  approvedById  String?
+  createdAt     DateTime     @default(now())
+
+  allocations   ProfitAllocation[]
+
+  @@unique([investmentId, number])
+  @@index([status, dueDate])
+}
+
+model ProfitReceipt {
+  id           String       @id @default(uuid())
+  reference    String       @unique
+  source       ProfitSource @default(BUSINESS_ACTIVITY)
+  description  String
+  amount       Decimal      @db.Decimal(18, 2)
+  receivedOn   DateTime     @db.Date
+  proofKey     String
+  recordedById String
+  createdAt    DateTime     @default(now())
+
+  allocations  ProfitAllocation[]
+  dividends    Dividend[]
+}
+
+// Which profit receipt pays which return, and how much (rule 8).
+model ProfitAllocation {
+  id            String         @id @default(uuid())
+  receiptId     String
+  receipt       ProfitReceipt  @relation(fields: [receiptId], references: [id])
+  returnId      String
+  returnItem    ReturnSchedule @relation(fields: [returnId], references: [id])
+  amount        Decimal        @db.Decimal(18, 2)
+  createdById   String
+  createdAt     DateTime       @default(now())
+
+  @@index([receiptId])
+  @@index([returnId])
+}
+
+// ───────────────────────────── Deposits & withdrawals ─────────────────────────────
+
+model Deposit {
+  id             String        @id @default(uuid())
+  reference      String        @unique
+  investorId     String
+  investor       Investor      @relation(fields: [investorId], references: [id])
+  methodId       String
+  method         PaymentMethod @relation(fields: [methodId], references: [id])
+  amount         Decimal       @db.Decimal(18, 2)
+  bankReference  String?
+  transferDate   DateTime?     @db.Date
+  receiptKey     String?
+  status         DepositStatus @default(PENDING)
+  investmentId   String?       @unique
+  investment     Investment?   @relation(fields: [investmentId], references: [id])
+  reviewerId     String?
+  decisionNote   String?
+  privateNote    String?
+  decidedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([investorId, status])
+  @@index([bankReference])
+  @@index([status, createdAt])
+}
+
+model Withdrawal {
+  id               String           @id @default(uuid())
+  reference        String           @unique
+  investorId       String
+  investor         Investor         @relation(fields: [investorId], references: [id])
+  bankAccountId    String
+  bankAccount      BankAccount      @relation(fields: [bankAccountId], references: [id])
+  amount           Decimal          @db.Decimal(18, 2)
+  fee              Decimal          @db.Decimal(18, 2)
+  netAmount        Decimal          @db.Decimal(18, 2)
+  status           WithdrawalStatus @default(PENDING)
+  paymentReference String?
+  paymentDate      DateTime?        @db.Date
+  proofKey         String?
+  reviewerId       String?
+  decisionNote     String?
+  privateNote      String?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([investorId, status])
+  @@index([status, createdAt])
+}
+
+// ───────────────────────────── Ledger (double entry, append-only) ─────────────────────────────
+
+model LedgerAccount {
+  id        String            @id @default(uuid())
+  type      LedgerAccountType
+  userId    String?           // set for per-investor / per-agent accounts
+  user      User?             @relation(fields: [userId], references: [id])
+  // Cached balance, always equal to the sum of lines. A CHECK constraint keeps it >= 0.
+  balance   Decimal           @default(0) @db.Decimal(18, 2)
+  version   Int               @default(0)
+  createdAt DateTime          @default(now())
+
+  lines     LedgerLine[]
+
+  @@unique([type, userId])
+  @@index([userId])
+}
+
+model JournalEntry {
+  id          String      @id @default(uuid())
+  reference   String      @unique
+  type        JournalType
+  description String?
+  reason      String?
+  linkedType  String?     // DEPOSIT, WITHDRAWAL, INVESTMENT, RETURN, ...
+  linkedId    String?
+  reversalOfId String?    @unique
+  reversalOf  JournalEntry? @relation("reversal", fields: [reversalOfId], references: [id])
+  reversedBy  JournalEntry? @relation("reversal")
+  createdById String?
+  // Same request can never be posted twice (rule 6).
+  idempotencyKey String    @unique
+  createdAt   DateTime    @default(now())
+
+  lines       LedgerLine[]
+
+  @@index([linkedType, linkedId])
+  @@index([type, createdAt])
+}
+
+enum LineDirection {
+  DEBIT  // money leaves the account
+  CREDIT // money arrives in the account
+}
+
+model LedgerLine {
+  id           String        @id @default(uuid())
+  journalId    String
+  journal      JournalEntry  @relation(fields: [journalId], references: [id])
+  accountId    String
+  account      LedgerAccount @relation(fields: [accountId], references: [id])
+  direction    LineDirection
+  amount       Decimal       @db.Decimal(18, 2)
+  balanceAfter Decimal       @db.Decimal(18, 2)
+  createdAt    DateTime      @default(now())
+
+  @@index([accountId, createdAt])
+  @@index([journalId])
+}
+
+model BusinessCapitalMovement {
+  id           String           @id @default(uuid())
+  reference    String           @unique
+  direction    CapitalDirection
+  amount       Decimal          @db.Decimal(18, 2)
+  purpose      String
+  movedOn      DateTime         @db.Date
+  proofKey     String?
+  recordedById String
+  journalId    String?
+  createdAt    DateTime         @default(now())
+}
+
+// ───────────────────────────── Commission (conditional) ─────────────────────────────
+
+model CommissionRule {
+  id          String   @id @default(uuid())
+  planId      String?
+  plan        Plan?    @relation(fields: [planId], references: [id])
+  ratePercent Decimal  @db.Decimal(9, 4)
+  earningEvent String  // e.g. INVESTMENT_ACTIVATED
+  startsOn    DateTime @db.Date
+  endsOn      DateTime? @db.Date
+  createdById String
+  createdAt   DateTime @default(now())
+}
+
+model Commission {
+  id           String           @id @default(uuid())
+  agentId      String
+  agent        Agent            @relation(fields: [agentId], references: [id])
+  investmentId String           @unique
+  investment   Investment       @relation(fields: [investmentId], references: [id])
+  ratePercent  Decimal          @db.Decimal(9, 4)
+  amount       Decimal          @db.Decimal(18, 2)
+  status       CommissionStatus @default(PENDING)
+  paymentReference String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+// ───────────────────────────── Shares (conditional) ─────────────────────────────
+
+model ShareCategory {
+  id                 String   @id @default(uuid())
+  name               String   @unique
+  rights             String
+  pricePerShare      Decimal  @db.Decimal(18, 2)
+  authorizedQuantity Int
+  issuedQuantity     Int      @default(0)
+  active             Boolean  @default(false)
+  createdAt          DateTime @default(now())
+
+  orders             ShareOrder[]
+  holdings           Shareholding[]
+  dividends          Dividend[]
+  priceHistory       SharePriceHistory[]
+}
+
+model SharePriceHistory {
+  id         String        @id @default(uuid())
+  categoryId String
+  category   ShareCategory @relation(fields: [categoryId], references: [id])
+  price      Decimal       @db.Decimal(18, 2)
+  effectiveFrom DateTime   @default(now())
+}
+
+model ShareOrder {
+  id         String           @id @default(uuid())
+  reference  String           @unique
+  investorId String
+  investor   Investor         @relation(fields: [investorId], references: [id])
+  categoryId String
+  category   ShareCategory    @relation(fields: [categoryId], references: [id])
+  quantity   Int
+  price      Decimal          @db.Decimal(18, 2)
+  total      Decimal          @db.Decimal(18, 2)
+  status     ShareOrderStatus @default(PENDING)
+  reason     String?
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+}
+
+model Shareholding {
+  id          String        @id @default(uuid())
+  investorId  String
+  investor    Investor      @relation(fields: [investorId], references: [id])
+  categoryId  String
+  category    ShareCategory @relation(fields: [categoryId], references: [id])
+  quantity    Int
+  issuedOn    DateTime      @default(now())
+
+  @@unique([investorId, categoryId])
+}
+
+model Dividend {
+  id             String         @id @default(uuid())
+  categoryId     String
+  category       ShareCategory  @relation(fields: [categoryId], references: [id])
+  amountPerShare Decimal        @db.Decimal(18, 4)
+  recordDate     DateTime       @db.Date
+  paymentDate    DateTime       @db.Date
+  receiptId      String
+  receipt        ProfitReceipt  @relation(fields: [receiptId], references: [id])
+  status         String         @default("DECLARED")
+  createdAt      DateTime       @default(now())
+}
+
+// ───────────────────────────── Messaging & support ─────────────────────────────
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id])
+  type      NotificationType @default(SYSTEM)
+  title     String
+  message   String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  deliveries NotificationDelivery[]
+
+  @@index([userId, readAt])
+}
+
+// Email / push delivery with retry (up to 5 attempts).
+model NotificationDelivery {
+  id             String          @id @default(uuid())
+  notificationId String
+  notification   Notification    @relation(fields: [notificationId], references: [id])
+  channel        DeliveryChannel
+  status         DeliveryStatus  @default(PENDING)
+  attempts       Int             @default(0)
+  lastError      String?
+  sentAt         DateTime?
+  nextAttemptAt  DateTime?
+
+  @@index([status, nextAttemptAt])
+}
+
+model DeviceToken {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  token     String   @unique
+  platform  String
+  createdAt DateTime @default(now())
+}
+
+model Announcement {
+  id         String               @id @default(uuid())
+  title      String
+  message    String
+  audience   AnnouncementAudience
+  sendEmail  Boolean              @default(false)
+  sendPush   Boolean              @default(false)
+  scheduledAt DateTime?
+  sentAt     DateTime?
+  createdById String
+  createdAt  DateTime             @default(now())
+}
+
+model SupportTicket {
+  id          String       @id @default(uuid())
+  reference   String       @unique
+  userId      String
+  user        User         @relation(fields: [userId], references: [id])
+  subject     String
+  relatedType String?
+  relatedId   String?
+  status      TicketStatus @default(OPEN)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  messages    TicketMessage[]
+
+  @@index([userId, status])
+}
+
+model TicketMessage {
+  id            String        @id @default(uuid())
+  ticketId      String
+  ticket        SupportTicket @relation(fields: [ticketId], references: [id])
+  authorId      String
+  fromAdmin     Boolean       @default(false)
+  message       String
+  attachmentKey String?
+  createdAt     DateTime      @default(now())
+}
+
+model Enquiry {
+  id        String    @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  handledAt DateTime?
+  createdAt DateTime  @default(now())
+}
+
+// ───────────────────────────── Website content ─────────────────────────────
+
+model WebsitePage {
+  id          String        @id @default(uuid())
+  slug        String        @unique
+  title       String
+  sections    Json
+  seoTitle    String?
+  seoDescription String?
+  status      ContentStatus @default(DRAFT)
+  draft       Json?
+  updatedAt   DateTime      @updatedAt
+  createdAt   DateTime      @default(now())
+}
+
+model Faq {
+  id        String        @id @default(uuid())
+  category  String
+  question  String
+  answer    String
+  position  Int           @default(0)
+  status    ContentStatus @default(PUBLISHED)
+}
+
+model Banner {
+  id        String        @id @default(uuid())
+  title     String
+  imageKey  String?
+  link      String?
+  position  Int           @default(0)
+  status    ContentStatus @default(DRAFT)
+}
+
+// ───────────────────────────── Compliance, settings, audit ─────────────────────────────
+
+model ComplianceDocument {
+  id          String              @id @default(uuid())
+  type        String
+  fileKey     String
+  status      ComplianceDocStatus @default(PENDING)
+  reviewerId  String?
+  note        String?
+  expiresOn   DateTime?           @db.Date
+  createdAt   DateTime            @default(now())
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// Daily balance check results.
+model BalanceCheck {
+  id          String   @id @default(uuid())
+  accountId   String
+  stored      Decimal  @db.Decimal(18, 2)
+  calculated  Decimal  @db.Decimal(18, 2)
+  difference  Decimal  @db.Decimal(18, 2)
+  checkedAt   DateTime @default(now())
+}
+
+// Never edited or deleted (rule 3).
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?
+  actorRole  Role?
+  action     String
+  recordType String?
+  recordId   String?
+  oldValue   Json?
+  newValue   Json?
+  reason     String?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId])
+  @@index([action])
+  @@index([recordType, recordId])
+  @@index([createdAt])
+}
+
+// Repeated button presses / retries create only one transaction (rule 6).
+model IdempotencyKey {
+  key          String   @id
+  userId       String?
+  requestHash  String
+  responseCode Int?
+  responseBody Json?
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// Readable unique references, e.g. DEP-20261215-000123
+model ReferenceCounter {
+  prefix String
+  day    String
+  last   Int    @default(0)
+
+  @@id([prefix, day])
+}

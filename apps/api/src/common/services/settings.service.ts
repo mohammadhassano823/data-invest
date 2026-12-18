@@ -1,0 +1,43 @@
+import { Injectable } from '@nestjs/common';
+import { Prisma } from '../../generated/prisma/client';
+import { PrismaService } from '../../prisma/prisma.service';
+
+/** Defaults from section 11. The Super Admin can change them in Settings. */
+export const SETTING_DEFAULTS = {
+  'security.otpMinutes': 10,
+  'security.otpMaxTries': 5,
+  'security.otpResendSeconds': 60,
+  'security.loginMaxTries': 5,
+  'security.lockMinutes': 15,
+  'security.sessionDays': 30,
+  'money.unpaidExpiryHours': 48,
+  'money.withdrawalMin': '0.00',
+  'money.withdrawalMax': '0.00',
+  'money.withdrawalFee': '0.00',
+  'money.withdrawalProcessingText': 'To be confirmed',
+  'system.realMoneyMode': false,
+  'system.maintenanceNotice': '',
+  'system.minAppVersion': '0.0.0',
+  'company.name': 'DataInvest',
+  'company.logoKey': '',
+  'company.address': '',
+  'company.phone': '',
+  'company.email': '',
+} as const;
+
+export type SettingKey = keyof typeof SETTING_DEFAULTS;
+type Widen<T> = T extends string ? string : T extends number ? number : T extends boolean ? boolean : T;
+
+@Injectable()
+export class SettingsService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  async get<K extends SettingKey>(key: K): Promise<Widen<(typeof SETTING_DEFAULTS)[K]>> {
+    const row = await this.prisma.setting.findUnique({ where: { key } });
+    return (row ? row.value : SETTING_DEFAULTS[key]) as Widen<(typeof SETTING_DEFAULTS)[K]>;
+  }
+
+  async set(key: SettingKey, value: Prisma.InputJsonValue) {
+    return this.prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });
+  }
+}
