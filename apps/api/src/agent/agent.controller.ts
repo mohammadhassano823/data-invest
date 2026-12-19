@@ -81,6 +81,10 @@ export class AgentController {
   @Get('investors') async investors(@CurrentUser() u: AuthUser, @Query('search') search?: string) { return this.s.myInvestors((await this.s.me(u.id)).id, search); }
   @Get('investors/:id') async investor(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.s.myInvestor((await this.s.me(u.id)).id, id); }
   @Get('commissions') async commissions(@CurrentUser() u: AuthUser) { return this.s.commissionsFor((await this.s.me(u.id)).id); }
+  @Get('performance') async performance(@CurrentUser() u: AuthUser, @Query('from') from?: string, @Query('to') to?: string) { return this.s.performance((await this.s.me(u.id)).id, from, to); }
+  @Get('investments') async investments(@CurrentUser() u: AuthUser, @Query('customerId') customerId?: string, @Query('planId') planId?: string, @Query('status') status?: string, @Query('from') from?: string, @Query('to') to?: string) {
+    return this.s.customerInvestments((await this.s.me(u.id)).id, { customerId, planId, status, from, to });
+  }
 
   @Post('payout-account') @HttpCode(200)
   async payout(@CurrentUser() u: AuthUser, @Body() d: PayoutDto, @ClientIp() ip: string) { return this.s.setPayoutAccount(await this.s.me(u.id), d, ip); }

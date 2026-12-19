@@ -172,11 +172,50 @@ export class AgentService {
     const sum = (k: 'invested' | 'profitReceived' | 'loss') => fromSen(rows.reduce((s, r) => s + toSen(r[k]), 0n));
     const byStatus = await this.prisma.commission.groupBy({ by: ['status'], where: { agentId }, _sum: { amount: true } });
     const c = (s: string) => rm(byStatus.find((x) => x.status === s)?._sum.amount ?? 0);
-    return { investors: rows.length, invested: sum('invested'), profitReceived: sum('profitReceived'), loss: sum('loss'), commission: { pending: c('PENDING'), approved: c('APPROVED'), paid: c('PAID') } };
+    const base = { investors: rows.length, invested: sum('invested'), profitReceived: sum('profitReceived'), loss: sum('loss'), commission: { pending: c('PENDING'), approved: c('APPROVED'), paid: c('PAID'), reversed: c('REVERSED') } };
+    const [kycApproved, active, newest, upcoming, registrations] = await Promise.all([
+      this.prisma.investor.count({ where: { agentId, kycStatus: 'APPROVED' } }),
+      this.prisma.investment.count({ where: { agentId, status: 'ACTIVE' } }),
+      this.prisma.investor.findMany({ where: { agentId }, orderBy: { createdAt: 'desc' }, take: 5, select: { id: true, fullName: true, createdAt: true, kycStatus: true } }),
+      this.prisma.investment.findMany({ where: { agentId, status: 'ACTIVE', maturityDate: { gte: new Date() } }, orderBy: { maturityDate: 'asc' }, take: 5, include: { investor: { select: { fullName: true } } } }),
+      this.prisma.investor.count({ where: { agentId } }),
+    ]);
+    return {
+      ...base, customers: registrations, kycApprovedCustomers: kycApproved, activeInvestments: active,
+      newestCustomers: newest.map((n) => ({ id: n.id, name: n.fullName, joined: n.createdAt.toISOString().slice(0, 10), kycStatus: n.kycStatus })),
+      upcomingMaturities: upcoming.map((u) => ({ reference: u.reference, customer: u.investor.fullName, amount: rm(u.amount), maturityDate: u.maturityDate!.toISOString().slice(0, 10) })),
+    };
+  }
+
+  /** Registrations, approved customers, investments and invested amount by month (PDF 8.3 Performance). */
+  async performance(agentId: string, from?: string, to?: string) {
+    const range = { gte: from ? new Date(from) : undefined, lt: to ? new Date(new Date(to).getTime() + 86_400_000) : undefined };
+    const [inv, investments] = await Promise.all([
+      this.prisma.investor.findMany({ where: { agentId, createdAt: range }, select: { createdAt: true, kycStatus: true } }),
+      this.prisma.investment.findMany({ where: { agentId, createdAt: range, status: { notIn: ['CANCELLED', 'REJECTED'] } }, select: { createdAt: true, amount: true } }),
+    ]);
+    const m = new Map<string, { month: string; registrations: number; approvedCustomers: number; investments: number; invested: bigint }>();
+    const at = (d: Date) => { const k = d.toISOString().slice(0, 7); if (!m.has(k)) m.set(k, { month: k, registrations: 0, approvedCustomers: 0, investments: 0, invested: 0n }); return m.get(k)!; };
+    for (const i of inv) { const r = at(i.createdAt); r.registrations++; if (i.kycStatus === 'APPROVED') r.approvedCustomers++; }
+    for (const i of investments) { const r = at(i.createdAt); r.investments++; r.invested += toSen(i.amount.toString()); }
+    return [...m.values()].sort((a, b) => b.month.localeCompare(a.month)).map((r) => ({ ...r, invested: fromSen(r.invested) }));
+  }
+
+  /** Every investment of this agent's customers. Never any wallet, ID or bank detail. */
+  async customerInvestments(agentId: string, f: { customerId?: string; planId?: string; status?: string; from?: string; to?: string }) {
+    const rows = await this.prisma.investment.findMany({
+      where: { agentId, investorId: f.customerId, status: f.status as never, planVersion: f.planId ? { planId: f.planId } : undefined,
+        createdAt: { gte: f.from ? new Date(f.from) : undefined, lt: f.to ? new Date(new Date(f.to).getTime() + 86_400_000) : undefined } },
+      orderBy: { createdAt: 'desc' }, take: 500, include: { investor: { select: { id: true, fullName: true } }, planVersion: { select: { name: true, planId: true } } },
+    });
+    return rows.map((r) => ({ id: r.id, customerId: r.investor.id, customer: r.investor.fullName, reference: r.reference, plan: r.planVersion.name, planId: r.planVersion.planId, amount: rm(r.amount), startDate: r.startDate?.toISOString().slice(0, 10) ?? null, maturityDate: r.maturityDate?.toISOString().slice(0, 10) ?? null, status: r.status }));
   }
   async myInvestors(agentId: string, search?: string) {
     const rows = await this.portfolio.directory(search, agentId);
-    return rows.map(({ id, name, email, phone, country, joined, investments, invested, profitReceived, profitPending, loss, netResult, netIsLoss, kycStatus }) => ({ id, name, email, phone, country, joined, investments, invested, profitReceived, profitPending, loss, netResult, netIsLoss, kycStatus }));
+    // Contact details are partly hidden for agents (PDF 7.3).
+    const hideEmail = (e: string) => e.replace(/^(.{2}).*(@.*)$/, '$1\u2022\u2022\u2022$2');
+    const hidePhone = (p: string) => (p.length > 4 ? `${p.slice(0, 3)}\u2022\u2022\u2022\u2022${p.slice(-3)}` : '\u2022\u2022\u2022\u2022');
+    return rows.map(({ id, name, email, phone, country, joined, investments, invested, profitReceived, profitPending, loss, netResult, netIsLoss, kycStatus }) => ({ id, name, email: hideEmail(email), phone: hidePhone(phone), country, joined, investments, invested, profitReceived, profitPending, loss, netResult, netIsLoss, kycStatus }));
   }
   async myInvestor(agentId: string, investorId: string) {
     const ok = await this.prisma.investor.findFirst({ where: { id: investorId, agentId }, select: { id: true } });

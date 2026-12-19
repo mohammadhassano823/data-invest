@@ -169,7 +169,7 @@ export class SharesService {
       this.prisma.shareRegisterEntry.findMany({ where: { investorId: inv.id }, orderBy: { createdAt: 'desc' }, include: { category: true } }),
     ]);
     return {
-      holdings: rows.map((h) => ({ shareClass: h.category.name, quantity: h.quantity, pricePerShare: rm(h.category.pricePerShare), value: fromSen(toSen(rm(h.category.pricePerShare)) * BigInt(h.quantity)) })),
+      holdings: rows.map((h) => ({ shareClass: h.category.name, quantity: h.quantity, percentOfIssued: h.category.issuedQuantity ? Number(((h.quantity / h.category.issuedQuantity) * 100).toFixed(2)) : 0, pricePerShare: rm(h.category.pricePerShare), value: fromSen(toSen(rm(h.category.pricePerShare)) * BigInt(h.quantity)) })),
       certificates: reg.map((r) => ({ certificateNo: r.certificateNo, shareClass: r.category.name, quantity: r.quantity, pricePerShare: rm(r.pricePerShare), issuedOn: day(r.createdAt) })),
     };
   }

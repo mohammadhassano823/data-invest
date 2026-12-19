@@ -1,6 +1,8 @@
 import { DividendsService } from './dividends.service';
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
-import { ClientIp, CurrentUser, RequireActive, Roles, type AuthUser } from '../common/decorators';
+import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query, Res } from '@nestjs/common';
+import type { Response } from 'express';
+import { ShareDocsService } from './share-docs.service';
+import { ClientIp, CurrentUser, Public, RequireActive, Roles, type AuthUser } from '../common/decorators';
 import { Idempotent } from '../common/interceptors/idempotency.interceptor';
 import { CreateShareOrderDto, ShareCategoryDto, ShareDecisionDto, SharePriceDto, SharesSwitchDto, DeclareDividendDto } from './shares.dto';
 import { SharesService } from './shares.service';
@@ -8,7 +10,16 @@ import { SharesService } from './shares.service';
 @Controller('investor')
 @Roles('INVESTOR')
 export class InvestorSharesController {
-  constructor(private readonly s: SharesService, private readonly d: DividendsService) {}
+  constructor(private readonly s: SharesService, private readonly d: DividendsService, private readonly docs: ShareDocsService) {}
+
+  @Get('shares/certificates/:no') async certificate(@CurrentUser() u: AuthUser, @Param('no') no: string, @Res() res: Response) {
+    const r = await this.docs.certificate(u.id, no);
+    res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${r.fileName}"`, 'Cache-Control': 'no-store' }).send(r.pdf);
+  }
+  @Get('shares/statement') async statement(@CurrentUser() u: AuthUser, @Res() res: Response) {
+    const r = await this.docs.statement(u.id);
+    res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${r.fileName}"`, 'Cache-Control': 'no-store' }).send(r.pdf);
+  }
 
   @Get('shares/status') status() { return this.s.status(); }
   @Get('shares/classes') classes() { return this.s.openCategories(); }
@@ -22,7 +33,12 @@ export class InvestorSharesController {
 @Controller('admin')
 @Roles('SUPER_ADMIN')
 export class AdminSharesController {
-  constructor(private readonly s: SharesService, private readonly d: DividendsService) {}
+  constructor(private readonly s: SharesService, private readonly d: DividendsService, private readonly docs: ShareDocsService) {}
+
+  @Get('share-register.csv') async registerCsv(@Res() res: Response) {
+    res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="share-register.csv"', 'Cache-Control': 'no-store' }).send(await this.docs.registerCsv());
+  }
+  @Get('share-classes/:id/prices') prices(@Param('id', ParseUUIDPipe) id: string) { return this.docs.priceHistory(id); }
 
   @Get('shares/status') status() { return this.s.status(); }
   @Post('shares/switch') @HttpCode(200) switch(@Body() d: SharesSwitchDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.setEnabled(d.enabled, d.reason, u, ip); }
@@ -42,4 +58,10 @@ export class AdminSharesController {
 
   @Get('share-register') register() { return this.s.register(); }
   @Get('shareholders') holders() { return this.s.shareholders(); }
+}
+
+@Controller('public')
+export class PublicSharesController {
+  constructor(private readonly docs: ShareDocsService) {}
+  @Public() @Get('shares') info() { return this.docs.publicInfo(); }
 }

@@ -44,9 +44,10 @@ export class NotificationsController {
   constructor(private readonly prisma: PrismaService) {}
 
   @Get()
-  async list(@CurrentUser() u: AuthUser) {
+  async list(@CurrentUser() u: AuthUser, @Query('unread') unreadOnly?: string, @Query('type') type?: string, @Query('page') page?: string) {
+    const skip = (Math.max(1, Number(page) || 1) - 1) * 30;
     const [items, unread] = await Promise.all([
-      this.prisma.notification.findMany({ where: { userId: u.id }, orderBy: { createdAt: 'desc' }, take: 30 }),
+      this.prisma.notification.findMany({ where: { userId: u.id, readAt: unreadOnly === '1' ? null : undefined, type: type ? (type as never) : undefined }, orderBy: { createdAt: 'desc' }, take: 30, skip }),
       this.prisma.notification.count({ where: { userId: u.id, readAt: null } }),
     ]);
     return { unread, items: items.map((n) => ({ id: n.id, type: n.type, title: n.title, message: n.message, link: n.link, read: !!n.readAt, createdAt: n.createdAt })) };
