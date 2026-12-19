@@ -21,6 +21,7 @@ enum Role {
   SUPER_ADMIN
   AGENT
   INVESTOR
+  AUDITOR
 }
 
 enum UserStatus {
@@ -290,6 +291,9 @@ model User {
   failedLogins      Int        @default(0)
   lockedUntil       DateTime?
   lastLoginAt       DateTime?
+  totpSecretEnc     String?
+  totpEnabledAt     DateTime?
+  totpLastStep      Int?
   closureRequestedAt DateTime?
   createdAt         DateTime   @default(now())
   updatedAt         DateTime   @updatedAt
@@ -410,6 +414,10 @@ model Agent {
   fullName      String
   country       String
   experienceNote String?
+  businessName  String?
+  ssmNumber     String?
+  businessAddress String?
+  rejectionReason String?
   referralCode  String?     @unique
   status        AgentStatus @default(APPLIED)
   approvedAt    DateTime?
@@ -845,6 +853,11 @@ model Commission {
   amount       Decimal          @db.Decimal(18, 2)
   status       CommissionStatus @default(PENDING)
   paymentReference String?
+  proofKey     String?
+  approvedById String?
+  paidById     String?
+  paidAt       DateTime?
+  reversalReason String?
   createdAt    DateTime         @default(now())
   updatedAt    DateTime         @updatedAt
 }

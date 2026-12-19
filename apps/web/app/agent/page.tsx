@@ -1,38 +1,69 @@
-import { GroupedBars } from '@/components/Charts';
+'use client';
+import { useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
-import { Icon } from '@/components/Icons';
+import { Empty, Err, Note, Pill, Spinner } from '@/components/dash/ui';
+import { post, rm } from '@/lib/api';
+import { agentNav } from '@/lib/nav';
+import { useLoad } from '@/lib/useLoad';
 
-export const metadata = { title: 'Agent Dashboard – DataInvest' };
-
-const nav = [
-  { icon: 'home', label: 'Dashboard', active: true }, { icon: 'users', label: 'My Customers' },
-  { icon: 'share', label: 'Referrals' }, { icon: 'coin', label: 'Commission' },
-  { icon: 'chart', label: 'Reports' }, { icon: 'user', label: 'Profile' },
-];
+type Prof = { fullName: string; status: string; referralCode: string | null; rejectionReason: string | null; payoutAccounts: { id: string; bankName: string; holderName: string; accountNumber: string; status: string }[] };
+type Sum = { investors: number; invested: string; profitReceived: string; loss: string; commission: { pending: string; approved: string; paid: string } };
 
 export default function Agent() {
+  const p = useLoad<Prof>('/agent/profile');
+  const ok = p.data?.status === 'APPROVED';
+  const s = useLoad<Sum>(ok ? '/agent/summary' : null);
+  const [f, setF] = useState({ bankName: '', holderName: '', accountNumber: '' });
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  const link = typeof window !== 'undefined' && p.data?.referralCode ? `${window.location.origin}/register?ref=${p.data.referralCode}` : '';
+
+  async function addBank(e: React.FormEvent) {
+    e.preventDefault(); setError(null);
+    try { await post('/agent/payout-account', f); setF({ bankName: '', holderName: '', accountNumber: '' }); setDone('Saved. An admin will check it before any commission is sent.'); await p.reload(); } catch (x) { setError(x instanceof Error ? x.message : 'Could not save.'); }
+  }
   return (
-    <DashboardShell title="Agent Dashboard" role="AGENT" nav={nav}>
-      <div className="cards c3">
-        <div className="kpi t-blue"><span className="ico"><Icon name="users" size={22} /></span><div><b>120</b><span>Total Customers</span></div></div>
-        <div className="kpi t-mint"><span className="ico"><Icon name="user" size={22} /></span><div><b>45</b><span>Active Customers</span></div></div>
-        <div className="kpi t-sand"><span className="ico"><Icon name="coin" size={22} /></span><div><b>RM 3,200</b><span>Total Commission</span></div></div>
-      </div>
-      <div className="grid-2">
-        <section className="panel">
-          <h2>Referral Performance</h2>
-          <GroupedBars labels={['Sep', 'Oct', 'Nov', 'Dec', 'Apr']} series={[[12, 18, 24, 20, 28], [8, 14, 18, 26, 22]]} colors={['#168BFF', '#FFC34D']} max={30} />
-        </section>
-        <section className="panel">
-          <h2>Your Referral Code</h2>
-          <div className="ref-code"><b>AGT2587</b><span style={{ color: '#0757B8', fontSize: 12, fontWeight: 600, display: 'flex', gap: 6, alignItems: 'center' }}><Icon name="copy" size={14} /> Copy</span></div>
-          <button className="share-btn"><Icon name="share" size={16} /> Share Link</button>
-        </section>
-      </div>
-      <section className="panel" style={{ marginTop: 16 }}>
-        <div className="panel-head"><h2>Recent Referrals</h2><a href="#" style={{ color: '#0757B8', fontSize: 12, fontWeight: 600 }}>View All &gt;</a></div>
-        <div className="tx" style={{ marginTop: 10 }}><span><b style={{ color: 'inherit' }}>Ayesha Khan</b></span><span>15 Dec 2026</span><b>+RM 500</b></div>
-      </section>
+    <DashboardShell title="Agent Dashboard" role="AGENT" nav={agentNav}>
+      <Err>{p.error ?? error}</Err><Note>{done}</Note>
+      {p.busy && !p.data ? <Spinner /> : null}
+      {p.data && !ok ? (
+        <section className="panel"><h2>Your application</h2><p>Status: <Pill text={p.data.status} /></p>
+          {p.data.status === 'APPLIED' ? <p>Thank you. An admin is reviewing your application. You will get a notification when it is decided.</p> : null}
+          {p.data.rejectionReason ? <p>Reason: {p.data.rejectionReason}</p> : null}</section>
+      ) : null}
+      {ok ? (
+        <div className="page-stack">
+          <div className="cards c4">
+            <div className="kpi t-blue"><div><b>{s.data?.investors ?? '—'}</b><span>My investors</span></div></div>
+            <div className="kpi t-mint"><div><b>{rm(s.data?.invested)}</b><span>Total invested</span></div></div>
+            <div className="kpi t-sand"><div><b>{rm(s.data?.profitReceived)}</b><span>Profit paid to them</span></div></div>
+            <div className="kpi t-sky"><div><b className={Number(s.data?.loss ?? 0) > 0 ? 'lossc' : ''}>{rm(s.data?.loss)}</b><span>Losses recorded</span></div></div>
+          </div>
+          <div className="grid-2">
+            <section className="panel">
+              <h2>Your referral code</h2>
+              <div className="ref-code"><b>{p.data!.referralCode}</b></div>
+              <p style={{ fontSize: 13, color: 'var(--muted)', wordBreak: 'break-all' }}>{link}</p>
+              <button className="btn btn-gold" onClick={() => { void navigator.clipboard.writeText(link); setDone('Link copied.'); }}>Copy link</button>
+            </section>
+            <section className="panel">
+              <h2>Commission</h2>
+              <p>Waiting for approval: <b>{rm(s.data?.commission.pending)}</b><br />Approved, not yet paid: <b>{rm(s.data?.commission.approved)}</b><br />Paid to you: <b className="gain">{rm(s.data?.commission.paid)}</b></p>
+              <small style={{ color: 'var(--muted)' }}>Commission is only paid when the company has switched it on. You never hold or handle investor money.</small>
+            </section>
+          </div>
+          <section className="panel">
+            <h2>Where we pay your commission</h2>
+            {p.data!.payoutAccounts.length === 0 ? <Empty>No bank account yet.</Empty> : p.data!.payoutAccounts.map((b) => <div key={b.id} style={{ padding: '8px 0', borderTop: '1px solid var(--line)' }}><b>{b.bankName}</b> · {b.holderName} · {b.accountNumber} <Pill text={b.status} /></div>)}
+            <form className="dform" onSubmit={addBank} style={{ maxWidth: 480, marginTop: 12 }}>
+              <label>Bank<input value={f.bankName} onChange={(e) => setF({ ...f, bankName: e.target.value })} required /></label>
+              <label>Account holder name<input value={f.holderName} onChange={(e) => setF({ ...f, holderName: e.target.value })} required /></label>
+              <label>Account number<input inputMode="numeric" value={f.accountNumber} onChange={(e) => setF({ ...f, accountNumber: e.target.value.replace(/\D/g, '') })} required /></label>
+              <button className="btn">Add account</button>
+            </form>
+          </section>
+        </div>
+      ) : null}
     </DashboardShell>
   );
 }

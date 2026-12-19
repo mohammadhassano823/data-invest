@@ -132,6 +132,9 @@ export const UserScalarFieldEnum = {
   failedLogins: 'failedLogins',
   lockedUntil: 'lockedUntil',
   lastLoginAt: 'lastLoginAt',
+  totpSecretEnc: 'totpSecretEnc',
+  totpEnabledAt: 'totpEnabledAt',
+  totpLastStep: 'totpLastStep',
   closureRequestedAt: 'closureRequestedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -222,6 +225,10 @@ export const AgentScalarFieldEnum = {
   fullName: 'fullName',
   country: 'country',
   experienceNote: 'experienceNote',
+  businessName: 'businessName',
+  ssmNumber: 'ssmNumber',
+  businessAddress: 'businessAddress',
+  rejectionReason: 'rejectionReason',
   referralCode: 'referralCode',
   status: 'status',
   approvedAt: 'approvedAt',
@@ -598,6 +605,11 @@ export const CommissionScalarFieldEnum = {
   amount: 'amount',
   status: 'status',
   paymentReference: 'paymentReference',
+  proofKey: 'proofKey',
+  approvedById: 'approvedById',
+  paidById: 'paidById',
+  paidAt: 'paidAt',
+  reversalReason: 'reversalReason',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

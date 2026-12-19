@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { post } from '@/lib/api';
 import { homeFor, useAuth } from '@/lib/auth';
 import { Icon } from './Icons';
@@ -31,6 +31,7 @@ export function LoginForm() {
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
   const [otp, setOtp] = useState(false);
+  const [totp, setTotp] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -41,21 +42,25 @@ export function LoginForm() {
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
     try {
-      if (otp) {
+      if (totp) {
+        const r = await login(email.trim().toLowerCase(), password, code);
+        if (typeof r === 'object') router.replace(r.mustChangePassword ? '/change-password' : homeFor(r.role));
+      } else if (otp) {
         const t = await post('/auth/login/verify-otp', { email: email.trim().toLowerCase(), code });
         await go(t);
       } else {
         const r = await login(email.trim().toLowerCase(), password);
         if (r === 'OTP') setOtp(true);
+        else if (r === 'TOTP') { setTotp(true); setCode(''); }
         else router.replace(r.mustChangePassword ? '/change-password' : homeFor(r.role));
       }
     } catch (err) { setError(msg(err)); } finally { setBusy(false); }
   }
 
   return (
-    <Card title="Welcome Back!" sub={otp ? 'Enter the 6-digit code we emailed you' : 'Sign in to your account'}>
+    <Card title="Welcome Back!" sub={totp ? 'Enter the 6-digit code from your authenticator app' : otp ? 'Enter the 6-digit code we emailed you' : 'Sign in to your account'}>
       <form onSubmit={submit} style={{ display: 'contents' }}>
-        {!otp ? (
+        {!otp && !totp ? (
           <>
             <label className="field"><Icon name="mail" size={18} /><input type="email" placeholder="Email Address" aria-label="Email address" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required /></label>
             <label className="field"><Icon name="lock" size={18} /><input type="password" placeholder="Password" aria-label="Password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required /></label>
@@ -65,7 +70,7 @@ export function LoginForm() {
           <label className="field"><Icon name="lock" size={18} /><input inputMode="numeric" maxLength={6} placeholder="6-digit code" aria-label="Code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} required /></label>
         )}
         <Err>{error}</Err>
-        <button className="btn btn-gold btn-block" disabled={busy} type="submit">{busy ? 'Please wait…' : otp ? 'Confirm code' : 'Login'}</button>
+        <button className="btn btn-gold btn-block" disabled={busy} type="submit">{busy ? 'Please wait…' : otp || totp ? 'Confirm code' : 'Login'}</button>
       </form>
       <div className="foot">Don&apos;t have an account? <Link href="/register">Sign Up</Link></div>
     </Card>
@@ -79,6 +84,7 @@ export function RegisterForm() {
   const [agree, setAgree] = useState(false);
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'form' | 'code'>('form');
+  useEffect(() => { const r = new URLSearchParams(window.location.search).get('ref'); if (r) setF((o) => ({ ...o, referralCode: r.toUpperCase().slice(0, 20) })); }, []);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -97,7 +103,7 @@ export function RegisterForm() {
     try {
       await post('/auth/verify-email', { email, code });
       const m = await login(email, f.password);
-      if (m !== 'OTP') router.replace(homeFor(m.role)); else router.replace('/login');
+      if (typeof m === 'object') router.replace(homeFor(m.role)); else router.replace('/login');
     } catch (err) { setError(msg(err)); } finally { setBusy(false); }
   }
   async function resend() {

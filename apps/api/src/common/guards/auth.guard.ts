@@ -2,6 +2,7 @@ import { CanActivate, ExecutionContext, ForbiddenException, Injectable, Unauthor
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { env } from '../../config/env';
+import { SettingsService } from '../services/settings.service';
 import { PrismaService } from '../../prisma/prisma.service';
 import {
   ALLOW_PASSWORD_CHANGE, AuthUser, IS_PUBLIC, REQUIRE_ACTIVE, ROLES_KEY,
@@ -15,7 +16,14 @@ export class AuthGuard implements CanActivate {
     private readonly reflector: Reflector,
     private readonly jwt: JwtService,
     private readonly prisma: PrismaService,
+    private readonly settings: SettingsService,
   ) {}
+
+  private ips: { at: number; list: string[] } = { at: 0, list: [] };
+  private async allowedIps() {
+    if (Date.now() - this.ips.at > 3_000) this.ips = { at: Date.now(), list: await this.settings.get('security.adminIps') };
+    return this.ips.list;
+  }
 
   async canActivate(ctx: ExecutionContext): Promise<boolean> {
     const targets = [ctx.getHandler(), ctx.getClass()];
@@ -49,8 +57,17 @@ export class AuthGuard implements CanActivate {
     };
     req.user = user;
 
+    const staff = u.role === 'SUPER_ADMIN' || u.role === 'AUDITOR';
+    if (staff) {
+      const allowed = await this.allowedIps();
+      if (allowed.length > 0 && !allowed.includes(req.ip as string)) {
+        throw new ForbiddenException({ code: 'IP_NOT_ALLOWED', message: 'Staff accounts can only be used from the office network.' });
+      }
+    }
     const roles = this.reflector.getAllAndOverride<Role[] | undefined>(ROLES_KEY, targets);
-    if (roles && !roles.includes(user.role)) {
+    // The auditor can look at everything the admin can, but cannot change anything.
+    const auditorReading = user.role === 'AUDITOR' && !!roles?.includes('SUPER_ADMIN') && req.method === 'GET';
+    if (roles && !roles.includes(user.role) && !auditorReading) {
       // Never reveal that another role's area exists.
       throw new ForbiddenException({ code: 'FORBIDDEN', message: 'You do not have access to this.' });
     }

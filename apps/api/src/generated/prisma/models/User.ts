@@ -28,10 +28,12 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   failedLogins: number | null
+  totpLastStep: number | null
 }
 
 export type UserSumAggregateOutputType = {
   failedLogins: number | null
+  totpLastStep: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -46,6 +48,9 @@ export type UserMinAggregateOutputType = {
   failedLogins: number | null
   lockedUntil: Date | null
   lastLoginAt: Date | null
+  totpSecretEnc: string | null
+  totpEnabledAt: Date | null
+  totpLastStep: number | null
   closureRequestedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -63,6 +68,9 @@ export type UserMaxAggregateOutputType = {
   failedLogins: number | null
   lockedUntil: Date | null
   lastLoginAt: Date | null
+  totpSecretEnc: string | null
+  totpEnabledAt: Date | null
+  totpLastStep: number | null
   closureRequestedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -80,6 +88,9 @@ export type UserCountAggregateOutputType = {
   failedLogins: number
   lockedUntil: number
   lastLoginAt: number
+  totpSecretEnc: number
+  totpEnabledAt: number
+  totpLastStep: number
   closureRequestedAt: number
   createdAt: number
   updatedAt: number
@@ -89,10 +100,12 @@ export type UserCountAggregateOutputType = {
 
 export type UserAvgAggregateInputType = {
   failedLogins?: true
+  totpLastStep?: true
 }
 
 export type UserSumAggregateInputType = {
   failedLogins?: true
+  totpLastStep?: true
 }
 
 export type UserMinAggregateInputType = {
@@ -107,6 +120,9 @@ export type UserMinAggregateInputType = {
   failedLogins?: true
   lockedUntil?: true
   lastLoginAt?: true
+  totpSecretEnc?: true
+  totpEnabledAt?: true
+  totpLastStep?: true
   closureRequestedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -124,6 +140,9 @@ export type UserMaxAggregateInputType = {
   failedLogins?: true
   lockedUntil?: true
   lastLoginAt?: true
+  totpSecretEnc?: true
+  totpEnabledAt?: true
+  totpLastStep?: true
   closureRequestedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -141,6 +160,9 @@ export type UserCountAggregateInputType = {
   failedLogins?: true
   lockedUntil?: true
   lastLoginAt?: true
+  totpSecretEnc?: true
+  totpEnabledAt?: true
+  totpLastStep?: true
   closureRequestedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -245,6 +267,9 @@ export type UserGroupByOutputType = {
   failedLogins: number
   lockedUntil: Date | null
   lastLoginAt: Date | null
+  totpSecretEnc: string | null
+  totpEnabledAt: Date | null
+  totpLastStep: number | null
   closureRequestedAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -285,6 +310,9 @@ export type UserWhereInput = {
   failedLogins?: Prisma.IntFilter<"User"> | number
   lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  totpSecretEnc?: Prisma.StringNullableFilter<"User"> | string | null
+  totpEnabledAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  totpLastStep?: Prisma.IntNullableFilter<"User"> | number | null
   closureRequestedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -311,6 +339,9 @@ export type UserOrderByWithRelationInput = {
   failedLogins?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpSecretEnc?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpEnabledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpLastStep?: Prisma.SortOrderInput | Prisma.SortOrder
   closureRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -340,6 +371,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   failedLogins?: Prisma.IntFilter<"User"> | number
   lockedUntil?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  totpSecretEnc?: Prisma.StringNullableFilter<"User"> | string | null
+  totpEnabledAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  totpLastStep?: Prisma.IntNullableFilter<"User"> | number | null
   closureRequestedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -366,6 +400,9 @@ export type UserOrderByWithAggregationInput = {
   failedLogins?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpSecretEnc?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpEnabledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  totpLastStep?: Prisma.SortOrderInput | Prisma.SortOrder
   closureRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -391,6 +428,9 @@ export type UserScalarWhereWithAggregatesInput = {
   failedLogins?: Prisma.IntWithAggregatesFilter<"User"> | number
   lockedUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  totpSecretEnc?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  totpEnabledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  totpLastStep?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
   closureRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -408,6 +448,9 @@ export type UserCreateInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -434,6 +477,9 @@ export type UserUncheckedCreateInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -460,6 +506,9 @@ export type UserUpdateInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -486,6 +535,9 @@ export type UserUncheckedUpdateInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -512,6 +564,9 @@ export type UserCreateManyInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -529,6 +584,9 @@ export type UserUpdateManyMutationInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -546,6 +604,9 @@ export type UserUncheckedUpdateManyInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -563,6 +624,9 @@ export type UserCountOrderByAggregateInput = {
   failedLogins?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  totpSecretEnc?: Prisma.SortOrder
+  totpEnabledAt?: Prisma.SortOrder
+  totpLastStep?: Prisma.SortOrder
   closureRequestedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -570,6 +634,7 @@ export type UserCountOrderByAggregateInput = {
 
 export type UserAvgOrderByAggregateInput = {
   failedLogins?: Prisma.SortOrder
+  totpLastStep?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -584,6 +649,9 @@ export type UserMaxOrderByAggregateInput = {
   failedLogins?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  totpSecretEnc?: Prisma.SortOrder
+  totpEnabledAt?: Prisma.SortOrder
+  totpLastStep?: Prisma.SortOrder
   closureRequestedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -601,6 +669,9 @@ export type UserMinOrderByAggregateInput = {
   failedLogins?: Prisma.SortOrder
   lockedUntil?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  totpSecretEnc?: Prisma.SortOrder
+  totpEnabledAt?: Prisma.SortOrder
+  totpLastStep?: Prisma.SortOrder
   closureRequestedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -608,6 +679,7 @@ export type UserMinOrderByAggregateInput = {
 
 export type UserSumOrderByAggregateInput = {
   failedLogins?: Prisma.SortOrder
+  totpLastStep?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -642,6 +714,18 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type IntFieldUpdateOperationsInput = {
   set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
   increment?: number
   decrement?: number
   multiply?: number
@@ -794,6 +878,9 @@ export type UserCreateWithoutSessionsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -819,6 +906,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -860,6 +950,9 @@ export type UserUpdateWithoutSessionsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -885,6 +978,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -910,6 +1006,9 @@ export type UserCreateWithoutOtpsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -935,6 +1034,9 @@ export type UserUncheckedCreateWithoutOtpsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -976,6 +1078,9 @@ export type UserUpdateWithoutOtpsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1001,6 +1106,9 @@ export type UserUncheckedUpdateWithoutOtpsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1026,6 +1134,9 @@ export type UserCreateWithoutConsentsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1051,6 +1162,9 @@ export type UserUncheckedCreateWithoutConsentsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1092,6 +1206,9 @@ export type UserUpdateWithoutConsentsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1117,6 +1234,9 @@ export type UserUncheckedUpdateWithoutConsentsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1142,6 +1262,9 @@ export type UserCreateWithoutInvestorInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1167,6 +1290,9 @@ export type UserUncheckedCreateWithoutInvestorInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1208,6 +1334,9 @@ export type UserUpdateWithoutInvestorInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1233,6 +1362,9 @@ export type UserUncheckedUpdateWithoutInvestorInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1258,6 +1390,9 @@ export type UserCreateWithoutAgentInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1283,6 +1418,9 @@ export type UserUncheckedCreateWithoutAgentInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1324,6 +1462,9 @@ export type UserUpdateWithoutAgentInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1349,6 +1490,9 @@ export type UserUncheckedUpdateWithoutAgentInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1374,6 +1518,9 @@ export type UserCreateWithoutLedgerAccountsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1399,6 +1546,9 @@ export type UserUncheckedCreateWithoutLedgerAccountsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1440,6 +1590,9 @@ export type UserUpdateWithoutLedgerAccountsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1465,6 +1618,9 @@ export type UserUncheckedUpdateWithoutLedgerAccountsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1490,6 +1646,9 @@ export type UserCreateWithoutNotificationsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1515,6 +1674,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1556,6 +1718,9 @@ export type UserUpdateWithoutNotificationsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1581,6 +1746,9 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1606,6 +1774,9 @@ export type UserCreateWithoutDeviceTokensInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1631,6 +1802,9 @@ export type UserUncheckedCreateWithoutDeviceTokensInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1672,6 +1846,9 @@ export type UserUpdateWithoutDeviceTokensInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1697,6 +1874,9 @@ export type UserUncheckedUpdateWithoutDeviceTokensInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1722,6 +1902,9 @@ export type UserCreateWithoutTicketsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1747,6 +1930,9 @@ export type UserUncheckedCreateWithoutTicketsInput = {
   failedLogins?: number
   lockedUntil?: Date | string | null
   lastLoginAt?: Date | string | null
+  totpSecretEnc?: string | null
+  totpEnabledAt?: Date | string | null
+  totpLastStep?: number | null
   closureRequestedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1788,6 +1974,9 @@ export type UserUpdateWithoutTicketsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1813,6 +2002,9 @@ export type UserUncheckedUpdateWithoutTicketsInput = {
   failedLogins?: Prisma.IntFieldUpdateOperationsInput | number
   lockedUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpSecretEnc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totpEnabledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totpLastStep?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   closureRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1923,6 +2115,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   failedLogins?: boolean
   lockedUntil?: boolean
   lastLoginAt?: boolean
+  totpSecretEnc?: boolean
+  totpEnabledAt?: boolean
+  totpLastStep?: boolean
   closureRequestedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1950,6 +2145,9 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   failedLogins?: boolean
   lockedUntil?: boolean
   lastLoginAt?: boolean
+  totpSecretEnc?: boolean
+  totpEnabledAt?: boolean
+  totpLastStep?: boolean
   closureRequestedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1967,6 +2165,9 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   failedLogins?: boolean
   lockedUntil?: boolean
   lastLoginAt?: boolean
+  totpSecretEnc?: boolean
+  totpEnabledAt?: boolean
+  totpLastStep?: boolean
   closureRequestedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1984,12 +2185,15 @@ export type UserSelectScalar = {
   failedLogins?: boolean
   lockedUntil?: boolean
   lastLoginAt?: boolean
+  totpSecretEnc?: boolean
+  totpEnabledAt?: boolean
+  totpLastStep?: boolean
   closureRequestedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "phone" | "passwordHash" | "role" | "status" | "mustChangePassword" | "emailVerifiedAt" | "failedLogins" | "lockedUntil" | "lastLoginAt" | "closureRequestedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "phone" | "passwordHash" | "role" | "status" | "mustChangePassword" | "emailVerifiedAt" | "failedLogins" | "lockedUntil" | "lastLoginAt" | "totpSecretEnc" | "totpEnabledAt" | "totpLastStep" | "closureRequestedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   investor?: boolean | Prisma.User$investorArgs<ExtArgs>
   agent?: boolean | Prisma.User$agentArgs<ExtArgs>
@@ -2030,6 +2234,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     failedLogins: number
     lockedUntil: Date | null
     lastLoginAt: Date | null
+    totpSecretEnc: string | null
+    totpEnabledAt: Date | null
+    totpLastStep: number | null
     closureRequestedAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -2476,6 +2683,9 @@ export interface UserFieldRefs {
   readonly failedLogins: Prisma.FieldRef<"User", 'Int'>
   readonly lockedUntil: Prisma.FieldRef<"User", 'DateTime'>
   readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly totpSecretEnc: Prisma.FieldRef<"User", 'String'>
+  readonly totpEnabledAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly totpLastStep: Prisma.FieldRef<"User", 'Int'>
   readonly closureRequestedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>

@@ -523,14 +523,6 @@ export type ShareCategoryScalarRelationFilter = {
   isNot?: Prisma.ShareCategoryWhereInput
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type ShareCategoryCreateNestedOneWithoutPriceHistoryInput = {
   create?: Prisma.XOR<Prisma.ShareCategoryCreateWithoutPriceHistoryInput, Prisma.ShareCategoryUncheckedCreateWithoutPriceHistoryInput>
   connectOrCreate?: Prisma.ShareCategoryCreateOrConnectWithoutPriceHistoryInput

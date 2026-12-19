@@ -20,11 +20,12 @@ export class StatementService {
   constructor(private readonly prisma: PrismaService, private readonly portfolio: PortfolioService, private readonly settings: SettingsService) {}
 
   /** The period is date AND time, so it can be a month, a day or a few hours. */
-  async forInvestor(investorId: string, from: Date, to: Date): Promise<StatementResult> {
+  async forInvestor(investorId: string, from: Date, to: Date, opts: { walletDetail?: boolean } = {}): Promise<StatementResult> {
+    const wd = opts.walletDetail !== false; // an agent's copy leaves out the investor's wallet and email
     const inv = await this.prisma.investor.findUniqueOrThrow({ where: { id: investorId }, include: { user: { select: { email: true } }, agent: { select: { fullName: true } } } });
     const [summary, wallet, company] = await Promise.all([this.portfolio.forInvestor(investorId), this.portfolio.wallet(inv.userId), this.settings.get('company.name')]);
 
-    const acct = await this.prisma.ledgerAccount.findFirst({ where: { type: 'INVESTOR_AVAILABLE', userId: inv.userId } });
+    const acct = wd ? await this.prisma.ledgerAccount.findFirst({ where: { type: 'INVESTOR_AVAILABLE', userId: inv.userId } }) : null;
     const lines = acct ? await this.prisma.ledgerLine.findMany({ where: { accountId: acct.id, createdAt: { gte: from, lte: to } }, orderBy: { createdAt: 'asc' }, include: { journal: true }, take: 2000 }) : [];
     const losses = await this.prisma.investmentLoss.findMany({ where: { investment: { investorId }, createdAt: { gte: from, lte: to } }, include: { investment: { select: { reference: true } } }, orderBy: { createdAt: 'asc' } });
 
@@ -48,7 +49,7 @@ export class StatementService {
     doc.fillColor('#111827').y = 90;
 
     doc.font('Helvetica-Bold').fontSize(14).fillColor(NAVY).text(inv.fullName, 40, 90);
-    doc.font('Helvetica').fontSize(9).fillColor(MUTED).text(`${inv.user.email}  ·  Statement ${reference}`, 40, doc.y + 2);
+    doc.font('Helvetica').fontSize(9).fillColor(MUTED).text(`${wd ? inv.user.email + '  ·  ' : ''}Statement ${reference}`, 40, doc.y + 2);
     doc.text(`Period: ${when(from)} to ${when(to)} (Malaysia time)`).text(`Created: ${when(new Date())}`);
 
     heading('Summary (live position)');
@@ -65,7 +66,7 @@ export class StatementService {
     doc.y = top; box('Loss recorded', fmt(t.loss), Number(t.loss) > 0 ? '#B42318' : NAVY, 2);
     doc.y = top; box(t.netIsLoss ? 'Net result (LOSS)' : 'Net result (PROFIT)', `${t.netIsLoss ? '−' : ''}${fmt(t.netResult)}`, t.netIsLoss ? '#B42318' : '#138A5B', 3);
     doc.y = top + 58;
-    doc.font('Helvetica').fontSize(9).fillColor('#111827').text(`Profit still to be paid: ${fmt(t.profitPending)}   ·   Wallet available: ${fmt(wallet.available)}   ·   On hold: ${fmt(wallet.reserved)}`, 40, doc.y);
+    doc.font('Helvetica').fontSize(9).fillColor('#111827').text(`Profit still to be paid: ${fmt(t.profitPending)}${wd ? `   ·   Wallet available: ${fmt(wallet.available)}   ·   On hold: ${fmt(wallet.reserved)}` : ''}`, 40, doc.y);
 
     heading('Your investments');
     const cols = [{ t: 'Reference', w: 92 }, { t: 'Plan', w: 100 }, { t: 'Status', w: 62 }, { t: 'Invested', w: 62, align: 'right' as const }, { t: 'Profit paid', w: 62, align: 'right' as const }, { t: 'Loss', w: 52, align: 'right' as const }, { t: 'Paid on', w: 85 }];
@@ -82,6 +83,7 @@ export class StatementService {
       for (const l of losses) { ensure(28); doc.font('Helvetica-Bold').fontSize(9).fillColor('#B42318').text(`${fmt(l.amount.toString())}  ·  ${l.investment.reference}  ·  ${l.lossDate.toISOString().slice(0, 10)}`, 40, doc.y); doc.font('Helvetica').fontSize(8.5).fillColor('#111827').text(l.reason, 40, doc.y, { width: W }); doc.moveDown(0.4); }
     }
 
+    if (wd) {
     heading('Wallet activity in this period');
     const tc = [{ t: 'Date and time', w: 100 }, { t: 'Description', w: 215 }, { t: 'Money in', w: 70, align: 'right' as const }, { t: 'Money out', w: 70, align: 'right' as const }, { t: 'Balance', w: 60, align: 'right' as const }];
     row(tc.map((c) => ({ ...c, bold: true, color: MUTED })), doc.y); doc.y += 14;
@@ -96,6 +98,7 @@ export class StatementService {
     if (lines.length === 0) doc.font('Helvetica').fontSize(9).fillColor(MUTED).text('No wallet activity in this period.', 40, doc.y);
     else { ensure(20); doc.font('Helvetica-Bold').fontSize(9).fillColor(NAVY).text(`Total in ${fmt(fromSen(cin))}   ·   Total out ${fmt(fromSen(cout))}`, 40, doc.y + 4); }
 
+    }
     doc.moveDown(2).font('Helvetica').fontSize(7.5).fillColor(MUTED).text('Returns are not guaranteed and can be lower than projected. Figures come from the company ledger and match the records in your account. If anything looks wrong, please contact support and quote the statement reference.', 40, doc.y, { width: W });
     const range = doc.bufferedPageRange();
     void range;

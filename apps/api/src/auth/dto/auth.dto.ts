@@ -29,6 +29,9 @@ export class AgentApplyDto {
   @IsString() @MaxLength(128) password!: string;
   @IsString() confirmPassword!: string;
   @IsOptional() @trim() @IsString() @MaxLength(1000) experienceNote?: string;
+  @IsOptional() @trim() @IsString() @MaxLength(160) businessName?: string;
+  @IsOptional() @trim() @IsString() @MaxLength(40) ssmNumber?: string;
+  @IsOptional() @trim() @IsString() @MaxLength(400) businessAddress?: string;
   @IsBoolean() acceptTerms!: boolean;
 }
 
@@ -44,6 +47,7 @@ export class EmailOnlyDto {
 export class LoginDto {
   @lower() @IsEmail() email!: string;
   @IsString() @MaxLength(128) password!: string;
+  @IsOptional() @IsString() @Matches(/^\d{6}$/, { message: 'The authenticator code has 6 digits.' }) totp?: string;
 }
 
 export class LoginOtpDto {

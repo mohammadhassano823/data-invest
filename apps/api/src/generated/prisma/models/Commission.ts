@@ -44,6 +44,11 @@ export type CommissionMinAggregateOutputType = {
   amount: runtime.Decimal | null
   status: $Enums.CommissionStatus | null
   paymentReference: string | null
+  proofKey: string | null
+  approvedById: string | null
+  paidById: string | null
+  paidAt: Date | null
+  reversalReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,6 +61,11 @@ export type CommissionMaxAggregateOutputType = {
   amount: runtime.Decimal | null
   status: $Enums.CommissionStatus | null
   paymentReference: string | null
+  proofKey: string | null
+  approvedById: string | null
+  paidById: string | null
+  paidAt: Date | null
+  reversalReason: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +78,11 @@ export type CommissionCountAggregateOutputType = {
   amount: number
   status: number
   paymentReference: number
+  proofKey: number
+  approvedById: number
+  paidById: number
+  paidAt: number
+  reversalReason: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -92,6 +107,11 @@ export type CommissionMinAggregateInputType = {
   amount?: true
   status?: true
   paymentReference?: true
+  proofKey?: true
+  approvedById?: true
+  paidById?: true
+  paidAt?: true
+  reversalReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -104,6 +124,11 @@ export type CommissionMaxAggregateInputType = {
   amount?: true
   status?: true
   paymentReference?: true
+  proofKey?: true
+  approvedById?: true
+  paidById?: true
+  paidAt?: true
+  reversalReason?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -116,6 +141,11 @@ export type CommissionCountAggregateInputType = {
   amount?: true
   status?: true
   paymentReference?: true
+  proofKey?: true
+  approvedById?: true
+  paidById?: true
+  paidAt?: true
+  reversalReason?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -215,6 +245,11 @@ export type CommissionGroupByOutputType = {
   amount: runtime.Decimal
   status: $Enums.CommissionStatus
   paymentReference: string | null
+  proofKey: string | null
+  approvedById: string | null
+  paidById: string | null
+  paidAt: Date | null
+  reversalReason: string | null
   createdAt: Date
   updatedAt: Date
   _count: CommissionCountAggregateOutputType | null
@@ -250,6 +285,11 @@ export type CommissionWhereInput = {
   amount?: Prisma.DecimalFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFilter<"Commission"> | $Enums.CommissionStatus
   paymentReference?: Prisma.StringNullableFilter<"Commission"> | string | null
+  proofKey?: Prisma.StringNullableFilter<"Commission"> | string | null
+  approvedById?: Prisma.StringNullableFilter<"Commission"> | string | null
+  paidById?: Prisma.StringNullableFilter<"Commission"> | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Commission"> | Date | string | null
+  reversalReason?: Prisma.StringNullableFilter<"Commission"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Commission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Commission"> | Date | string
   agent?: Prisma.XOR<Prisma.AgentScalarRelationFilter, Prisma.AgentWhereInput>
@@ -264,6 +304,11 @@ export type CommissionOrderByWithRelationInput = {
   amount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentReference?: Prisma.SortOrderInput | Prisma.SortOrder
+  proofKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidById?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reversalReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   agent?: Prisma.AgentOrderByWithRelationInput
@@ -281,6 +326,11 @@ export type CommissionWhereUniqueInput = Prisma.AtLeast<{
   amount?: Prisma.DecimalFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFilter<"Commission"> | $Enums.CommissionStatus
   paymentReference?: Prisma.StringNullableFilter<"Commission"> | string | null
+  proofKey?: Prisma.StringNullableFilter<"Commission"> | string | null
+  approvedById?: Prisma.StringNullableFilter<"Commission"> | string | null
+  paidById?: Prisma.StringNullableFilter<"Commission"> | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Commission"> | Date | string | null
+  reversalReason?: Prisma.StringNullableFilter<"Commission"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Commission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Commission"> | Date | string
   agent?: Prisma.XOR<Prisma.AgentScalarRelationFilter, Prisma.AgentWhereInput>
@@ -295,6 +345,11 @@ export type CommissionOrderByWithAggregationInput = {
   amount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentReference?: Prisma.SortOrderInput | Prisma.SortOrder
+  proofKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidById?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reversalReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CommissionCountOrderByAggregateInput
@@ -315,6 +370,11 @@ export type CommissionScalarWhereWithAggregatesInput = {
   amount?: Prisma.DecimalWithAggregatesFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusWithAggregatesFilter<"Commission"> | $Enums.CommissionStatus
   paymentReference?: Prisma.StringNullableWithAggregatesFilter<"Commission"> | string | null
+  proofKey?: Prisma.StringNullableWithAggregatesFilter<"Commission"> | string | null
+  approvedById?: Prisma.StringNullableWithAggregatesFilter<"Commission"> | string | null
+  paidById?: Prisma.StringNullableWithAggregatesFilter<"Commission"> | string | null
+  paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Commission"> | Date | string | null
+  reversalReason?: Prisma.StringNullableWithAggregatesFilter<"Commission"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Commission"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Commission"> | Date | string
 }
@@ -325,6 +385,11 @@ export type CommissionCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
   paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   agent: Prisma.AgentCreateNestedOneWithoutCommissionsInput
@@ -339,6 +404,11 @@ export type CommissionUncheckedCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
   paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -349,6 +419,11 @@ export type CommissionUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   agent?: Prisma.AgentUpdateOneRequiredWithoutCommissionsNestedInput
@@ -363,6 +438,11 @@ export type CommissionUncheckedUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -375,6 +455,11 @@ export type CommissionCreateManyInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
   paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -385,6 +470,11 @@ export type CommissionUpdateManyMutationInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -397,6 +487,11 @@ export type CommissionUncheckedUpdateManyInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -424,6 +519,11 @@ export type CommissionCountOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentReference?: Prisma.SortOrder
+  proofKey?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrder
+  paidById?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  reversalReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -441,6 +541,11 @@ export type CommissionMaxOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentReference?: Prisma.SortOrder
+  proofKey?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrder
+  paidById?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  reversalReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -453,6 +558,11 @@ export type CommissionMinOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentReference?: Prisma.SortOrder
+  proofKey?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrder
+  paidById?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
+  reversalReason?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -546,6 +656,11 @@ export type CommissionCreateWithoutAgentInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
   paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   investment: Prisma.InvestmentCreateNestedOneWithoutCommissionInput
@@ -558,6 +673,11 @@ export type CommissionUncheckedCreateWithoutAgentInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
   paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -599,6 +719,11 @@ export type CommissionScalarWhereInput = {
   amount?: Prisma.DecimalFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFilter<"Commission"> | $Enums.CommissionStatus
   paymentReference?: Prisma.StringNullableFilter<"Commission"> | string | null
+  proofKey?: Prisma.StringNullableFilter<"Commission"> | string | null
+  approvedById?: Prisma.StringNullableFilter<"Commission"> | string | null
+  paidById?: Prisma.StringNullableFilter<"Commission"> | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Commission"> | Date | string | null
+  reversalReason?: Prisma.StringNullableFilter<"Commission"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Commission"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Commission"> | Date | string
 }
@@ -609,6 +734,11 @@ export type CommissionCreateWithoutInvestmentInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
   paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   agent: Prisma.AgentCreateNestedOneWithoutCommissionsInput
@@ -621,6 +751,11 @@ export type CommissionUncheckedCreateWithoutInvestmentInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
   paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -647,6 +782,11 @@ export type CommissionUpdateWithoutInvestmentInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   agent?: Prisma.AgentUpdateOneRequiredWithoutCommissionsNestedInput
@@ -659,6 +799,11 @@ export type CommissionUncheckedUpdateWithoutInvestmentInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -670,6 +815,11 @@ export type CommissionCreateManyAgentInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
   paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -680,6 +830,11 @@ export type CommissionUpdateWithoutAgentInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   investment?: Prisma.InvestmentUpdateOneRequiredWithoutCommissionNestedInput
@@ -692,6 +847,11 @@ export type CommissionUncheckedUpdateWithoutAgentInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -703,6 +863,11 @@ export type CommissionUncheckedUpdateManyWithoutAgentInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -717,6 +882,11 @@ export type CommissionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   amount?: boolean
   status?: boolean
   paymentReference?: boolean
+  proofKey?: boolean
+  approvedById?: boolean
+  paidById?: boolean
+  paidAt?: boolean
+  reversalReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
@@ -731,6 +901,11 @@ export type CommissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   amount?: boolean
   status?: boolean
   paymentReference?: boolean
+  proofKey?: boolean
+  approvedById?: boolean
+  paidById?: boolean
+  paidAt?: boolean
+  reversalReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
@@ -745,6 +920,11 @@ export type CommissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   amount?: boolean
   status?: boolean
   paymentReference?: boolean
+  proofKey?: boolean
+  approvedById?: boolean
+  paidById?: boolean
+  paidAt?: boolean
+  reversalReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
@@ -759,11 +939,16 @@ export type CommissionSelectScalar = {
   amount?: boolean
   status?: boolean
   paymentReference?: boolean
+  proofKey?: boolean
+  approvedById?: boolean
+  paidById?: boolean
+  paidAt?: boolean
+  reversalReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CommissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "agentId" | "investmentId" | "ratePercent" | "amount" | "status" | "paymentReference" | "createdAt" | "updatedAt", ExtArgs["result"]["commission"]>
+export type CommissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "agentId" | "investmentId" | "ratePercent" | "amount" | "status" | "paymentReference" | "proofKey" | "approvedById" | "paidById" | "paidAt" | "reversalReason" | "createdAt" | "updatedAt", ExtArgs["result"]["commission"]>
 export type CommissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
   investment?: boolean | Prisma.InvestmentDefaultArgs<ExtArgs>
@@ -791,6 +976,11 @@ export type $CommissionPayload<ExtArgs extends runtime.Types.Extensions.Internal
     amount: runtime.Decimal
     status: $Enums.CommissionStatus
     paymentReference: string | null
+    proofKey: string | null
+    approvedById: string | null
+    paidById: string | null
+    paidAt: Date | null
+    reversalReason: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["commission"]>
@@ -1225,6 +1415,11 @@ export interface CommissionFieldRefs {
   readonly amount: Prisma.FieldRef<"Commission", 'Decimal'>
   readonly status: Prisma.FieldRef<"Commission", 'CommissionStatus'>
   readonly paymentReference: Prisma.FieldRef<"Commission", 'String'>
+  readonly proofKey: Prisma.FieldRef<"Commission", 'String'>
+  readonly approvedById: Prisma.FieldRef<"Commission", 'String'>
+  readonly paidById: Prisma.FieldRef<"Commission", 'String'>
+  readonly paidAt: Prisma.FieldRef<"Commission", 'DateTime'>
+  readonly reversalReason: Prisma.FieldRef<"Commission", 'String'>
   readonly createdAt: Prisma.FieldRef<"Commission", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Commission", 'DateTime'>
 }

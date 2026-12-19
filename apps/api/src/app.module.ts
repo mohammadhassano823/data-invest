@@ -8,7 +8,8 @@ import { AuthService } from './auth/auth.service';
 import { CommonModule } from './common/common.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { AuthGuard } from './common/guards/auth.guard';
-import { AgentController } from './agent/agent.controller';
+import { SecurityModule } from './security/security.module';
+import { AgentModule } from './agent/agent.module';
 import { AuditController } from './admin/audit.controller';
 import { InvestorController } from './investor/investor.controller';
 import { StorageModule } from './storage/storage.module';
@@ -38,6 +39,8 @@ import { PrismaModule } from './prisma/prisma.module';
     WithdrawalsModule,
     SharesModule,
     PortfolioModule,
+    AgentModule,
+    SecurityModule,
     JwtModule.register({}),
     ScheduleModule.forRoot(),
     ThrottlerModule.forRoot({
@@ -45,7 +48,7 @@ import { PrismaModule } from './prisma/prisma.module';
       skipIf: () => process.env.THROTTLE_OFF === '1', // only tests switch this on
     }),
   ],
-  controllers: [AuthController, HealthController, AuditController, InvestorController, AgentController],
+  controllers: [AuthController, HealthController, AuditController, InvestorController],
   providers: [
     AuthService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },

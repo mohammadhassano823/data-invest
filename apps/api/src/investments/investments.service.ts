@@ -1,3 +1,4 @@
+import { CommissionService } from '../agent/commission.service';
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { addDays, fromSen, project, todayMY, toSen } from '@datainvest/shared';
 import { Prisma } from '../generated/prisma/client';
@@ -24,6 +25,7 @@ export class InvestmentsService {
     private readonly prisma: PrismaService, private readonly ledger: LedgerService, private readonly access: AccessService,
     private readonly refs: ReferenceService, private readonly audit: AuditService, private readonly notes: NotificationsService,
     private readonly plans: PlansService, private readonly returns: ReturnsService,
+    private readonly commissions: CommissionService,
   ) {}
 
   private view(i: Prisma.InvestmentGetPayload<{ include: { planVersion: true; returns: true } }>) {
@@ -176,8 +178,9 @@ export class InvestmentsService {
       await tx.statusHistory.create({ data: { entityType: 'INVESTMENT', entityId: id, fromStatus: 'UNDER_REVIEW', toStatus: 'ACTIVE', actorId: a.id } });
       await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'INVESTMENT_APPROVED', recordType: 'Investment', recordId: id, newValue: { start: pr.startDate, maturity: pr.maturityDate }, ipAddress: ip }, tx);
       await this.notes.notify({ userId: i.investor.userId, type: 'INVESTMENT', title: 'Investment active', message: `Your investment ${i.reference} is active. It matures on ${pr.maturityDate}.`, link: `/investor/investments/${id}` }, tx);
+      await this.commissions.accrue(tx, id);
       return { ok: true, alreadyActive: false };
-    });
+    }, { timeout: 30_000, maxWait: 10_000 });
   }
 
   async reject(id: string, a: Actor, reason: string | undefined, ip?: string) {

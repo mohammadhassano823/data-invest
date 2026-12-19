@@ -10,6 +10,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { AuditService } from '../common/services/audit.service';
 import { CryptoService } from '../common/services/crypto.service';
 import { OtpService } from '../common/services/otp.service';
+import { TotpService } from '../common/services/totp.service';
 import { SettingsService } from '../common/services/settings.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { DUMMY_HASH, hashPassword, passwordProblem, verifyPassword } from './password';
@@ -23,6 +24,8 @@ export interface Ctx {
 const ACCESS_TTL_SECONDS = 15 * 60;
 const BAD_LOGIN = { code: 'BAD_CREDENTIALS', message: 'The email or password is not correct.' };
 
+const isStaff = (r: string) => r === 'SUPER_ADMIN' || r === 'AUDITOR';
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -33,6 +36,7 @@ export class AuthService {
     private readonly audit: AuditService,
     private readonly settings: SettingsService,
     private readonly notifications: NotificationsService,
+    private readonly totp: TotpService,
   ) {}
 
   // ───────────── Registration ─────────────
@@ -124,7 +128,7 @@ export class AuthService {
       const u = await tx.user.create({
         data: {
           email: dto.email, phone: dto.phone, passwordHash, role: 'AGENT',
-          agent: { create: { fullName: dto.fullName, country: dto.country.toUpperCase(), experienceNote: dto.experienceNote } },
+          agent: { create: { fullName: dto.fullName, country: dto.country.toUpperCase(), experienceNote: dto.experienceNote, businessName: dto.businessName, ssmNumber: dto.ssmNumber, businessAddress: dto.businessAddress } },
         },
       });
       await tx.consent.createMany({ data: docs.map((d) => ({ userId: u.id, documentId: d.id, ipAddress: ctx.ip })) });
@@ -149,7 +153,7 @@ export class AuthService {
   async resendOtp(email: string, purpose: 'EMAIL_VERIFY' | 'LOGIN') {
     const user = await this.prisma.user.findUnique({ where: { email } });
     // Same reply whether or not the account exists.
-    if (user && ((purpose === 'EMAIL_VERIFY' && !user.emailVerifiedAt) || (purpose === 'LOGIN' && user.role === 'SUPER_ADMIN'))) {
+    if (user && ((purpose === 'EMAIL_VERIFY' && !user.emailVerifiedAt) || (purpose === 'LOGIN' && isStaff(user.role)))) {
       return this.otp.issue({ purpose, email, userId: user.id });
     }
     return { resendAfterSeconds: await this.settings.get('security.otpResendSeconds'), validMinutes: await this.settings.get('security.otpMinutes') };
@@ -189,7 +193,21 @@ export class AuthService {
     }
 
     // Super Admin always needs an OTP (section 7.1). Only the developer TEST_MODE (impossible in production) skips it.
-    if (user.role === 'SUPER_ADMIN' && !env.testMode) {
+    // Staff with an authenticator app use it instead of the emailed code (it also works without email).
+    if (isStaff(user.role) && user.totpEnabledAt) {
+      if (!dto.totp) return { totpRequired: true };
+      if (!(await this.totp.verifyLogin(user, dto.totp))) {
+        const maxTries = await this.settings.get('security.loginMaxTries');
+        const lockMinutes = await this.settings.get('security.lockMinutes');
+        const failed = user.failedLogins + 1;
+        const lock = failed >= maxTries ? new Date(Date.now() + lockMinutes * 60_000) : null;
+        await this.prisma.user.update({ where: { id: user.id }, data: { failedLogins: lock ? 0 : failed, lockedUntil: lock } });
+        await this.audit.log({ actorId: user.id, actorRole: user.role, action: 'AUTH_TOTP_FAILED', recordType: 'User', recordId: user.id, ipAddress: ctx.ip });
+        throw new UnauthorizedException({ code: 'BAD_TOTP', message: 'That authenticator code is wrong or was already used. Wait for the next code and try again.' });
+      }
+      return this.startSession(user, ctx);
+    }
+    if (isStaff(user.role) && !env.testMode) {
       const otp = await this.otp.issue({ purpose: 'LOGIN', email: user.email, userId: user.id });
       return { otpRequired: true, ...otp };
     }
@@ -207,7 +225,7 @@ export class AuthService {
   async loginVerifyOtp(email: string, code: string, ctx: Ctx) {
     const { userId } = await this.otp.verify({ purpose: 'LOGIN', email, code });
     const user = await this.prisma.user.findFirst({ where: { id: userId ?? undefined, email } });
-    if (!user || user.role !== 'SUPER_ADMIN') throw new UnauthorizedException(BAD_LOGIN);
+    if (!user || !isStaff(user.role)) throw new UnauthorizedException(BAD_LOGIN);
     return this.startSession(user, ctx);
   }
 

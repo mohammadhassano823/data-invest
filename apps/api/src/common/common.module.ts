@@ -6,13 +6,14 @@ import { OtpService } from './services/otp.service';
 import { RealMoneyService } from './services/real-money.service';
 import { AccessService } from './services/access.service';
 import { ReferenceService } from './services/reference.service';
+import { TotpService } from './services/totp.service';
 import { SettingsService } from './services/settings.service';
 import { IdempotencyInterceptor } from './interceptors/idempotency.interceptor';
 import { NotificationsService } from '../notifications/notifications.service';
 
 const providers = [
   AccessService, AuditService, CryptoService, MailService, OtpService, RealMoneyService,
-  ReferenceService, SettingsService, IdempotencyInterceptor, NotificationsService,
+  ReferenceService, SettingsService, TotpService, IdempotencyInterceptor, NotificationsService,
 ];
 
 @Global()

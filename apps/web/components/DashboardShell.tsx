@@ -24,10 +24,10 @@ export default function DashboardShell({
     if (!ready) return;
     if (!me) router.replace('/login');
     else if (me.mustChangePassword) router.replace('/change-password');
-    else if (me.role !== role) router.replace(homeFor(me.role));
+    else if (me.role !== role && !(me.role === 'AUDITOR' && role === 'SUPER_ADMIN')) router.replace(homeFor(me.role));
   }, [ready, me, role, router]);
 
-  if (!ready || !me || me.role !== role) return <div className="dash-loading">Loading…</div>;
+  if (!ready || !me || (me.role !== role && !(me.role === 'AUDITOR' && role === 'SUPER_ADMIN'))) return <div className="dash-loading">Loading…</div>;
   const name = displayName(me);
 
   return (

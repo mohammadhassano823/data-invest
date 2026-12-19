@@ -30,6 +30,10 @@ export type AgentMinAggregateOutputType = {
   fullName: string | null
   country: string | null
   experienceNote: string | null
+  businessName: string | null
+  ssmNumber: string | null
+  businessAddress: string | null
+  rejectionReason: string | null
   referralCode: string | null
   status: $Enums.AgentStatus | null
   approvedAt: Date | null
@@ -43,6 +47,10 @@ export type AgentMaxAggregateOutputType = {
   fullName: string | null
   country: string | null
   experienceNote: string | null
+  businessName: string | null
+  ssmNumber: string | null
+  businessAddress: string | null
+  rejectionReason: string | null
   referralCode: string | null
   status: $Enums.AgentStatus | null
   approvedAt: Date | null
@@ -56,6 +64,10 @@ export type AgentCountAggregateOutputType = {
   fullName: number
   country: number
   experienceNote: number
+  businessName: number
+  ssmNumber: number
+  businessAddress: number
+  rejectionReason: number
   referralCode: number
   status: number
   approvedAt: number
@@ -71,6 +83,10 @@ export type AgentMinAggregateInputType = {
   fullName?: true
   country?: true
   experienceNote?: true
+  businessName?: true
+  ssmNumber?: true
+  businessAddress?: true
+  rejectionReason?: true
   referralCode?: true
   status?: true
   approvedAt?: true
@@ -84,6 +100,10 @@ export type AgentMaxAggregateInputType = {
   fullName?: true
   country?: true
   experienceNote?: true
+  businessName?: true
+  ssmNumber?: true
+  businessAddress?: true
+  rejectionReason?: true
   referralCode?: true
   status?: true
   approvedAt?: true
@@ -97,6 +117,10 @@ export type AgentCountAggregateInputType = {
   fullName?: true
   country?: true
   experienceNote?: true
+  businessName?: true
+  ssmNumber?: true
+  businessAddress?: true
+  rejectionReason?: true
   referralCode?: true
   status?: true
   approvedAt?: true
@@ -183,6 +207,10 @@ export type AgentGroupByOutputType = {
   fullName: string
   country: string
   experienceNote: string | null
+  businessName: string | null
+  ssmNumber: string | null
+  businessAddress: string | null
+  rejectionReason: string | null
   referralCode: string | null
   status: $Enums.AgentStatus
   approvedAt: Date | null
@@ -217,6 +245,10 @@ export type AgentWhereInput = {
   fullName?: Prisma.StringFilter<"Agent"> | string
   country?: Prisma.StringFilter<"Agent"> | string
   experienceNote?: Prisma.StringNullableFilter<"Agent"> | string | null
+  businessName?: Prisma.StringNullableFilter<"Agent"> | string | null
+  ssmNumber?: Prisma.StringNullableFilter<"Agent"> | string | null
+  businessAddress?: Prisma.StringNullableFilter<"Agent"> | string | null
+  rejectionReason?: Prisma.StringNullableFilter<"Agent"> | string | null
   referralCode?: Prisma.StringNullableFilter<"Agent"> | string | null
   status?: Prisma.EnumAgentStatusFilter<"Agent"> | $Enums.AgentStatus
   approvedAt?: Prisma.DateTimeNullableFilter<"Agent"> | Date | string | null
@@ -236,6 +268,10 @@ export type AgentOrderByWithRelationInput = {
   fullName?: Prisma.SortOrder
   country?: Prisma.SortOrder
   experienceNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  businessName?: Prisma.SortOrderInput | Prisma.SortOrder
+  ssmNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  businessAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   referralCode?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -259,6 +295,10 @@ export type AgentWhereUniqueInput = Prisma.AtLeast<{
   fullName?: Prisma.StringFilter<"Agent"> | string
   country?: Prisma.StringFilter<"Agent"> | string
   experienceNote?: Prisma.StringNullableFilter<"Agent"> | string | null
+  businessName?: Prisma.StringNullableFilter<"Agent"> | string | null
+  ssmNumber?: Prisma.StringNullableFilter<"Agent"> | string | null
+  businessAddress?: Prisma.StringNullableFilter<"Agent"> | string | null
+  rejectionReason?: Prisma.StringNullableFilter<"Agent"> | string | null
   status?: Prisma.EnumAgentStatusFilter<"Agent"> | $Enums.AgentStatus
   approvedAt?: Prisma.DateTimeNullableFilter<"Agent"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Agent"> | Date | string
@@ -277,6 +317,10 @@ export type AgentOrderByWithAggregationInput = {
   fullName?: Prisma.SortOrder
   country?: Prisma.SortOrder
   experienceNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  businessName?: Prisma.SortOrderInput | Prisma.SortOrder
+  ssmNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  businessAddress?: Prisma.SortOrderInput | Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   referralCode?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -296,6 +340,10 @@ export type AgentScalarWhereWithAggregatesInput = {
   fullName?: Prisma.StringWithAggregatesFilter<"Agent"> | string
   country?: Prisma.StringWithAggregatesFilter<"Agent"> | string
   experienceNote?: Prisma.StringNullableWithAggregatesFilter<"Agent"> | string | null
+  businessName?: Prisma.StringNullableWithAggregatesFilter<"Agent"> | string | null
+  ssmNumber?: Prisma.StringNullableWithAggregatesFilter<"Agent"> | string | null
+  businessAddress?: Prisma.StringNullableWithAggregatesFilter<"Agent"> | string | null
+  rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"Agent"> | string | null
   referralCode?: Prisma.StringNullableWithAggregatesFilter<"Agent"> | string | null
   status?: Prisma.EnumAgentStatusWithAggregatesFilter<"Agent"> | $Enums.AgentStatus
   approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Agent"> | Date | string | null
@@ -308,6 +356,10 @@ export type AgentCreateInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -327,6 +379,10 @@ export type AgentUncheckedCreateInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -344,6 +400,10 @@ export type AgentUpdateInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -363,6 +423,10 @@ export type AgentUncheckedUpdateInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -381,6 +445,10 @@ export type AgentCreateManyInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -393,6 +461,10 @@ export type AgentUpdateManyMutationInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -406,6 +478,10 @@ export type AgentUncheckedUpdateManyInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -424,6 +500,10 @@ export type AgentCountOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   country?: Prisma.SortOrder
   experienceNote?: Prisma.SortOrder
+  businessName?: Prisma.SortOrder
+  ssmNumber?: Prisma.SortOrder
+  businessAddress?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   referralCode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
@@ -437,6 +517,10 @@ export type AgentMaxOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   country?: Prisma.SortOrder
   experienceNote?: Prisma.SortOrder
+  businessName?: Prisma.SortOrder
+  ssmNumber?: Prisma.SortOrder
+  businessAddress?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   referralCode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
@@ -450,6 +534,10 @@ export type AgentMinOrderByAggregateInput = {
   fullName?: Prisma.SortOrder
   country?: Prisma.SortOrder
   experienceNote?: Prisma.SortOrder
+  businessName?: Prisma.SortOrder
+  ssmNumber?: Prisma.SortOrder
+  businessAddress?: Prisma.SortOrder
+  rejectionReason?: Prisma.SortOrder
   referralCode?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
@@ -581,6 +669,10 @@ export type AgentCreateWithoutUserInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -598,6 +690,10 @@ export type AgentUncheckedCreateWithoutUserInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -631,6 +727,10 @@ export type AgentUpdateWithoutUserInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -648,6 +748,10 @@ export type AgentUncheckedUpdateWithoutUserInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -665,6 +769,10 @@ export type AgentCreateWithoutInvestorsInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -683,6 +791,10 @@ export type AgentUncheckedCreateWithoutInvestorsInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -715,6 +827,10 @@ export type AgentUpdateWithoutInvestorsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -733,6 +849,10 @@ export type AgentUncheckedUpdateWithoutInvestorsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -749,6 +869,10 @@ export type AgentCreateWithoutFromChangesInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -767,6 +891,10 @@ export type AgentUncheckedCreateWithoutFromChangesInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -788,6 +916,10 @@ export type AgentCreateWithoutToChangesInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -806,6 +938,10 @@ export type AgentUncheckedCreateWithoutToChangesInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -838,6 +974,10 @@ export type AgentUpdateWithoutFromChangesInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -856,6 +996,10 @@ export type AgentUncheckedUpdateWithoutFromChangesInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -883,6 +1027,10 @@ export type AgentUpdateWithoutToChangesInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -901,6 +1049,10 @@ export type AgentUncheckedUpdateWithoutToChangesInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -917,6 +1069,10 @@ export type AgentCreateWithoutBankAccountsInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -935,6 +1091,10 @@ export type AgentUncheckedCreateWithoutBankAccountsInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -967,6 +1127,10 @@ export type AgentUpdateWithoutBankAccountsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -985,6 +1149,10 @@ export type AgentUncheckedUpdateWithoutBankAccountsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1001,6 +1169,10 @@ export type AgentCreateWithoutCommissionsInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -1019,6 +1191,10 @@ export type AgentUncheckedCreateWithoutCommissionsInput = {
   fullName: string
   country: string
   experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
   referralCode?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
@@ -1051,6 +1227,10 @@ export type AgentUpdateWithoutCommissionsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1069,6 +1249,10 @@ export type AgentUncheckedUpdateWithoutCommissionsInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1153,6 +1337,10 @@ export type AgentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   fullName?: boolean
   country?: boolean
   experienceNote?: boolean
+  businessName?: boolean
+  ssmNumber?: boolean
+  businessAddress?: boolean
+  rejectionReason?: boolean
   referralCode?: boolean
   status?: boolean
   approvedAt?: boolean
@@ -1173,6 +1361,10 @@ export type AgentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   fullName?: boolean
   country?: boolean
   experienceNote?: boolean
+  businessName?: boolean
+  ssmNumber?: boolean
+  businessAddress?: boolean
+  rejectionReason?: boolean
   referralCode?: boolean
   status?: boolean
   approvedAt?: boolean
@@ -1187,6 +1379,10 @@ export type AgentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   fullName?: boolean
   country?: boolean
   experienceNote?: boolean
+  businessName?: boolean
+  ssmNumber?: boolean
+  businessAddress?: boolean
+  rejectionReason?: boolean
   referralCode?: boolean
   status?: boolean
   approvedAt?: boolean
@@ -1201,6 +1397,10 @@ export type AgentSelectScalar = {
   fullName?: boolean
   country?: boolean
   experienceNote?: boolean
+  businessName?: boolean
+  ssmNumber?: boolean
+  businessAddress?: boolean
+  rejectionReason?: boolean
   referralCode?: boolean
   status?: boolean
   approvedAt?: boolean
@@ -1208,7 +1408,7 @@ export type AgentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AgentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "fullName" | "country" | "experienceNote" | "referralCode" | "status" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["agent"]>
+export type AgentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "fullName" | "country" | "experienceNote" | "businessName" | "ssmNumber" | "businessAddress" | "rejectionReason" | "referralCode" | "status" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["agent"]>
 export type AgentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   investors?: boolean | Prisma.Agent$investorsArgs<ExtArgs>
@@ -1241,6 +1441,10 @@ export type $AgentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     fullName: string
     country: string
     experienceNote: string | null
+    businessName: string | null
+    ssmNumber: string | null
+    businessAddress: string | null
+    rejectionReason: string | null
     referralCode: string | null
     status: $Enums.AgentStatus
     approvedAt: Date | null
@@ -1680,6 +1884,10 @@ export interface AgentFieldRefs {
   readonly fullName: Prisma.FieldRef<"Agent", 'String'>
   readonly country: Prisma.FieldRef<"Agent", 'String'>
   readonly experienceNote: Prisma.FieldRef<"Agent", 'String'>
+  readonly businessName: Prisma.FieldRef<"Agent", 'String'>
+  readonly ssmNumber: Prisma.FieldRef<"Agent", 'String'>
+  readonly businessAddress: Prisma.FieldRef<"Agent", 'String'>
+  readonly rejectionReason: Prisma.FieldRef<"Agent", 'String'>
   readonly referralCode: Prisma.FieldRef<"Agent", 'String'>
   readonly status: Prisma.FieldRef<"Agent", 'AgentStatus'>
   readonly approvedAt: Prisma.FieldRef<"Agent", 'DateTime'>
