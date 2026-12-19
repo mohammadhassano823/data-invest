@@ -179,19 +179,34 @@ export class PlansService {
 
   async publicList() {
     const plans = await this.prisma.plan.findMany({ where: { status: 'ACTIVE', isPublic: true, currentVersionId: { not: null } }, include: { currentVersion: true }, orderBy: { createdAt: 'asc' } });
+    const remaining = await this.remainingCapacity(plans.map((p) => ({ id: p.id, capacity: p.currentVersion?.totalCapacity })));
     return plans
       .filter((p) => p.currentVersion && this.openNow(p.currentVersion))
-      .map((p) => this.card(p.id, p.code, p.currentVersion!));
+      .map((p) => this.card(p.id, p.code, p.currentVersion!, remaining.get(p.id)));
   }
 
   /** Visible plan, or 404 (plans that are drafts, paused, closed or private never show). */
   async publicGet(planId: string) {
     const p = await this.prisma.plan.findFirst({ where: { id: planId, status: 'ACTIVE', isPublic: true }, include: { currentVersion: true } });
     if (!p?.currentVersion || !this.openNow(p.currentVersion)) throw new NotFoundException();
-    return { ...this.card(p.id, p.code, p.currentVersion), ...versionView(p.currentVersion) };
+    const remaining = await this.remainingCapacity([{ id: p.id, capacity: p.currentVersion.totalCapacity }]);
+    return { ...this.card(p.id, p.code, p.currentVersion, remaining.get(p.id)), ...versionView(p.currentVersion) };
   }
 
-  private card(id: string, code: string, v: PlanVersion) {
+  /** Room left in each plan: capacity minus everything investors hold or have requested. */
+  private async remainingCapacity(plans: { id: string; capacity?: { toString(): string } | null }[]) {
+    const out = new Map<string, string>();
+    if (!plans.length) return out;
+    const held = await this.prisma.investment.findMany({ where: { planVersion: { planId: { in: plans.map((p) => p.id) } }, status: { in: ['PENDING', 'PAYMENT_PENDING', 'UNDER_REVIEW', 'ACTIVE', 'MATURED', 'RETURN_PROCESSING'] } }, select: { amount: true, planVersion: { select: { planId: true } } } });
+    for (const p of plans) {
+      const used = held.filter((h) => h.planVersion.planId === p.id).reduce((s, h) => s + toSen(h.amount.toString()), 0n);
+      const left = p.capacity ? toSen(p.capacity.toString()) - used : 0n;
+      out.set(p.id, fromSen(left < 0n ? 0n : left));
+    }
+    return out;
+  }
+
+  private card(id: string, code: string, v: PlanVersion, remaining?: string) {
     const min = toSen(v.minAmount.toString());
     const p = project(min, termsOf(v), todayMY());
     return {
@@ -200,6 +215,8 @@ export class PlansService {
       durationValue: v.durationValue, durationUnit: v.durationUnit,
       exampleProfit: fromSen(p.totalProfit), exampleTotal: fromSen(p.totalReturn),
       roiPercent: v.roiPercent == null ? null : v.roiPercent.toString(),
+      profitMethod: v.profitMethod, profitPeriod: v.profitPeriod, payoutTiming: v.payoutTiming, principalRule: v.principalRule,
+      imageUrl: null as string | null, remainingCapacity: remaining ?? null, riskNotice: 'Returns are projected, not guaranteed. You can lose money.',
     };
   }
 

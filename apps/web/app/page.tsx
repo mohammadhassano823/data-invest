@@ -4,17 +4,18 @@ import Logo from '@/components/Logo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import PlanCards from '@/components/PlanCards';
+import CmsSections from '@/components/site/CmsSections';
 
 const stats = [
-  { icon: 'users', value: '50K+', label: 'Happy Investors' },
-  { icon: 'coin', value: 'RM 50M+', label: 'Total Investments' },
-  { icon: 'chart', value: '80%', label: 'Average ROI' },
-  { icon: 'shield', value: '99.9%', label: 'Platform Uptime' },
+  { icon: 'shield', value: 'Locked terms', label: 'Your accepted terms never change' },
+  { icon: 'chart', value: 'Projected', label: 'Future figures are always labelled' },
+  { icon: 'coin', value: 'Real profit', label: 'Returns are paid only from recorded profit' },
+  { icon: 'check', value: 'Full history', label: 'Every step is saved and can be checked' },
 ];
 
 const features = [
   ['shield', 'Bank-Level\nSecurity'], ['bolt', 'Real-Time\nTracking'], ['phone', 'Mobile Apps\n(Android & iOS)'],
-  ['chart', 'Powerful\nReports'], ['headset', '24/7\nSupport'],
+  ['chart', 'Powerful\nReports'], ['headset', 'Real\nSupport'],
 ] as const;
 
 export default function Home() {
@@ -26,10 +27,10 @@ export default function Home() {
         <div className="hero-body">
           <div className="eyebrow">Invest • Grow • Earn</div>
           <h1>Your Trusted Investment Platform</h1>
-          <p>Join our investment opportunity and grow your wealth with secure, transparent and profitable plans.</p>
+          <p>Clear plans, clear dates and clear records. Returns are projected, not guaranteed, and you can lose money.</p>
           <div className="hero-actions">
             <Link href="/register" className="btn btn-gold btn-lg">Start Investing <Icon name="arrow" size={16} /></Link>
-            <Link href="#plans" className="btn btn-ghost btn-lg">Learn More</Link>
+            <Link href="/how-it-works" className="btn btn-ghost btn-lg">How it works</Link>
           </div>
         </div>
         <div className="stats-row">
@@ -50,10 +51,11 @@ export default function Home() {
         <div className="plans-inner">
           <h2>Our Investment Plans</h2>
           <p className="sub">Choose the best plan that suits your investment goals</p>
-          <PlanCards />
+          <PlanCards limit={3} />
         </div>
       </section>
 
+      <CmsSections slug="home" />
       <section className="features-bar">
         <div className="features-inner">
           {features.map(([icon, text]) => (

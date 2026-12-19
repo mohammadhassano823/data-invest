@@ -1,6 +1,10 @@
 import { Icon } from '@/components/Icons';
 import { LogoMark } from '@/components/Logo';
-import { plans } from '@/lib/data';
+/** Sample figures for this design preview only. They are not real plans. */
+const plans = [
+  { name: 'Sample Plan A', amount: 'RM 100', profit: 'RM 80', roi: '80%', days: 28 },
+  { name: 'Sample Plan B', amount: 'RM 1,000', profit: 'RM 800', roi: '80%', days: 60, popular: true },
+];
 
 export function Welcome() {
   return (

@@ -1,4 +1,5 @@
-import { BadRequestException, Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query, Res, UploadedFile, UseInterceptors } from '@nestjs/common';
+import type { Response } from 'express';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ClientIp, CurrentUser, RequireActive, Roles, type AuthUser } from '../common/decorators';
 import { Idempotent } from '../common/interceptors/idempotency.interceptor';
@@ -12,7 +13,10 @@ export class InvestorWalletController {
   constructor(private readonly wallet: WalletService, private readonly storage: StorageService) {}
 
   @Get('wallet') summary(@CurrentUser() u: AuthUser) { return this.wallet.summary(u.id); }
-  @Get('wallet/history') history(@CurrentUser() u: AuthUser, @Query() q: HistoryQueryDto) { return this.wallet.history(u.id, q.page ?? 1); }
+  @Get('wallet/history') history(@CurrentUser() u: AuthUser, @Query() q: HistoryQueryDto) { return this.wallet.history(u.id, q.page ?? 1, q); }
+  @Get('wallet/history.csv') async historyCsv(@CurrentUser() u: AuthUser, @Query() q: HistoryQueryDto, @Res() res: Response) {
+    res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="wallet-history.csv"', 'Cache-Control': 'no-store' }).send(await this.wallet.historyCsv(u.id, q));
+  }
   @Get('payment-methods') methods() { return this.wallet.enabledMethods(); }
 
   @Post('deposits') @RequireActive() @Idempotent()

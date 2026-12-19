@@ -2,6 +2,8 @@ import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import SiteFooter from '@/components/SiteFooter';
 import { Icon } from '@/components/Icons';
+import CmsSections from '@/components/site/CmsSections';
+import CompanyFacts from '@/components/site/CompanyFacts';
 
 export const metadata = { title: 'About Us – DataInvest' };
 
@@ -37,6 +39,8 @@ export default function About() {
         </div>
       </section>
 
+      <CompanyFacts />
+      <CmsSections slug="about" />
       <section className="section alt">
         <h2 className="h2 center">What we stand for</h2>
         <div className="card-grid four">

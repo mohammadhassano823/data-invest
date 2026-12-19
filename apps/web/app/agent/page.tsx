@@ -1,30 +1,29 @@
 'use client';
+import Link from 'next/link';
 import { useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
 import { Empty, Err, Note, Pill, Spinner } from '@/components/dash/ui';
-import { post, rm } from '@/lib/api';
+import { niceDate, rm } from '@/lib/api';
 import { agentNav } from '@/lib/nav';
 import { useLoad } from '@/lib/useLoad';
 
-type Prof = { fullName: string; status: string; referralCode: string | null; rejectionReason: string | null; payoutAccounts: { id: string; bankName: string; holderName: string; accountNumber: string; status: string }[] };
-type Sum = { investors: number; invested: string; profitReceived: string; loss: string; commission: { pending: string; approved: string; paid: string } };
+type Prof = { fullName: string; status: string; referralCode: string | null; rejectionReason: string | null };
+type Sum = {
+  customers: number; kycApprovedCustomers: number; activeInvestments: number; invested: string; commission: { pending: string; approved: string; paid: string; reversed: string };
+  newestCustomers: { id: string; name: string; joined: string; kycStatus: string }[]; upcomingMaturities: { reference: string; customer: string; amount: string; maturityDate: string }[];
+};
 
 export default function Agent() {
   const p = useLoad<Prof>('/agent/profile');
   const ok = p.data?.status === 'APPROVED';
   const s = useLoad<Sum>(ok ? '/agent/summary' : null);
-  const [f, setF] = useState({ bankName: '', holderName: '', accountNumber: '' });
-  const [error, setError] = useState<string | null>(null);
+  const an = useLoad<{ id: string; title: string; message: string }[]>(ok ? '/announcements' : null);
   const [done, setDone] = useState<string | null>(null);
   const link = typeof window !== 'undefined' && p.data?.referralCode ? `${window.location.origin}/register?ref=${p.data.referralCode}` : '';
-
-  async function addBank(e: React.FormEvent) {
-    e.preventDefault(); setError(null);
-    try { await post('/agent/payout-account', f); setF({ bankName: '', holderName: '', accountNumber: '' }); setDone('Saved. An admin will check it before any commission is sent.'); await p.reload(); } catch (x) { setError(x instanceof Error ? x.message : 'Could not save.'); }
-  }
+  const d = s.data;
   return (
-    <DashboardShell title="Agent Dashboard" role="AGENT" nav={agentNav}>
-      <Err>{p.error ?? error}</Err><Note>{done}</Note>
+    <DashboardShell title="Home" role="AGENT" nav={agentNav}>
+      <Err>{p.error ?? s.error}</Err><Note>{done}</Note>
       {p.busy && !p.data ? <Spinner /> : null}
       {p.data && !ok ? (
         <section className="panel"><h2>Your application</h2><p>Status: <Pill text={p.data.status} /></p>
@@ -33,35 +32,26 @@ export default function Agent() {
       ) : null}
       {ok ? (
         <div className="page-stack">
+          <div className="toolbar"><button className="btn btn-gold" onClick={() => { void navigator.clipboard.writeText(link); setDone('Referral link copied.'); }}>Copy referral link</button><Link href="/agent/investors" className="btn">View customers</Link></div>
           <div className="cards c4">
-            <div className="kpi t-blue"><div><b>{s.data?.investors ?? '—'}</b><span>My investors</span></div></div>
-            <div className="kpi t-mint"><div><b>{rm(s.data?.invested)}</b><span>Total invested</span></div></div>
-            <div className="kpi t-sand"><div><b>{rm(s.data?.profitReceived)}</b><span>Profit paid to them</span></div></div>
-            <div className="kpi t-sky"><div><b className={Number(s.data?.loss ?? 0) > 0 ? 'lossc' : ''}>{rm(s.data?.loss)}</b><span>Losses recorded</span></div></div>
+            <div className="kpi t-blue"><div><b>{d?.customers ?? '—'}</b><span>Total customers</span></div></div>
+            <div className="kpi t-mint"><div><b>{d?.kycApprovedCustomers ?? '—'}</b><span>KYC-approved customers</span></div></div>
+            <div className="kpi t-sand"><div><b>{d?.activeInvestments ?? '—'}</b><span>Active investments</span></div></div>
+            <div className="kpi t-sky"><div><b>{rm(d?.invested)}</b><span>Invested amount</span></div></div>
+          </div>
+          <div className="cards c4">
+            <div className="kpi t-sand"><div><b>{rm(d?.commission.pending)}</b><span>Pending commission</span></div></div>
+            <div className="kpi t-mint"><div><b className="gain">{rm(d?.commission.paid)}</b><span>Paid commission</span></div></div>
           </div>
           <div className="grid-2">
-            <section className="panel">
-              <h2>Your referral code</h2>
-              <div className="ref-code"><b>{p.data!.referralCode}</b></div>
-              <p style={{ fontSize: 13, color: 'var(--muted)', wordBreak: 'break-all' }}>{link}</p>
-              <button className="btn btn-gold" onClick={() => { void navigator.clipboard.writeText(link); setDone('Link copied.'); }}>Copy link</button>
+            <section className="panel"><h2>Newest customers</h2>
+              {d?.newestCustomers.length === 0 ? <Empty>No customers yet. Share your referral link.</Empty> : d?.newestCustomers.map((c) => <div key={c.id} style={{ padding: '8px 0', borderTop: '1px solid var(--line)' }}><Link href={`/agent/investors/${c.id}`}><b>{c.name}</b></Link> · {niceDate(c.joined)} <Pill text={c.kycStatus} /></div>)}
             </section>
-            <section className="panel">
-              <h2>Commission</h2>
-              <p>Waiting for approval: <b>{rm(s.data?.commission.pending)}</b><br />Approved, not yet paid: <b>{rm(s.data?.commission.approved)}</b><br />Paid to you: <b className="gain">{rm(s.data?.commission.paid)}</b></p>
-              <small style={{ color: 'var(--muted)' }}>Commission is only paid when the company has switched it on. You never hold or handle investor money.</small>
+            <section className="panel"><h2>Upcoming maturities</h2>
+              {d?.upcomingMaturities.length === 0 ? <Empty>Nothing is maturing soon.</Empty> : d?.upcomingMaturities.map((m) => <div key={m.reference} style={{ padding: '8px 0', borderTop: '1px solid var(--line)' }}><b>{m.customer}</b> · {rm(m.amount)} · {niceDate(m.maturityDate)}</div>)}
             </section>
           </div>
-          <section className="panel">
-            <h2>Where we pay your commission</h2>
-            {p.data!.payoutAccounts.length === 0 ? <Empty>No bank account yet.</Empty> : p.data!.payoutAccounts.map((b) => <div key={b.id} style={{ padding: '8px 0', borderTop: '1px solid var(--line)' }}><b>{b.bankName}</b> · {b.holderName} · {b.accountNumber} <Pill text={b.status} /></div>)}
-            <form className="dform" onSubmit={addBank} style={{ maxWidth: 480, marginTop: 12 }}>
-              <label>Bank<input value={f.bankName} onChange={(e) => setF({ ...f, bankName: e.target.value })} required /></label>
-              <label>Account holder name<input value={f.holderName} onChange={(e) => setF({ ...f, holderName: e.target.value })} required /></label>
-              <label>Account number<input inputMode="numeric" value={f.accountNumber} onChange={(e) => setF({ ...f, accountNumber: e.target.value.replace(/\D/g, '') })} required /></label>
-              <button className="btn">Add account</button>
-            </form>
-          </section>
+          <section className="panel"><h2>Announcements</h2>{an.data?.length === 0 ? <Empty>No announcements.</Empty> : an.data?.map((a) => <div key={a.id} style={{ padding: '8px 0', borderTop: '1px solid var(--line)' }}><b>{a.title}</b><div style={{ fontSize: 13 }}>{a.message}</div></div>)}</section>
         </div>
       ) : null}
     </DashboardShell>

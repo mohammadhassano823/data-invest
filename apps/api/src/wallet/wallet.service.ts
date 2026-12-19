@@ -39,12 +39,13 @@ export class WalletService {
   }
 
   /** Every change to the investor's wallet, newest first. */
-  async history(userId: string, page = 1) {
+  async history(userId: string, page = 1, f: { type?: string; from?: string; to?: string } = {}) {
     const take = 20;
     const acct = await this.prisma.ledgerAccount.findFirst({ where: { type: 'INVESTOR_AVAILABLE', userId } });
     if (!acct) return { items: [], page, hasMore: false };
     const lines = await this.prisma.ledgerLine.findMany({
-      where: { accountId: acct.id }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      where: { accountId: acct.id, journal: f.type ? { type: f.type as never } : undefined, createdAt: { gte: f.from ? new Date(f.from) : undefined, lt: f.to ? new Date(new Date(f.to).getTime() + 86_400_000) : undefined } },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       skip: (page - 1) * take, take: take + 1, include: { journal: true },
     });
     return {
@@ -55,6 +56,18 @@ export class WalletService {
         direction: l.direction === 'CREDIT' ? 'IN' : 'OUT', amount: money(l.amount), balanceAfter: money(l.balanceAfter),
       })),
     };
+  }
+
+  /** The whole filtered history as CSV, for the Download history button. */
+  async historyCsv(userId: string, f: { type?: string; from?: string; to?: string } = {}) {
+    const esc = (v: unknown) => { const t = String(v ?? ''); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const rows: string[] = ['Date,Reference,Type,Money in,Money out,Balance after'];
+    for (let page = 1; page <= 50; page++) {
+      const h = await this.history(userId, page, f);
+      for (const t of h.items) rows.push([t.date.toISOString(), t.reference, t.type, t.direction === 'IN' ? t.amount : '', t.direction === 'OUT' ? t.amount : '', t.balanceAfter].map(esc).join(','));
+      if (!h.hasMore) break;
+    }
+    return rows.join('\n');
   }
 
   // ───────── payment methods ─────────

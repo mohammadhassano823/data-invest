@@ -416,3 +416,31 @@ button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 .gain { color: #138a5b; font-weight: 700; }
 .lossc { color: #b42318; font-weight: 700; }
+
+/* notices */
+.strip { padding: 8px 16px; font-size: 13px; font-weight: 600; text-align: center; position: relative; z-index: 60; }
+.strip-test { background: #b42318; color: #fff; }
+.strip-info { background: #0b3d91; color: #fff; }
+.strip-warn { background: #fff3d6; color: #7a4b00; }
+.modal-back { position: fixed; inset: 0; background: rgba(7, 27, 61, 0.6); display: grid; place-items: center; z-index: 100; padding: 16px; }
+.modal { background: #fff; border-radius: 16px; padding: 26px; max-width: 560px; width: 100%; max-height: 90vh; overflow: auto; }
+.modal h3 { margin: 0 0 8px; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.toolbar input, .toolbar select { height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; background: #fff; }
+.pager { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.field { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+.field input, .field select, .field textarea { display: block; width: 100%; margin-top: 4px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; font-weight: 400; background: #fff; }
+.field .err { color: #b42318; font-weight: 500; font-size: 12px; margin-top: 4px; }
+.req::after { content: ' *'; color: #b42318; }
+.hp { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 150px; }
+.bars .col { flex: 1; display: flex; gap: 2px; align-items: flex-end; height: 100%; }
+.bars .col i { flex: 1; border-radius: 4px 4px 0 0; min-height: 2px; }
+.alert { padding: 12px 14px; border-radius: 10px; margin-bottom: 10px; font-size: 14px; }
+.alert-bad { background: #fde8e6; color: #8a1c14; }
+.alert-warn { background: #fff3d6; color: #7a4b00; }
+.alert-info { background: #e6f0ff; color: #0b3d91; }
+.nav-group { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .55; padding: 14px 18px 4px; }
+.side .nbadge { margin-left: auto; background: #f59e0b; color: #071b3d; border-radius: 999px; font-size: 11px; font-weight: 800; padding: 1px 7px; }
+.side { overflow-y: auto; }

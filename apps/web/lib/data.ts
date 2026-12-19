@@ -1,13 +1,8 @@
-export const plans = [
-  { name: 'Daily Profit Plan', amount: 'RM 100', profit: 'RM 80', roi: '80%', days: 28 },
-  { name: 'Premium Growth Plan', amount: 'RM 1,000', profit: 'RM 800', roi: '80%', days: 60, popular: true },
-  { name: 'Mega Share Plan', amount: 'RM 1,000', profit: 'RM 4,000', roi: '80%', days: 90 },
-];
-
 export const navLinks = [
   ['/', 'Home'],
   ['/about', 'About'],
   ['/plans', 'Investment Plans'],
+  ['/how-it-works', 'How It Works'],
   ['/shareholders', 'Shareholders'],
   ['/faq', 'FAQ'],
   ['/contact', 'Contact'],
@@ -36,7 +31,7 @@ export const faqs: { group: string; items: [string, string][] }[] = [
     items: [
       ['How do I add money?', 'Go to Deposit in your dashboard, choose a payment method and follow the steps. Your balance updates after the payment is confirmed.'],
       ['How do I withdraw?', 'Go to Withdraw, enter the amount and your bank details. Requests are reviewed by our team before they are paid.'],
-      ['Why is my withdrawal pending?', 'Every withdrawal is checked by a second person before it is released. This protects your money.'],
+      ['Why is my withdrawal pending?', 'Every withdrawal is checked by our team before it is released. This protects your money.'],
     ],
   },
   {

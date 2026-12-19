@@ -7,7 +7,8 @@ import { displayName, homeFor, initialsOf, useAuth, type Me } from '@/lib/auth';
 import { Icon } from './Icons';
 import Logo from './Logo';
 
-export interface NavItem { icon: string; label: string; active?: boolean; href?: string }
+export interface NavItem { icon: string; label: string; active?: boolean; href?: string; group?: string; badge?: string }
+type LegalPending = { id: string; type: string; version: number; title: string };
 
 export default function DashboardShell({
   title, role, nav, children,
@@ -17,8 +18,27 @@ export default function DashboardShell({
   const path = usePathname();
   const [bell, setBell] = useState<{ unread: number; items: { id: string; title: string; message: string; link: string | null; read: boolean; createdAt: string }[] }>({ unread: 0, items: [] });
   const [open, setOpen] = useState(false);
+  const [badges, setBadges] = useState<Record<string, number>>({});
+  const [legal, setLegal] = useState<LegalPending[]>([]);
+  const [legalOk, setLegalOk] = useState(false);
+  const [legalErr, setLegalErr] = useState<string | null>(null);
   const loadBell = useCallback(async () => { try { setBell(await get('/notifications')); } catch { /* ignore */ } }, []);
   useEffect(() => { if (!me) return; void loadBell(); const t = setInterval(loadBell, 30_000); return () => clearInterval(t); }, [me, loadBell]);
+
+  const staff = me?.role === 'SUPER_ADMIN' || me?.role === 'AUDITOR';
+  useEffect(() => {
+    if (!staff) return;
+    const run = async () => { try { setBadges(await get('/admin/badges')); } catch { /* ignore */ } };
+    void run(); const t = setInterval(run, 60_000); return () => clearInterval(t);
+  }, [staff]);
+  useEffect(() => {
+    if (me?.role !== 'INVESTOR' && me?.role !== 'AGENT') return;
+    void get<{ pending: LegalPending[] }>('/me/legal-status').then((r) => setLegal(r.pending)).catch(() => undefined);
+  }, [me?.role]);
+  async function acceptLegal() {
+    setLegalErr(null);
+    try { await post('/me/accept-legal', { documentIds: legal.map((l) => l.id) }); setLegal([]); } catch (e) { setLegalErr(e instanceof Error ? e.message : 'Could not save.'); }
+  }
 
   useEffect(() => {
     if (!ready) return;
@@ -34,13 +54,19 @@ export default function DashboardShell({
     <div className="dash">
       <aside className="side">
         <div className="logo-wrap"><Logo size={26} /></div>
-        {nav.map((n) => {
+        {nav.map((n, idx) => {
+          const heading = n.group && n.group !== nav[idx - 1]?.group ? <div key={`g-${n.group}`} className="nav-group">{n.group}</div> : null;
           const on = n.href ? (n.href === path || (n.href.length > role.length + 2 && path.startsWith(n.href + '/'))) : !!n.active;
+          const count = n.badge ? badges[n.badge] : 0;
           return (
-            <Link key={n.label} href={n.href ?? '#'} className={on ? 'on' : ''}>
-              <Icon name={n.icon} size={17} />
-              <span>{n.label}</span>
-            </Link>
+            <span key={n.label} style={{ display: 'contents' }}>
+              {heading}
+              <Link href={n.href ?? '#'} className={on ? 'on' : ''}>
+                <Icon name={n.icon} size={17} />
+                <span>{n.label}</span>
+                {count > 0 ? <em className="nbadge" aria-label={`${count} waiting`}>{count}</em> : null}
+              </Link>
+            </span>
           );
         })}
         <div className="spacer" />
@@ -68,6 +94,18 @@ export default function DashboardShell({
         </header>
         {children}
       </div>
+      {legal.length > 0 ? (
+        <div className="modal-back" role="dialog" aria-modal="true" aria-label="Updated documents">
+          <div className="modal">
+            <h3>Our documents were updated</h3>
+            <p>Please read the new versions and accept them. You can still look at your records, but you cannot make a new request until you accept.</p>
+            <ul>{legal.map((l) => <li key={l.id}><a href={`/${l.type === 'RISK_DISCLOSURE' ? 'risk-disclosure' : l.type.toLowerCase()}`} target="_blank" rel="noopener noreferrer">{l.title}</a> (version {l.version})</li>)}</ul>
+            <label style={{ display: 'flex', gap: 8, margin: '12px 0' }}><input type="checkbox" checked={legalOk} onChange={(e) => setLegalOk(e.target.checked)} /> I have read and accept the updated documents.</label>
+            {legalErr ? <div className="form-error" role="alert">{legalErr}</div> : null}
+            <button className="btn btn-gold" disabled={!legalOk} onClick={acceptLegal}>Accept and continue</button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
