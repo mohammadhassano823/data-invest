@@ -17,7 +17,8 @@ export default function Home() {
       {me?.investor?.kycStatus && me.investor.kycStatus !== 'APPROVED' ? (
         <Card style={{ backgroundColor: C.warm, borderColor: C.gold }}>
           <Text style={{ fontWeight: '700', color: C.navy }}>Identity check needed</Text>
-          <P>You need to complete identity verification before you can deposit or invest. Please do this on the website for now.</P>
+          <P>You need to complete identity verification before you can deposit or invest.</P>
+          <Button title="Verify my identity" onPress={() => router.push('/kyc')} />
         </Card>
       ) : null}
       <View style={{ backgroundColor: C.navy, borderRadius: R.card, padding: 20, gap: 4 }}>

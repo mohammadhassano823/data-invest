@@ -1,4 +1,6 @@
+import { router } from 'expo-router';
 import { rm } from '../../src/api';
+import { Button } from '../../src/ui';
 import { useLoad } from '../../src/useLoad';
 import { Badge, Card, ErrorText, H1, Loading, P, Row, Screen } from '../../src/ui';
 
@@ -13,7 +15,10 @@ export default function WalletTab() {
     <Screen>
       <H1>Wallet</H1>
       {w.data ? <Card><Row a="Available" b={rm(w.data.available)} bold /><Row a="On hold" b={rm(w.data.reserved)} /><Row a="Invested" b={rm(w.data.invested)} /></Card> : null}
-      <P dim>To add money or withdraw, please use the website for now. These will be added to the app next.</P>
+      <Button title="Add money" kind="gold" onPress={() => router.push('/deposit')} />
+      <Button title="Withdraw" onPress={() => router.push('/withdraw')} />
+      <Button title="Bank accounts" kind="ghost" onPress={() => router.push('/bank')} />
+      <Button title="Transaction history" kind="ghost" onPress={() => router.push('/transactions')} />
       <ErrorText>{w.error}</ErrorText>
       <H1>My deposits</H1>
       {d.data?.length === 0 ? <P dim>No deposits yet.</P> : null}

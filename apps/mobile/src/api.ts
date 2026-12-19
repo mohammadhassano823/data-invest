@@ -60,7 +60,18 @@ export async function api(method: string, path: string, body?: unknown, idem = f
     throw e;
   }
 }
+export type Picked = { uri: string; name: string; mime: string };
+export async function upload(path: string, file: Picked): Promise<{ key: string }> {
+  const form = new FormData();
+  form.append('file', { uri: file.uri, name: file.name, type: file.mime } as unknown as Blob);
+  const send = () => fetch(`${API}${path}`, { method: 'POST', headers: access ? { Authorization: `Bearer ${access}` } : {}, body: form });
+  let res: Response;
+  try { res = await send(); if (res.status === 401 && (await refresh())) res = await send(); } catch { throw new ApiError(0, 'NETWORK', 'Cannot reach the server. Check your internet connection and try again.'); }
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new ApiError(res.status, data?.code ?? 'ERROR', data?.message ?? 'Could not upload the file.');
+  return data;
+}
 export const get = (p: string) => api('GET', p);
 export const post = (p: string, b?: unknown, idem = false) => api('POST', p, b ?? {}, idem);
 
-export const rm = (v: string | number) => `RM ${Number(v).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const rm = (v: string | number | null | undefined) => `RM ${Number(v ?? 0).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

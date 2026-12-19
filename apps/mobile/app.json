@@ -25,7 +25,14 @@
     },
     "plugins": [
       "expo-router",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "DataInvest needs your photos so you can upload your receipt or ID.",
+          "cameraPermission": "DataInvest needs the camera so you can take a photo of your ID or receipt."
+        }
+      ]
     ],
     "scheme": "datainvest",
     "backgroundColor": "#F8FAFC"

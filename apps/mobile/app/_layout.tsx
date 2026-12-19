@@ -18,6 +18,11 @@ function Routes() {
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="plan/[id]" options={{ headerShown: true, title: 'Plan', headerTintColor: C.navy }} />
+        <Stack.Screen name="deposit" options={{ headerShown: true, title: 'Add money', headerTintColor: C.navy }} />
+        <Stack.Screen name="withdraw" options={{ headerShown: true, title: 'Withdraw', headerTintColor: C.navy }} />
+        <Stack.Screen name="bank" options={{ headerShown: true, title: 'Bank accounts', headerTintColor: C.navy }} />
+        <Stack.Screen name="kyc" options={{ headerShown: true, title: 'Verify identity', headerTintColor: C.navy }} />
+        <Stack.Screen name="transactions" options={{ headerShown: true, title: 'Transactions', headerTintColor: C.navy }} />
       </Stack.Protected>
     </Stack>
   );
