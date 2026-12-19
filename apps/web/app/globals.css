@@ -379,3 +379,27 @@ button { font-family: inherit; cursor: pointer; }
   .wave { height: 70px; }
   .login-card { padding: 28px 20px 24px; }
 }
+
+/* Forms wired to the API */
+.form-error { background: #fee4e2; color: #b42318; border-radius: 10px; padding: 10px 12px; font-size: 13px; text-align: left; }
+.form-note { background: #d1fadf; color: #067647; border-radius: 10px; padding: 10px 12px; font-size: 13px; text-align: left; }
+button.btn { font: inherit; cursor: pointer; border: 0; }
+button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.login-card form { display: contents; }
+.dash-loading { min-height: 40vh; display: grid; place-items: center; color: var(--muted); font-weight: 600; }
+.dash-empty { padding: 28px; text-align: center; color: var(--muted); }
+.pill-red { background: #fee4e2; color: #b42318; }
+.dtable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.dtable th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+.dtable td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.dtable-wrap { overflow-x: auto; }
+.dform { display: grid; gap: 14px; max-width: 520px; }
+.dform label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; color: var(--navy-900); }
+.dform input, .dform select { font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+.dform input:focus, .dform select:focus { outline: none; border-color: var(--electric); }
+.kv { display: grid; gap: 10px; }
+.kv > div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.kv > div span { color: var(--muted); }
+.kv .total { font-weight: 800; font-size: 16px; border-top: 1px solid var(--line); padding-top: 10px; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.page-stack { display: grid; gap: 18px; }

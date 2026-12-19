@@ -12,7 +12,7 @@ const nav = [
 
 export default function Agent() {
   return (
-    <DashboardShell title="Agent Dashboard" userName="Agent Ali" initials="AA" nav={nav}>
+    <DashboardShell title="Agent Dashboard" role="AGENT" nav={nav}>
       <div className="cards c3">
         <div className="kpi t-blue"><span className="ico"><Icon name="users" size={22} /></span><div><b>120</b><span>Total Customers</span></div></div>
         <div className="kpi t-mint"><span className="ico"><Icon name="user" size={22} /></span><div><b>45</b><span>Active Customers</span></div></div>

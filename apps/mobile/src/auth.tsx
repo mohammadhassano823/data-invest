@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { clearTokens, get, loadTokens, post, saveTokens, setLoggedOutHandler } from './api';
 
-type Me = { email?: string; fullName?: string; role?: string; kycStatus?: string } | null;
+type Me = { email?: string; role?: string; investor?: { fullName?: string; kycStatus?: string } | null } | null;
 type Ctx = { ready: boolean; signedIn: boolean; me: Me; login: (email: string, password: string) => Promise<void>; logout: () => Promise<void>; reload: () => Promise<void> };
 const AuthCtx = createContext<Ctx>(null as never);
 export const useAuth = () => useContext(AuthCtx);

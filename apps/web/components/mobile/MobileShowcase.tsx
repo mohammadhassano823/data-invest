@@ -1,10 +1,11 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Phone, { type Platform } from '@/components/mobile/Phone';
 import { ConfirmScreen, DepositScreen, HomeScreen, InvestmentsScreen, LoginScreen, PlansScreen, ProfileScreen, Welcome } from '@/components/mobile/Screens';
 
 export default function MobileShowcase() {
   const [p, setP] = useState<Platform>('ios');
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('os') === 'android') setP('android'); }, []);
   return (
     <section className="m-stage">
       <div className="m-toggle" role="tablist" aria-label="Platform">

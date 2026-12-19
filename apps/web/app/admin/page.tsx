@@ -13,7 +13,7 @@ const nav = [
 
 export default function Admin() {
   return (
-    <DashboardShell title="Super Admin Dashboard" userName="Super Admin" initials="SA" nav={nav}>
+    <DashboardShell title="Super Admin Dashboard" role="SUPER_ADMIN" nav={nav}>
       <div className="cards c4">
         <div className="kpi t-mint"><span className="ico"><Icon name="users" size={22} /></span><div><b>5,280</b><span>Total Users</span></div></div>
         <div className="kpi t-blue"><span className="ico"><Icon name="wallet" size={22} /></span><div><b>RM 98M</b><span>Total Investment</span></div></div>

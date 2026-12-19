@@ -13,8 +13,8 @@ export default function Home() {
   const w = useLoad<Wallet>('/investor/wallet');
   return (
     <Screen>
-      <H1>Hello{me?.fullName ? `, ${me.fullName.split(' ')[0]}` : ''}</H1>
-      {me?.kycStatus && me.kycStatus !== 'APPROVED' ? (
+      <H1>Hello{me?.investor?.fullName ? `, ${me.investor.fullName.split(' ')[0]}` : ''}</H1>
+      {me?.investor?.kycStatus && me.investor.kycStatus !== 'APPROVED' ? (
         <Card style={{ backgroundColor: C.warm, borderColor: C.gold }}>
           <Text style={{ fontWeight: '700', color: C.navy }}>Identity check needed</Text>
           <P>You need to complete identity verification before you can deposit or invest. Please do this on the website for now.</P>
