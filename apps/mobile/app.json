@@ -12,7 +12,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#071B3D",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -32,9 +32,21 @@
           "photosPermission": "DataInvest needs your photos so you can upload your receipt or ID.",
           "cameraPermission": "DataInvest needs the camera so you can take a photo of your ID or receipt."
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#FFC34D"
+        }
       ]
     ],
     "scheme": "datainvest",
-    "backgroundColor": "#F8FAFC"
+    "backgroundColor": "#071B3D",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#071B3D"
+    }
   }
 }

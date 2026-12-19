@@ -4,14 +4,17 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { API } from '../src/api';
 import { AuthProvider, useAuth } from '../src/auth';
 import { C } from '../src/theme';
-import { Loading, P, H1 } from '../src/ui';
+import { P, H1 } from '../src/ui';
+import Splash from '../src/Splash';
 import { mustUpdate } from '../src/version';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 
 function Routes() {
   const { ready, signedIn } = useAuth();
   const [old, setOld] = useState(false);
+  const [splash, setSplash] = useState(true);
+  const hideSplash = useCallback(() => setSplash(false), []);
   const [offline, setOffline] = useState(false);
   useEffect(() => { void mustUpdate().then(setOld); }, []);
   useEffect(() => {
@@ -20,7 +23,7 @@ function Routes() {
     void ping(); const t = setInterval(ping, 20000);
     return () => { live = false; clearInterval(t); };
   }, []);
-  if (!ready) return <Loading />;
+  if (splash || !ready) return <Splash onDone={hideSplash} />;
   if (old) return <View style={{ flex: 1, justifyContent: 'center', padding: 28, gap: 12, backgroundColor: C.bg }}><H1>Please update the app</H1><P>This version is too old to be used safely. Install the newest version from the app store, then open it again.</P></View>;
   return (
     <>
@@ -45,8 +48,7 @@ function Routes() {
         <Stack.Screen name="reports" options={{ headerShown: true, title: 'Business reports', headerTintColor: C.navy }} />
         <Stack.Screen name="security" options={{ headerShown: true, title: 'Security', headerTintColor: C.navy }} />
         <Stack.Screen name="profile-edit" options={{ headerShown: true, title: 'My details', headerTintColor: C.navy }} />
-        <Stack.Screen name="shares" options={{ headerShown: true, title: 'Shares', headerTintColor: C.navy }} />
-        <Stack.Screen name="transactions" options={{ headerShown: true, title: 'Transactions', headerTintColor: C.navy }} />
+                <Stack.Screen name="transactions" options={{ headerShown: true, title: 'Transactions', headerTintColor: C.navy }} />
       </Stack.Protected>
     </Stack>
     </>
