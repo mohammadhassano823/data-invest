@@ -135,9 +135,6 @@ export class AgentService {
     return this.prisma.$transaction(async (tx) => {
       const c = await tx.commission.findUnique({ where: { id }, include: { agent: true } });
       if (!c) throw new NotFoundException();
-      if (c.approvedById === a.id && process.env.TEST_MODE !== '1' && (await tx.user.count({ where: { role: 'SUPER_ADMIN', status: 'ACTIVE' } })) > 1) {
-        throw new UnprocessableEntityException({ code: 'FOUR_EYES', message: 'A different admin must pay a commission that you approved.' });
-      }
       const r = await tx.commission.updateMany({ where: { id, status: 'APPROVED' }, data: { status: 'PAID', paidById: a.id, paidAt: new Date(), proofKey: d.proofKey, paymentReference: d.paymentReference } });
       if (r.count === 0) throw new ConflictException({ code: 'WRONG_STATE', message: 'Only an approved commission can be marked paid.' });
       const amount = toSen(c.amount.toString());

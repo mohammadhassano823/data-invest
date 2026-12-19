@@ -53,7 +53,6 @@ export default function AdminWithdrawals() {
                   <label>Date sent<input type="date" value={pay.paymentDate} onChange={(e) => setPay({ ...pay, paymentDate: e.target.value })} required /></label>
                   <label>Proof (receipt or statement)<input type="file" accept="image/*,application/pdf" onChange={(e) => setPay({ ...pay, file: e.target.files?.[0] ?? null })} required /></label>
                   <button className="btn btn-gold">Mark as paid</button>
-                  <small style={{ color: 'var(--muted)' }}>If you approved this request and another admin exists, the other admin must do this step.</small>
                 </form>
               ) : null}
             </>

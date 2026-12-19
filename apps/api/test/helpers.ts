@@ -38,7 +38,7 @@ export async function resetDb(prisma: PrismaService) {
   // so real investors' data can never be erased by a test run.
   if (process.env.TESTS_ON_ISOLATED_DB !== '1') throw new Error('resetDb refused: not started through the test config');
   const users = await prisma.user.findMany({ select: { email: true } });
-  const real = users.filter((u) => !/@(example\.com|test\.local|datainvest\.local|x\.com)$/i.test(u.email));
+  const real = users.filter((u) => !/@(example.com|test\.local|datainvest\.local|x\.com|deleted\.invalid)$/i.test(u.email));
   if (real.length > 0) throw new Error(`resetDb refused: the database holds ${real.length} real account(s). Tests will not erase them.`);
   const schema = process.env.DB_SCHEMA;
   if (!schema || schema === 'public') throw new Error('resetDb refused: tests must run in their own schema, never in the real one.');

@@ -1022,6 +1022,8 @@ model SupportTicket {
   userId      String
   user        User         @relation(fields: [userId], references: [id])
   subject     String
+  category    String       @default("SUPPORT")
+  dueBy       DateTime?
   relatedType String?
   relatedId   String?
   status      TicketStatus @default(OPEN)
@@ -1155,4 +1157,25 @@ model ReferenceCounter {
   last   Int    @default(0)
 
   @@id([prefix, day])
+}
+
+// ───────────────────────────── Reports and checks ─────────────────────────────
+
+model MonthlyReport {
+  id          String   @id @default(uuid())
+  month       String   @unique // YYYY-MM
+  title       String
+  summary     String
+  figures     Json?
+  publishedAt DateTime?
+  createdById String
+  createdAt   DateTime @default(now())
+}
+
+model ReconciliationRun {
+  id        String   @id @default(uuid())
+  ranAt     DateTime @default(now())
+  ok        Boolean
+  details   Json
+  @@index([ranAt])
 }

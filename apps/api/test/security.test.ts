@@ -2,7 +2,6 @@ import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { codeFor } from '../src/common/services/totp.service';
-import { FourEyesService } from '../src/common/services/four-eyes.service';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { createApp, lastOtp, makeAdminAndInvestor, resetDb, seedBasics, STRONG } from './helpers';
 
@@ -50,7 +49,7 @@ describe('staff security', () => {
     await http().get('/api/admin/investors').set(H).expect(200);
     await http().get('/api/admin/audit-logs').set(H).expect((r) => { if (r.status === 403) throw new Error('auditor must read the audit log'); });
     await http().post(`/api/admin/investors/${U.investorId}/agent`).set(H).send({ reason: 'trying to change' }).expect(403);
-    await http().post('/api/admin/staff').set(H).send({ email: 'x@example.com', phone: '+60120000003', role: 'SUPER_ADMIN' }).expect(403);
+    await http().post('/api/admin/staff').set(H).send({ email: 'x@example.com', phone: '+60120000003', role: 'AUDITOR' }).expect(403);
     await http().get('/api/investor/portfolio').set(H).expect(403);
     await http().post(`/api/admin/staff/${made.id}/disable`).set(A()).expect(200);
     await http().get('/api/admin/investors').set(H).expect(401);
@@ -82,15 +81,5 @@ describe('staff security', () => {
     expect(r.revoked).toBeGreaterThanOrEqual(1);
     expect((await http().get('/api/auth/sessions').set(I).expect(200)).body).toHaveLength(1);
     await http().post(`/api/auth/sessions/${list.find((s: { current: boolean }) => s.current).id}/revoke`).set({ Authorization: `Bearer ${U.adminToken}` }).expect(404); // not theirs
-  });
-
-  it('two people must agree on a payout once a second admin exists', async () => {
-    const fe = app.get(FourEyesService);
-    await fe.assertDifferent(U.adminId, U.adminId); // the only admin: allowed
-    await fe.assertDifferent(null, U.adminId);
-    await http().post('/api/admin/staff').set(A()).send({ email: 'second@example.com', phone: '+60120000009', role: 'SUPER_ADMIN' }).expect(200);
-    await expect(fe.assertDifferent(U.adminId, U.adminId)).rejects.toMatchObject({ response: { code: 'FOUR_EYES' } });
-    const other = (await prisma.user.findUniqueOrThrow({ where: { email: 'second@example.com' } })).id;
-    await fe.assertDifferent(U.adminId, other); // a different person: allowed
   });
 });

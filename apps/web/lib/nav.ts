@@ -9,6 +9,8 @@ export const investorNav = [
   { icon: 'user', label: 'Identity Check', href: '/investor/kyc' },
   { icon: 'user', label: 'Profile', href: '/investor/profile' },
   { icon: 'history', label: 'Transaction History', href: '/investor/transactions' },
+  { icon: 'chart', label: 'Business Reports', href: '/investor/reports' },
+  { icon: 'settings', label: 'Help & Complaints', href: '/support' },
   { icon: 'lock', label: 'Security', href: '/security' },
 ];
 
@@ -23,6 +25,9 @@ export const adminNav = [
   { icon: 'coin', label: 'Profit & Returns', href: '/admin/profit' },
   { icon: 'plans', label: 'Investment Plans', href: '/admin/plans' },
   { icon: 'settings', label: 'Payment Methods', href: '/admin/payment-methods' },
+  { icon: 'settings', label: 'Support & Complaints', href: '/admin/support' },
+  { icon: 'chart', label: 'Monthly Reports', href: '/admin/reports' },
+  { icon: 'settings', label: 'Settings & Checks', href: '/admin/settings' },
   { icon: 'users', label: 'Agents', href: '/admin/agents' },
   { icon: 'coin', label: 'Commission', href: '/admin/commissions' },
   { icon: 'users', label: 'Staff & Access', href: '/admin/staff' },
@@ -33,5 +38,6 @@ export const agentNav = [
   { icon: 'home', label: 'Dashboard', href: '/agent' },
   { icon: 'users', label: 'My Investors', href: '/agent/investors' },
   { icon: 'coin', label: 'Commission', href: '/agent/commissions' },
+  { icon: 'settings', label: 'Help & Complaints', href: '/support' },
   { icon: 'lock', label: 'Security', href: '/security' },
 ];

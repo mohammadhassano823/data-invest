@@ -16,6 +16,8 @@ export const SETTING_DEFAULTS = {
   'money.withdrawalMax': '0.00',
   'money.withdrawalFee': '0.00',
   'money.withdrawalProcessingText': 'To be confirmed',
+  'investments.coolingOffDays': 3,
+  'support.complaintDays': 14,
   'commission.enabled': false,
   'shares.enabled': false,
   'shares.terms': 'DRAFT. The share terms must be replaced with the approved legal text before launch.',

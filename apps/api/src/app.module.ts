@@ -9,6 +9,7 @@ import { CommonModule } from './common/common.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { AuthGuard } from './common/guards/auth.guard';
 import { SecurityModule } from './security/security.module';
+import { SupportModule } from './support/support.module';
 import { AgentModule } from './agent/agent.module';
 import { AuditController } from './admin/audit.controller';
 import { InvestorController } from './investor/investor.controller';
@@ -41,6 +42,7 @@ import { PrismaModule } from './prisma/prisma.module';
     PortfolioModule,
     AgentModule,
     SecurityModule,
+    SupportModule,
     JwtModule.register({}),
     ScheduleModule.forRoot(),
     ThrottlerModule.forRoot({

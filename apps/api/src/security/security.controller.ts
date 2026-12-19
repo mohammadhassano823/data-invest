@@ -14,7 +14,7 @@ class DisableDto extends CodeDto { @IsString() @MaxLength(128) password!: string
 class StaffDto {
   @IsEmail() email!: string;
   @Matches(/^\+\d{8,15}$/, { message: 'Enter a phone number such as +60123456789.' }) phone!: string;
-  @IsIn(['SUPER_ADMIN', 'AUDITOR']) role!: 'SUPER_ADMIN' | 'AUDITOR';
+  @IsIn(['AUDITOR']) role!: 'AUDITOR';
 }
 class IpDto { @IsArray() @ArrayMaxSize(20) @IsString({ each: true }) @MaxLength(45, { each: true }) ips!: string[]; @IsString() @MinLength(5) @MaxLength(300) reason!: string; }
 
@@ -94,7 +94,7 @@ export class StaffController {
     return rows.map((r) => ({ id: r.id, email: r.email, phone: r.phone, role: r.role, status: r.status, twoFactor: !!r.totpEnabledAt, lastLoginAt: r.lastLoginAt }));
   }
 
-  /** A second admin makes "two people must agree" possible. The temporary password is shown once and must be changed at first login. */
+  /** Only a read-only auditor can be added. There is one Super Admin. The temporary password is shown once and must be changed at first login. */
   @Post('staff') @HttpCode(200)
   async create(@CurrentUser() u: AuthUser, @Body() d: StaffDto, @ClientIp() ip: string) {
     const email = d.email.toLowerCase();

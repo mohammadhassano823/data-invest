@@ -12,6 +12,10 @@ type Inv = { id: string; reference: string; status: string; planName: string; am
 function List() {
   const isNew = useSearchParams().get('new') === '1';
   const l = useLoad<Inv[]>('/investor/investments');
+  async function coolOff(id: string) {
+    if (!confirm('Cancel this running investment? If the money is still in the bank account it goes back to your wallet.')) return;
+    try { await post(`/investor/investments/${id}/cooling-off`); await l.reload(); } catch (e) { alert(e instanceof Error ? e.message : 'Could not cancel.'); }
+  }
   async function cancel(id: string) {
     if (!confirm('Cancel this request? The money goes back to your wallet.')) return;
     try { await post(`/investor/investments/${id}/cancel`); await l.reload(); } catch (e) { alert(e instanceof Error ? e.message : 'Could not cancel.'); }
@@ -29,7 +33,7 @@ function List() {
                 <td>{i.reference}</td><td>{i.planName}</td><td>{rm(i.amount)}</td><td>{rm(i.projectedProfit)}</td><td><b>{rm(i.totalReturn)}</b></td>
                 <td>{niceDate(i.startDate)}</td><td>{niceDate(i.maturityDate)}</td>
                 <td><Pill text={i.status} />{i.rejectionReason ? <div style={{ fontSize: 12, color: 'var(--muted)' }}>{i.rejectionReason}</div> : null}</td>
-                <td>{i.status === 'UNDER_REVIEW' || i.status === 'PENDING' ? <button className="btn" style={{ padding: '6px 12px' }} onClick={() => cancel(i.id)}>Cancel</button> : null}</td>
+                <td>{i.status === 'UNDER_REVIEW' || i.status === 'PENDING' ? <button className="btn" style={{ padding: '6px 12px' }} onClick={() => cancel(i.id)}>Cancel</button> : i.status === 'ACTIVE' ? <button className="btn" style={{ padding: '6px 12px' }} onClick={() => coolOff(i.id)}>Cancel (cooling-off)</button> : null}</td>
               </tr>
             ))}
           </tbody></table></div>

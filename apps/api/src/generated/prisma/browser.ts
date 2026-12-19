@@ -272,3 +272,13 @@ export type IdempotencyKey = Prisma.IdempotencyKeyModel
  * 
  */
 export type ReferenceCounter = Prisma.ReferenceCounterModel
+/**
+ * Model MonthlyReport
+ * 
+ */
+export type MonthlyReport = Prisma.MonthlyReportModel
+/**
+ * Model ReconciliationRun
+ * 
+ */
+export type ReconciliationRun = Prisma.ReconciliationRunModel

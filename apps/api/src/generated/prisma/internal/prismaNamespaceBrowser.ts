@@ -101,7 +101,9 @@ export const ModelName = {
   BalanceCheck: 'BalanceCheck',
   AuditLog: 'AuditLog',
   IdempotencyKey: 'IdempotencyKey',
-  ReferenceCounter: 'ReferenceCounter'
+  ReferenceCounter: 'ReferenceCounter',
+  MonthlyReport: 'MonthlyReport',
+  ReconciliationRun: 'ReconciliationRun'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -765,6 +767,8 @@ export const SupportTicketScalarFieldEnum = {
   reference: 'reference',
   userId: 'userId',
   subject: 'subject',
+  category: 'category',
+  dueBy: 'dueBy',
   relatedType: 'relatedType',
   relatedId: 'relatedId',
   status: 'status',
@@ -912,6 +916,30 @@ export const ReferenceCounterScalarFieldEnum = {
 } as const
 
 export type ReferenceCounterScalarFieldEnum = (typeof ReferenceCounterScalarFieldEnum)[keyof typeof ReferenceCounterScalarFieldEnum]
+
+
+export const MonthlyReportScalarFieldEnum = {
+  id: 'id',
+  month: 'month',
+  title: 'title',
+  summary: 'summary',
+  figures: 'figures',
+  publishedAt: 'publishedAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+} as const
+
+export type MonthlyReportScalarFieldEnum = (typeof MonthlyReportScalarFieldEnum)[keyof typeof MonthlyReportScalarFieldEnum]
+
+
+export const ReconciliationRunScalarFieldEnum = {
+  id: 'id',
+  ranAt: 'ranAt',
+  ok: 'ok',
+  details: 'details'
+} as const
+
+export type ReconciliationRunScalarFieldEnum = (typeof ReconciliationRunScalarFieldEnum)[keyof typeof ReconciliationRunScalarFieldEnum]
 
 
 export const SortOrder = {
