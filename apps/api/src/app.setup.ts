@@ -7,7 +7,10 @@ import { WebSessionInterceptor } from './common/interceptors/web-session.interce
 /** Shared by main.ts and the tests so both run the same rules. */
 export function configureApp(app: NestExpressApplication) {
   app.set('trust proxy', 1);
-  app.use(helmet());
+  app.disable('x-powered-by');
+  app.use(helmet({ crossOriginResourcePolicy: { policy: 'same-site' }, referrerPolicy: { policy: 'no-referrer' } }));
+  // Nothing from the API (balances, IDs, bank details) may be kept in a browser or proxy cache.
+  app.use((_req: unknown, res: { setHeader: (k: string, v: string) => void }, next: () => void) => { res.setHeader('Cache-Control', 'no-store'); res.setHeader('Pragma', 'no-cache'); res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()'); next(); });
   app.enableCors({ origin: env.webOrigins, credentials: true, allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'X-Client', 'X-Requested-With'] });
   app.setGlobalPrefix('api');
   app.useGlobalInterceptors(new WebSessionInterceptor());

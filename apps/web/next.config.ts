@@ -16,6 +16,7 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  productionBrowserSourceMaps: false, // the readable source is never shipped to visitors
   async headers() {
     return [{
       source: '/:path*',
@@ -24,10 +25,15 @@ const nextConfig: NextConfig = {
         { key: 'X-Frame-Options', value: 'DENY' },
         { key: 'X-Content-Type-Options', value: 'nosniff' },
         { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+        { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
         { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
         ...(dev ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' }]),
       ],
-    }];
+    }, ...['admin', 'investor', 'agent'].map((a) => ({
+      source: `/${a}/:path*`,
+      headers: [{ key: 'Cache-Control', value: 'no-store, max-age=0' }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+    }))];
   },
   reactStrictMode: true,
   // Lets a phone on the same Wi-Fi open the dev site by the laptop's address and still run its buttons.

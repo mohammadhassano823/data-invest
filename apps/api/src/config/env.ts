@@ -38,6 +38,12 @@ export const env = {
 };
 
 if (env.isProduction) {
+  if (process.env.THROTTLE_OFF === '1') throw new Error('THROTTLE_OFF must never be set in production');
+  if (process.env.TEST_MODE === '1') throw new Error('TEST_MODE must never be set in production');
+  if (env.webOrigins.some((o) => !o.startsWith('https://'))) throw new Error('WEB_ORIGINS must all be https:// in production');
+  if (!env.s3Endpoint && !process.env.AWS_REGION && !process.env.S3_ACCESS_KEY) throw new Error('Set the S3 file storage for production');
+  if (env.smtpHost === 'localhost') throw new Error('Set a real email server (SMTP_HOST) for production');
+  if (/^(.)\1+$/.test(env.jwtAccessSecret) || /test|change|secret/i.test(env.jwtAccessSecret)) throw new Error('JWT_ACCESS_SECRET looks like a placeholder');
   if (env.jwtAccessSecret.length < 32 || env.hmacKey.length < 32) {
     throw new Error('Secrets are too short for production');
   }
