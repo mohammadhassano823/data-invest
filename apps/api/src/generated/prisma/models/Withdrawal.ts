@@ -46,6 +46,7 @@ export type WithdrawalMinAggregateOutputType = {
   amount: runtime.Decimal | null
   fee: runtime.Decimal | null
   netAmount: runtime.Decimal | null
+  approvedById: string | null
   status: $Enums.WithdrawalStatus | null
   paymentReference: string | null
   paymentDate: Date | null
@@ -65,6 +66,7 @@ export type WithdrawalMaxAggregateOutputType = {
   amount: runtime.Decimal | null
   fee: runtime.Decimal | null
   netAmount: runtime.Decimal | null
+  approvedById: string | null
   status: $Enums.WithdrawalStatus | null
   paymentReference: string | null
   paymentDate: Date | null
@@ -84,6 +86,7 @@ export type WithdrawalCountAggregateOutputType = {
   amount: number
   fee: number
   netAmount: number
+  approvedById: number
   status: number
   paymentReference: number
   paymentDate: number
@@ -117,6 +120,7 @@ export type WithdrawalMinAggregateInputType = {
   amount?: true
   fee?: true
   netAmount?: true
+  approvedById?: true
   status?: true
   paymentReference?: true
   paymentDate?: true
@@ -136,6 +140,7 @@ export type WithdrawalMaxAggregateInputType = {
   amount?: true
   fee?: true
   netAmount?: true
+  approvedById?: true
   status?: true
   paymentReference?: true
   paymentDate?: true
@@ -155,6 +160,7 @@ export type WithdrawalCountAggregateInputType = {
   amount?: true
   fee?: true
   netAmount?: true
+  approvedById?: true
   status?: true
   paymentReference?: true
   paymentDate?: true
@@ -261,6 +267,7 @@ export type WithdrawalGroupByOutputType = {
   amount: runtime.Decimal
   fee: runtime.Decimal
   netAmount: runtime.Decimal
+  approvedById: string | null
   status: $Enums.WithdrawalStatus
   paymentReference: string | null
   paymentDate: Date | null
@@ -303,6 +310,7 @@ export type WithdrawalWhereInput = {
   amount?: Prisma.DecimalFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.StringNullableFilter<"Withdrawal"> | string | null
   status?: Prisma.EnumWithdrawalStatusFilter<"Withdrawal"> | $Enums.WithdrawalStatus
   paymentReference?: Prisma.StringNullableFilter<"Withdrawal"> | string | null
   paymentDate?: Prisma.DateTimeNullableFilter<"Withdrawal"> | Date | string | null
@@ -324,6 +332,7 @@ export type WithdrawalOrderByWithRelationInput = {
   amount?: Prisma.SortOrder
   fee?: Prisma.SortOrder
   netAmount?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentReference?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -348,6 +357,7 @@ export type WithdrawalWhereUniqueInput = Prisma.AtLeast<{
   amount?: Prisma.DecimalFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.StringNullableFilter<"Withdrawal"> | string | null
   status?: Prisma.EnumWithdrawalStatusFilter<"Withdrawal"> | $Enums.WithdrawalStatus
   paymentReference?: Prisma.StringNullableFilter<"Withdrawal"> | string | null
   paymentDate?: Prisma.DateTimeNullableFilter<"Withdrawal"> | Date | string | null
@@ -369,6 +379,7 @@ export type WithdrawalOrderByWithAggregationInput = {
   amount?: Prisma.SortOrder
   fee?: Prisma.SortOrder
   netAmount?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentReference?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentDate?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -396,6 +407,7 @@ export type WithdrawalScalarWhereWithAggregatesInput = {
   amount?: Prisma.DecimalWithAggregatesFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalWithAggregatesFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalWithAggregatesFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.StringNullableWithAggregatesFilter<"Withdrawal"> | string | null
   status?: Prisma.EnumWithdrawalStatusWithAggregatesFilter<"Withdrawal"> | $Enums.WithdrawalStatus
   paymentReference?: Prisma.StringNullableWithAggregatesFilter<"Withdrawal"> | string | null
   paymentDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Withdrawal"> | Date | string | null
@@ -413,6 +425,7 @@ export type WithdrawalCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   fee: runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: string | null
   status?: $Enums.WithdrawalStatus
   paymentReference?: string | null
   paymentDate?: Date | string | null
@@ -434,6 +447,7 @@ export type WithdrawalUncheckedCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   fee: runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: string | null
   status?: $Enums.WithdrawalStatus
   paymentReference?: string | null
   paymentDate?: Date | string | null
@@ -451,6 +465,7 @@ export type WithdrawalUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumWithdrawalStatusFieldUpdateOperationsInput | $Enums.WithdrawalStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -472,6 +487,7 @@ export type WithdrawalUncheckedUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumWithdrawalStatusFieldUpdateOperationsInput | $Enums.WithdrawalStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -491,6 +507,7 @@ export type WithdrawalCreateManyInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   fee: runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: string | null
   status?: $Enums.WithdrawalStatus
   paymentReference?: string | null
   paymentDate?: Date | string | null
@@ -508,6 +525,7 @@ export type WithdrawalUpdateManyMutationInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumWithdrawalStatusFieldUpdateOperationsInput | $Enums.WithdrawalStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -527,6 +545,7 @@ export type WithdrawalUncheckedUpdateManyInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumWithdrawalStatusFieldUpdateOperationsInput | $Enums.WithdrawalStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -556,6 +575,7 @@ export type WithdrawalCountOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   fee?: Prisma.SortOrder
   netAmount?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentReference?: Prisma.SortOrder
   paymentDate?: Prisma.SortOrder
@@ -581,6 +601,7 @@ export type WithdrawalMaxOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   fee?: Prisma.SortOrder
   netAmount?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentReference?: Prisma.SortOrder
   paymentDate?: Prisma.SortOrder
@@ -600,6 +621,7 @@ export type WithdrawalMinOrderByAggregateInput = {
   amount?: Prisma.SortOrder
   fee?: Prisma.SortOrder
   netAmount?: Prisma.SortOrder
+  approvedById?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentReference?: Prisma.SortOrder
   paymentDate?: Prisma.SortOrder
@@ -711,6 +733,7 @@ export type WithdrawalCreateWithoutInvestorInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   fee: runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: string | null
   status?: $Enums.WithdrawalStatus
   paymentReference?: string | null
   paymentDate?: Date | string | null
@@ -730,6 +753,7 @@ export type WithdrawalUncheckedCreateWithoutInvestorInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   fee: runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: string | null
   status?: $Enums.WithdrawalStatus
   paymentReference?: string | null
   paymentDate?: Date | string | null
@@ -778,6 +802,7 @@ export type WithdrawalScalarWhereInput = {
   amount?: Prisma.DecimalFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFilter<"Withdrawal"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.StringNullableFilter<"Withdrawal"> | string | null
   status?: Prisma.EnumWithdrawalStatusFilter<"Withdrawal"> | $Enums.WithdrawalStatus
   paymentReference?: Prisma.StringNullableFilter<"Withdrawal"> | string | null
   paymentDate?: Prisma.DateTimeNullableFilter<"Withdrawal"> | Date | string | null
@@ -795,6 +820,7 @@ export type WithdrawalCreateWithoutBankAccountInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   fee: runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: string | null
   status?: $Enums.WithdrawalStatus
   paymentReference?: string | null
   paymentDate?: Date | string | null
@@ -814,6 +840,7 @@ export type WithdrawalUncheckedCreateWithoutBankAccountInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   fee: runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: string | null
   status?: $Enums.WithdrawalStatus
   paymentReference?: string | null
   paymentDate?: Date | string | null
@@ -858,6 +885,7 @@ export type WithdrawalCreateManyInvestorInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   fee: runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: string | null
   status?: $Enums.WithdrawalStatus
   paymentReference?: string | null
   paymentDate?: Date | string | null
@@ -875,6 +903,7 @@ export type WithdrawalUpdateWithoutInvestorInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumWithdrawalStatusFieldUpdateOperationsInput | $Enums.WithdrawalStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -894,6 +923,7 @@ export type WithdrawalUncheckedUpdateWithoutInvestorInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumWithdrawalStatusFieldUpdateOperationsInput | $Enums.WithdrawalStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -912,6 +942,7 @@ export type WithdrawalUncheckedUpdateManyWithoutInvestorInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumWithdrawalStatusFieldUpdateOperationsInput | $Enums.WithdrawalStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -930,6 +961,7 @@ export type WithdrawalCreateManyBankAccountInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   fee: runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: string | null
   status?: $Enums.WithdrawalStatus
   paymentReference?: string | null
   paymentDate?: Date | string | null
@@ -947,6 +979,7 @@ export type WithdrawalUpdateWithoutBankAccountInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumWithdrawalStatusFieldUpdateOperationsInput | $Enums.WithdrawalStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -966,6 +999,7 @@ export type WithdrawalUncheckedUpdateWithoutBankAccountInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumWithdrawalStatusFieldUpdateOperationsInput | $Enums.WithdrawalStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -984,6 +1018,7 @@ export type WithdrawalUncheckedUpdateManyWithoutBankAccountInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   fee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   netAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumWithdrawalStatusFieldUpdateOperationsInput | $Enums.WithdrawalStatus
   paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1005,6 +1040,7 @@ export type WithdrawalSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   amount?: boolean
   fee?: boolean
   netAmount?: boolean
+  approvedById?: boolean
   status?: boolean
   paymentReference?: boolean
   paymentDate?: boolean
@@ -1026,6 +1062,7 @@ export type WithdrawalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   amount?: boolean
   fee?: boolean
   netAmount?: boolean
+  approvedById?: boolean
   status?: boolean
   paymentReference?: boolean
   paymentDate?: boolean
@@ -1047,6 +1084,7 @@ export type WithdrawalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   amount?: boolean
   fee?: boolean
   netAmount?: boolean
+  approvedById?: boolean
   status?: boolean
   paymentReference?: boolean
   paymentDate?: boolean
@@ -1068,6 +1106,7 @@ export type WithdrawalSelectScalar = {
   amount?: boolean
   fee?: boolean
   netAmount?: boolean
+  approvedById?: boolean
   status?: boolean
   paymentReference?: boolean
   paymentDate?: boolean
@@ -1079,7 +1118,7 @@ export type WithdrawalSelectScalar = {
   updatedAt?: boolean
 }
 
-export type WithdrawalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reference" | "investorId" | "bankAccountId" | "amount" | "fee" | "netAmount" | "status" | "paymentReference" | "paymentDate" | "proofKey" | "reviewerId" | "decisionNote" | "privateNote" | "createdAt" | "updatedAt", ExtArgs["result"]["withdrawal"]>
+export type WithdrawalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reference" | "investorId" | "bankAccountId" | "amount" | "fee" | "netAmount" | "approvedById" | "status" | "paymentReference" | "paymentDate" | "proofKey" | "reviewerId" | "decisionNote" | "privateNote" | "createdAt" | "updatedAt", ExtArgs["result"]["withdrawal"]>
 export type WithdrawalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   investor?: boolean | Prisma.InvestorDefaultArgs<ExtArgs>
   bankAccount?: boolean | Prisma.BankAccountDefaultArgs<ExtArgs>
@@ -1107,6 +1146,7 @@ export type $WithdrawalPayload<ExtArgs extends runtime.Types.Extensions.Internal
     amount: runtime.Decimal
     fee: runtime.Decimal
     netAmount: runtime.Decimal
+    approvedById: string | null
     status: $Enums.WithdrawalStatus
     paymentReference: string | null
     paymentDate: Date | null
@@ -1548,6 +1588,7 @@ export interface WithdrawalFieldRefs {
   readonly amount: Prisma.FieldRef<"Withdrawal", 'Decimal'>
   readonly fee: Prisma.FieldRef<"Withdrawal", 'Decimal'>
   readonly netAmount: Prisma.FieldRef<"Withdrawal", 'Decimal'>
+  readonly approvedById: Prisma.FieldRef<"Withdrawal", 'String'>
   readonly status: Prisma.FieldRef<"Withdrawal", 'WithdrawalStatus'>
   readonly paymentReference: Prisma.FieldRef<"Withdrawal", 'String'>
   readonly paymentDate: Prisma.FieldRef<"Withdrawal", 'DateTime'>

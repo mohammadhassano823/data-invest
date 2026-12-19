@@ -1,3 +1,4 @@
+import { FourEyesService } from '../common/services/four-eyes.service';
 import { BadRequestException, ConflictException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { fromSen, toSen, todayMY } from '@datainvest/shared';
 import type { Role } from '../generated/prisma/enums';
@@ -24,7 +25,7 @@ export class WithdrawalsService {
     private readonly prisma: PrismaService, private readonly ledger: LedgerService, private readonly access: AccessService,
     private readonly otp: OtpService, private readonly crypto: CryptoService, private readonly refs: ReferenceService,
     private readonly settings: SettingsService, private readonly audit: AuditService, private readonly notes: NotificationsService,
-    private readonly storage: StorageService,
+    private readonly storage: StorageService, private readonly fourEyes: FourEyesService,
   ) {}
 
   private async me(userId: string) {
@@ -206,7 +207,7 @@ export class WithdrawalsService {
     return this.prisma.$transaction(async (tx) => {
       const w = await tx.withdrawal.findUnique({ where: { id } });
       if (!w) throw new NotFoundException();
-      const c = await tx.withdrawal.updateMany({ where: { id, status: { in: from as never } }, data: { status: to, reviewerId: a.id } });
+      const c = await tx.withdrawal.updateMany({ where: { id, status: { in: from as never } }, data: { status: to, reviewerId: a.id, ...(to === 'APPROVED' ? { approvedById: a.id } : {}) } });
       if (c.count === 0) throw new ConflictException({ code: 'WRONG_STATE', message: `A withdrawal that is ${w.status.toLowerCase().replace('_', ' ')} cannot move to ${to.toLowerCase().replace('_', ' ')}.` });
       await tx.statusHistory.create({ data: { entityType: 'WITHDRAWAL', entityId: id, fromStatus: w.status, toStatus: to, actorId: a.id } });
       await this.audit.log({ actorId: a.id, actorRole: a.role, action: `WITHDRAWAL_${to}`, recordType: 'Withdrawal', recordId: id, ipAddress: ip }, tx);
@@ -237,6 +238,7 @@ export class WithdrawalsService {
       const w = await tx.withdrawal.findUnique({ where: { id }, include: { investor: true } });
       if (!w) throw new NotFoundException();
       if (w.status === 'PAID') return { ok: true, alreadyPaid: true };
+      await this.fourEyes.assertDifferent((w as { approvedById?: string | null }).approvedById, a.id, tx);
       const c = await tx.withdrawal.updateMany({ where: { id, status: { in: ['APPROVED', 'PROCESSING'] } }, data: { status: 'PAID', paymentReference: dto.paymentReference, paymentDate: new Date(dto.paymentDate), proofKey: dto.proofKey, reviewerId: a.id } });
       if (c.count === 0) throw new ConflictException({ code: 'WRONG_STATE', message: 'Approve the withdrawal before marking it paid.' });
       const amount = toSen(rm(w.amount));

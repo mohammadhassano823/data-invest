@@ -742,6 +742,7 @@ model Withdrawal {
   amount           Decimal          @db.Decimal(18, 2)
   fee              Decimal          @db.Decimal(18, 2)
   netAmount        Decimal          @db.Decimal(18, 2)
+  approvedById     String?
   status           WithdrawalStatus @default(PENDING)
   paymentReference String?
   paymentDate      DateTime?        @db.Date

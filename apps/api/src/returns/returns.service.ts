@@ -1,3 +1,4 @@
+import { FourEyesService } from '../common/services/four-eyes.service';
 import { BadRequestException, ConflictException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { fromSen, todayMY, toSen } from '@datainvest/shared';
 import type { Role } from '../generated/prisma/enums';
@@ -24,7 +25,7 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
 export class ReturnsService {
   constructor(
     private readonly prisma: PrismaService, private readonly ledger: LedgerService, private readonly refs: ReferenceService,
-    private readonly audit: AuditService, private readonly notes: NotificationsService,
+    private readonly audit: AuditService, private readonly notes: NotificationsService, private readonly fourEyes: FourEyesService,
   ) {}
 
   // ───────── profit receipts ─────────
@@ -123,6 +124,7 @@ export class ReturnsService {
       const r = await tx.returnSchedule.findUnique({ where: { id }, include: { investment: { include: { investor: true } } } });
       if (!r) throw new NotFoundException();
       if (r.status === 'PAID') return;
+      await this.fourEyes.assertDifferent(r.approvedById, a.id, tx);
       const claim = await tx.returnSchedule.updateMany({ where: { id, status: 'APPROVED' }, data: { status: 'PAID', paidAt: new Date() } });
       if (claim.count === 0) throw new ConflictException({ code: 'WRONG_STATE', message: 'Only an approved return can be paid.' });
       const userId = r.investment.investor.userId;

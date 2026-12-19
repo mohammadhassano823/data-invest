@@ -4671,6 +4671,7 @@ export const WithdrawalScalarFieldEnum = {
   amount: 'amount',
   fee: 'fee',
   netAmount: 'netAmount',
+  approvedById: 'approvedById',
   status: 'status',
   paymentReference: 'paymentReference',
   paymentDate: 'paymentDate',
