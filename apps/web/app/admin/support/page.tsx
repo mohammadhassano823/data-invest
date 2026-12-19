@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
-import { Empty, Err, Note, Pill, Spinner } from '@/components/dash/ui';
+import { Empty, Err, Note, Pager, Pill, Spinner, usePaged } from '@/components/dash/ui';
 import { get, niceDate, post } from '@/lib/api';
 import { adminNav } from '@/lib/nav';
 import { useLoad } from '@/lib/useLoad';
@@ -13,6 +13,9 @@ export default function AdminSupport() {
   const [cat, setCat] = useState('');
   const l = useLoad<T[]>(`/admin/tickets${cat ? `?category=${cat}` : ''}`);
   const [open, setOpen] = useState<Th | null>(null);
+  const [search, setSearch] = useState('');
+  const shown = (l.data ?? []).filter((t) => !search.trim() || `${t.subject} ${t.email} ${t.reference}`.toLowerCase().includes(search.trim().toLowerCase()));
+  const pg = usePaged(shown);
   const [reply, setReply] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
@@ -21,15 +24,16 @@ export default function AdminSupport() {
   return (
     <DashboardShell title="Support & Complaints" role="SUPER_ADMIN" nav={adminNav}>
       <Err>{error ?? l.error}</Err><Note>{ok}</Note>{l.busy && !l.data ? <Spinner /> : null}
-      <div style={{ marginBottom: 12 }}><select value={cat} onChange={(e) => setCat(e.target.value)}><option value="">All open</option><option value="COMPLAINT">Complaints only</option><option value="SUPPORT">Questions only</option></select></div>
+      <div style={{ marginBottom: 12 }}><select value={cat} onChange={(e) => setCat(e.target.value)}><option value="">All open</option><option value="COMPLAINT">Complaints only</option><option value="SUPPORT">Questions only</option></select> <input type="search" aria-label="Search" placeholder="Search subject, email or reference" value={search} onChange={(e) => setSearch(e.target.value)} style={{ marginLeft: 8, minWidth: 260 }} /></div>
       <div className="grid-2">
         <section className="panel">
-          {l.data?.length === 0 ? <Empty>Nothing open.</Empty> : l.data?.map((t) => (
+          {l.data && shown.length === 0 ? <Empty>{search ? 'Nothing matches your search.' : 'Nothing open.'}</Empty> : pg.slice.map((t) => (
             <div key={t.id} style={{ borderTop: '1px solid var(--line)', padding: '10px 0', cursor: 'pointer' }} onClick={() => load(t.id)}>
               <b>{t.subject}</b> <Pill text={t.status} /> {t.category === 'COMPLAINT' ? <Pill text="COMPLAINT" /> : null} {t.overdue ? <span className="lossc"> OVERDUE</span> : null}
               <div style={{ fontSize: 12, color: 'var(--muted)' }}>{t.email} · {t.reference} · {niceDate(t.updatedAt)}{t.dueBy ? ` · reply by ${niceDate(t.dueBy)}` : ''}</div>
             </div>
           ))}
+          <Pager {...pg} />
         </section>
         <section className="panel">
           {!open ? <Empty>Choose a request.</Empty> : (
