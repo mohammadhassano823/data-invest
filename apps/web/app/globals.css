@@ -452,3 +452,13 @@ button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .user-menu { position: absolute; right: 0; top: 46px; min-width: 190px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 30px rgba(10,30,70,.18); padding: 6px; z-index: 50; display: flex; flex-direction: column; }
 .user-menu a { padding: 10px 12px; border-radius: 8px; color: var(--ink); font-weight: 600; font-size: 14px; }
 .user-menu a:hover { background: #eef3ff; }
+
+.docs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+
+.steps { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 8px; flex-wrap: wrap; }
+.steps li { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 99px; background: #eef2fb; }
+.steps li span { width: 22px; height: 22px; border-radius: 50%; background: #cdd6ea; color: #fff; display: grid; place-items: center; font-size: 12px; }
+.steps li.on { background: #fff3d6; color: var(--ink); } .steps li.on span { background: #f59e0b; }
+.steps li.done { color: #067647; } .steps li.done span { background: #12b76a; }
+.choice { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer; }
+.choice.on { border-color: #f59e0b; background: #fffaf0; }

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
 import { Empty, Err, KycBanner, Note, Pill, Spinner } from '@/components/dash/ui';
 import { post, upload, niceDate, rm } from '@/lib/api';
@@ -16,6 +16,7 @@ export default function Deposit() {
   const deps = useLoad<Dep[]>('/investor/deposits');
   const [methodId, setMethodId] = useState('');
   const [amount, setAmount] = useState('');
+  useEffect(() => { const v = new URLSearchParams(window.location.search).get('amount') ?? ''; if (/^\d+(\.\d{1,2})?$/.test(v)) setAmount(v); }, []);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [bankRef, setBankRef] = useState<Record<string, { ref: string; date: string; file: File | null }>>({});

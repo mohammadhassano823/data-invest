@@ -90,7 +90,10 @@ export class KycService {
     const r = await this.prisma.kycSubmission.findUnique({ where: { id }, include: { documents: true, investor: { select: { fullName: true, country: true, userId: true } } } });
     if (!r) throw new NotFoundException();
     const same = await this.prisma.kycSubmission.findMany({ where: { idNumberHash: r.idNumberHash, investorId: { not: r.investorId } }, select: { investor: { select: { fullName: true } } } });
+    const earlier = await this.prisma.kycSubmission.findMany({ where: { investorId: r.investorId, id: { not: id } }, orderBy: { attempt: 'asc' }, select: { attempt: true, status: true, decisionNote: true, decidedAt: true, submittedAt: true } });
     return {
+      earlier: earlier.map((e) => ({ attempt: e.attempt, status: e.status, note: e.decisionNote, decidedAt: e.decidedAt, submittedAt: e.submittedAt })),
+      signupName: r.investor.fullName, nameMatchesSignup: r.investor.fullName.toLowerCase().replace(/[^a-z0-9]/g, '') === r.legalName.toLowerCase().replace(/[^a-z0-9]/g, ''),
       id: r.id, status: r.status, attempt: r.attempt, investorName: r.investor.fullName, legalName: r.legalName, country: r.investor.country,
       idType: r.idType, idNumberLast4: r.idNumberLast4, dateOfBirth: day(r.dateOfBirth), address: r.address, decisionNote: r.decisionNote,
       duplicateIdentity: same.length > 0, duplicateWith: same.map((s) => s.investor.fullName),

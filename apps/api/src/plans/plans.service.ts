@@ -177,7 +177,7 @@ export class PlansService {
     const start = dto.startRule === 'FIXED_DATE' && dto.fixedStartDate ? dto.fixedStartDate.slice(0, 10) : todayMY();
     const one = (amount: string) => {
       const pr = project(toSen(amount), terms, start);
-      return { amount, totalProfit: fromSen(pr.totalProfit), totalReturn: fromSen(pr.totalReturn), startDate: pr.startDate, maturityDate: pr.maturityDate, totalDays: pr.totalDays, schedule: pr.schedule };
+      return { amount, totalProfit: fromSen(pr.totalProfit), totalReturn: fromSen(pr.totalReturn), startDate: pr.startDate, maturityDate: pr.maturityDate, totalDays: pr.totalDays, schedule: pr.schedule.map((r) => ({ number: r.number, dueDate: r.dueDate, profit: fromSen(r.profit), principal: fromSen(r.principal) })) };
     };
     return { minimum: one(dto.minAmount), maximum: one(dto.maxAmount) };
   }

@@ -46,6 +46,17 @@ describe('plans', () => {
     expect(r.schedule).toEqual([{ number: 1, dueDate: '2027-01-12', profit: '80.00', principal: '100.00' }]);
   });
 
+  it('the schedule preview works for the smallest and largest amount, and can copy and delete a plan', async () => {
+    const body = planBody({ amountFixed: false, minAmount: '100.00', maxAmount: '500.00' });
+    const r = await http().post('/api/admin/plans/schedule-preview').set('Authorization', `Bearer ${admin}`).send(body).expect(200);
+    expect(r.body.minimum.totalReturn).toBe('180.00');
+    expect(r.body.maximum.schedule.length).toBeGreaterThan(0);
+    expect(typeof r.body.maximum.schedule[0].profit).toBe('string');
+    const p = await create();
+    const copy = await http().post(`/api/admin/plans/${p.id}/copy`).set('Authorization', `Bearer ${admin}`).expect(200);
+    await http().delete(`/api/admin/plans/${copy.body.id}`).set('Authorization', `Bearer ${admin}`).expect(200);
+  });
+
   it('refuses an amount outside the plan limits', async () => {
     const plan = await create();
     await publish(plan.id);

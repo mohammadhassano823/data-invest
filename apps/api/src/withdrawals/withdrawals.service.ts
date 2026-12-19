@@ -83,7 +83,16 @@ export class WithdrawalsService {
     const rows = await this.prisma.bankAccount.findMany({
       where: { investorId: { not: null }, status: (status ?? 'PENDING') as never }, orderBy: { createdAt: 'asc' }, take: 200, include: { investor: { select: { fullName: true } } },
     });
-    return rows.map((b) => ({ ...this.bankView(b), investorName: b.investor?.fullName, createdAt: b.createdAt }));
+    const out = [];
+    for (const b of rows) {
+      const [kyc, dup] = await Promise.all([
+        this.prisma.kycSubmission.findFirst({ where: { investorId: b.investorId!, status: 'APPROVED' }, orderBy: { attempt: 'desc' }, select: { legalName: true } }),
+        this.prisma.bankAccount.count({ where: { accountHash: b.accountHash, investorId: { not: b.investorId }, status: { not: 'REJECTED' } } }),
+      ]);
+      const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+      out.push({ ...this.bankView(b), investorName: b.investor?.fullName, createdAt: b.createdAt, kycName: kyc?.legalName ?? null, nameMatchesKyc: kyc ? norm(kyc.legalName) === norm(b.holderName) : null, usedByOthers: dup });
+    }
+    return out;
   }
 
   async decideBank(id: string, to: 'VERIFIED' | 'REJECTED', note: string | undefined, a: Actor, ip?: string) {
@@ -199,7 +208,26 @@ export class WithdrawalsService {
     // Only the Super Admin who pays needs the full number, and only for this one record.
     const number = this.crypto.decrypt(w.bankAccount.accountNumberEnc);
     const history = await this.prisma.statusHistory.findMany({ where: { entityType: 'WITHDRAWAL', entityId: id }, orderBy: { createdAt: 'asc' } });
-    return { ...this.view(w), investorName: w.investor.fullName, payTo: { bankName: w.bankAccount.bankName, holderName: w.bankAccount.holderName, accountNumber: number }, history };
+    const review = await this.reviewInfo(w.investorId, w.investor.userId, w.bankAccount, id);
+    return { ...this.view(w), investorName: w.investor.fullName, payTo: { bankName: w.bankAccount.bankName, holderName: w.bankAccount.holderName, accountNumber: number }, history, review };
+  }
+
+  /** What the admin needs next to the request: money, identity, bank account and recent behaviour. Never shows another person's personal data. */
+  private async reviewInfo(investorId: string, userId: string, bank: { id: string; holderName: string; status: string; accountHash: string }, thisId?: string) {
+    const [available, reserved, kyc, recent, sameAccount, depositsTotal] = await Promise.all([
+      this.ledger.balance({ type: 'INVESTOR_AVAILABLE', userId }), this.ledger.balance({ type: 'INVESTOR_RESERVED', userId }),
+      this.prisma.kycSubmission.findFirst({ where: { investorId, status: 'APPROVED' }, orderBy: { attempt: 'desc' }, select: { legalName: true, decidedAt: true } }),
+      this.prisma.withdrawal.findMany({ where: { investorId, ...(thisId ? { id: { not: thisId } } : {}) }, orderBy: { createdAt: 'desc' }, take: 5, select: { reference: true, amount: true, status: true, createdAt: true } }),
+      this.prisma.bankAccount.count({ where: { accountHash: bank.accountHash, investorId: { not: investorId }, status: { not: 'REJECTED' } } }),
+      this.prisma.deposit.aggregate({ where: { investorId, status: 'APPROVED' }, _sum: { amount: true } }),
+    ]);
+    const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+    return {
+      availableBalance: fromSen(available), reservedBalance: fromSen(reserved),
+      kycApproved: !!kyc, kycName: kyc?.legalName ?? null, nameMatchesBank: kyc ? norm(kyc.legalName) === norm(bank.holderName) : null,
+      bankStatus: bank.status, bankUsedByOtherInvestors: sameAccount, totalDeposited: String(depositsTotal._sum.amount ?? '0.00'),
+      recent: recent.map((r) => ({ reference: r.reference, amount: String(r.amount), status: r.status, createdAt: r.createdAt })),
+    };
   }
 
   private async step(id: string, from: string[], to: 'UNDER_REVIEW' | 'APPROVED' | 'PROCESSING', a: Actor, ip?: string) {
