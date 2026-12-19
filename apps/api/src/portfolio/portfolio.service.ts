@@ -68,7 +68,7 @@ export class PortfolioService {
     });
     return investors.map((i) => {
       const lines = i.investments.map((x) => this.line(x));
-      return { id: i.id, name: i.fullName, email: i.user.email, phone: i.user.phone, country: i.country, kycStatus: i.kycStatus, agent: i.agent?.fullName ?? null, joined: day(i.createdAt), investments: lines.filter((l) => l.counted).length, ...this.totals(lines) };
+      return { id: i.id, userId: i.userId, name: i.fullName, email: i.user.email, phone: i.user.phone, country: i.country, kycStatus: i.kycStatus, agent: i.agent?.fullName ?? null, joined: day(i.createdAt), investments: lines.filter((l) => l.counted).length, ...this.totals(lines) };
     });
   }
 

@@ -43,6 +43,16 @@ export class ContentService {
     };
   }
 
+  /** The oldest app version that may still be used. The app asks for an update when it is older. */
+  async appConfig() { return { minAppVersion: await this.settings.get('system.minAppVersion') }; }
+
+  /** A phone registers for push messages. One token belongs to one person; a token seen on a new login moves to that person. */
+  async saveDevice(userId: string, token: string, platform: string) {
+    await this.prisma.deviceToken.upsert({ where: { token }, create: { userId, token, platform }, update: { userId, platform } });
+    return { ok: true };
+  }
+  async removeDevice(userId: string, token: string) { await this.prisma.deviceToken.deleteMany({ where: { userId, token } }); return { ok: true }; }
+
   async publicPage(slug: string, preview = false) {
     const p = await this.prisma.websitePage.findUnique({ where: { slug } });
     if (!p) throw new NotFoundException();

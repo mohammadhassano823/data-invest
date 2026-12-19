@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
 import { ClientIp, CurrentUser, Public, Roles, type AuthUser } from '../common/decorators';
 import { PlanDto, PlanStatusDto, PreviewDto } from './plans.dto';
 import { PlansService } from './plans.service';
@@ -23,7 +23,10 @@ export class AdminPlansController {
   constructor(private readonly plans: PlansService) {}
 
   @Get() list() { return this.plans.adminList(); }
+  @Post('schedule-preview') @HttpCode(200) schedulePreview(@Body() dto: PlanDto) { return this.plans.schedulePreview(dto); }
   @Get(':id') get(@Param('id', ParseUUIDPipe) id: string) { return this.plans.adminGet(id); }
+  @Post(':id/copy') @HttpCode(200) copy(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.copy(id, u, ip); }
+  @Delete(':id') remove(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.remove(id, u, ip); }
 
   @Post()
   create(@Body() dto: PlanDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.create(dto, u, ip); }

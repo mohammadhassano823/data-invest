@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
-import { Empty, Err, Pill, Spinner } from '@/components/dash/ui';
+import { Empty, Err, Pager, Pill, Spinner, usePaged } from '@/components/dash/ui';
 import { get, post, niceDate, rm } from '@/lib/api';
 import { adminNav } from '@/lib/nav';
 import { useLoad } from '@/lib/useLoad';
@@ -13,6 +13,9 @@ export default function AdminDeposits() {
   const [tab, setTab] = useState('UNDER_REVIEW');
   const l = useLoad<Dep[]>(`/admin/deposits?status=${tab}`);
   const [error, setError] = useState<string | null>(null);
+  const [q, setQ] = useState(''); const [from, setFrom] = useState(''); const [to, setTo] = useState(''); const [min, setMin] = useState('');
+  const rows = (l.data ?? []).filter((d) => (!q || `${d.investorName} ${d.reference} ${d.bankReference ?? ''}`.toLowerCase().includes(q.toLowerCase())) && (!from || d.createdAt.slice(0, 10) >= from) && (!to || d.createdAt.slice(0, 10) <= to) && (!min || Number(d.amount) >= Number(min)));
+  const pg = usePaged(rows);
 
   async function receipt(id: string) {
     try { const d = await get<{ receiptUrl: string | null }>(`/admin/deposits/${id}`); if (d.receiptUrl) window.open(d.receiptUrl, '_blank'); else alert('No receipt was sent.'); } catch (e) { setError(e instanceof Error ? e.message : 'Could not open.'); }
@@ -29,12 +32,18 @@ export default function AdminDeposits() {
       <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
         {TABS.map((t) => <button key={t} className={`btn ${t === tab ? 'btn-gold' : ''}`} onClick={() => setTab(t)}>{t.replace('_', ' ')}</button>)}
       </div>
+      <div className="toolbar">
+        <input placeholder="Search investor, reference, bank reference" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} aria-label="From" /><input type="date" value={to} onChange={(e) => setTo(e.target.value)} aria-label="To" /><input type="number" placeholder="Minimum amount" value={min} onChange={(e) => setMin(e.target.value)} />
+        {q || from || to || min ? <button className="btn" onClick={() => { setQ(''); setFrom(''); setTo(''); setMin(''); }}>Clear filters</button> : null}
+        <button className="btn" onClick={() => import('@/lib/api').then((m) => m.download('/admin/report/deposits?format=csv', 'deposits.csv')).catch((e) => setError(e.message))}>Export</button>
+      </div>
       <Err>{error ?? l.error}</Err>
       {l.busy && !l.data ? <Spinner /> : null}
       <section className="panel">
-        {l.data?.length === 0 ? <Empty>Nothing here.</Empty> : (
+        {l.data && rows.length === 0 ? <Empty>Nothing here.</Empty> : (
           <div className="dtable-wrap"><table className="dtable"><thead><tr><th>Reference</th><th>Investor</th><th>Amount</th><th>Bank reference</th><th>Date</th><th>Status</th><th /></tr></thead><tbody>
-            {l.data?.map((d) => (
+            {pg.slice.map((d) => (
               <tr key={d.id}>
                 <td>{d.reference}</td><td>{d.investorName}</td><td><b>{rm(d.amount)}</b></td>
                 <td>{d.bankReference ?? '—'}{d.repeatedBankReference ? <div style={{ color: '#b42318', fontSize: 12 }}>⚠ This bank reference was used before</div> : null}</td>
@@ -50,6 +59,7 @@ export default function AdminDeposits() {
             ))}
           </tbody></table></div>
         )}
+        <Pager {...pg} />
       </section>
     </DashboardShell>
   );

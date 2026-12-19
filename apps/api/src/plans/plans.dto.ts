@@ -12,6 +12,7 @@ export class PlanDto {
   @trim() @IsString() @MinLength(2) @MaxLength(120) name!: string;
   @trim() @IsString() @MinLength(2) @MaxLength(2000) description!: string;
   @IsOptional() @trim() @IsString() @MaxLength(60) category?: string;
+  @IsOptional() @trim() @IsString() @MaxLength(300) imageKey?: string;
   @IsBoolean() isPublic!: boolean;
 
   @IsBoolean() amountFixed!: boolean;

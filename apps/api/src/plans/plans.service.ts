@@ -5,6 +5,7 @@ import type { Role } from '../generated/prisma/enums';
 import { rm } from '../common/money';
 import { AuditService } from '../common/services/audit.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { StorageService } from '../storage/storage.service';
 import type { PlanDto, PreviewDto } from './plans.dto';
 
 export const termsOf = (v: PlanVersion): PlanTerms => ({
@@ -25,7 +26,7 @@ const day = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
 /** What investors see. Money as text, dates as YYYY-MM-DD. */
 export function versionView(v: PlanVersion) {
   return {
-    versionId: v.id, version: v.version, name: v.name, description: v.description,
+    versionId: v.id, version: v.version, name: v.name, description: v.description, imageKey: v.imageKey,
     amountFixed: v.amountFixed, minAmount: str(v.minAmount), maxAmount: str(v.maxAmount), amountStep: str(v.amountStep),
     profitMethod: v.profitMethod, roiPercent: v.roiPercent == null ? null : v.roiPercent.toString(), fixedProfit: str(v.fixedProfit), profitPeriod: v.profitPeriod,
     durationValue: v.durationValue, durationUnit: v.durationUnit, startRule: v.startRule, fixedStartDate: day(v.fixedStartDate),
@@ -37,7 +38,7 @@ export function versionView(v: PlanVersion) {
 
 @Injectable()
 export class PlansService {
-  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService) {}
+  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService, private readonly storage: StorageService) {}
 
   // ───────── checks shared by create and update ─────────
   private check(dto: PlanDto) {
@@ -63,7 +64,7 @@ export class PlansService {
 
   private data(dto: PlanDto) {
     return {
-      name: dto.name, description: dto.description, amountFixed: dto.amountFixed,
+      name: dto.name, description: dto.description, imageKey: dto.imageKey ?? null, amountFixed: dto.amountFixed,
       minAmount: dto.minAmount, maxAmount: dto.maxAmount, amountStep: dto.amountStep ?? null,
       profitMethod: dto.profitMethod, roiPercent: dto.profitMethod === 'FIXED_AMOUNT' ? null : (dto.roiPercent ?? null),
       fixedProfit: dto.profitMethod === 'FIXED_AMOUNT' ? (dto.fixedProfit ?? null) : null,
@@ -150,11 +151,63 @@ export class PlansService {
 
   async adminList() {
     const plans = await this.prisma.plan.findMany({ orderBy: { createdAt: 'desc' }, include: { currentVersion: true, versions: { orderBy: { version: 'desc' }, take: 1 } } });
-    return plans.map((p) => ({
-      id: p.id, code: p.code, status: p.status, isPublic: p.isPublic, category: p.category,
-      name: (p.currentVersion ?? p.versions[0])?.name, currentVersion: p.currentVersion?.version ?? null,
-      hasDraft: p.versions[0] ? p.versions[0].publishedAt === null : false,
-    }));
+    const inv = await this.prisma.investment.findMany({ where: { status: { in: ['PENDING', 'PAYMENT_PENDING', 'UNDER_REVIEW', 'ACTIVE', 'MATURED', 'RETURN_PROCESSING', 'COMPLETED'] } }, select: { investorId: true, amount: true, planVersion: { select: { planId: true } } } });
+    return plans.map((p) => {
+      const v = p.currentVersion ?? p.versions[0];
+      const mine = inv.filter((i) => i.planVersion.planId === p.id);
+      const used = mine.reduce((s, i) => s + toSen(i.amount.toString()), 0n);
+      const cap = v ? toSen(v.totalCapacity.toString()) : 0n;
+      return {
+        id: p.id, code: p.code, status: p.status, isPublic: p.isPublic, category: p.category,
+        name: v?.name, currentVersion: p.currentVersion?.version ?? null, hasDraft: p.versions[0] ? p.versions[0].publishedAt === null : false,
+        minAmount: v ? str(v.minAmount) : null, maxAmount: v ? str(v.maxAmount) : null, roiPercent: v?.roiPercent?.toString() ?? null, fixedProfit: v ? str(v.fixedProfit) : null,
+        durationValue: v?.durationValue ?? null, durationUnit: v?.durationUnit ?? null,
+        investors: new Set(mine.map((i) => i.investorId)).size, invested: fromSen(used), capacityUsedPercent: cap > 0n ? Number(((used * 10000n) / cap)) / 100 : 0,
+      };
+    });
+  }
+
+  /** The full schedule for the smallest and largest amounts, so the admin can check it before publishing. */
+  async schedulePreview(dto: PlanDto) {
+    this.check(dto);
+    const terms: PlanTerms = {
+      amountFixed: dto.amountFixed, profitMethod: dto.profitMethod, roiPercent: dto.roiPercent, fixedProfit: dto.fixedProfit, profitPeriod: dto.profitPeriod,
+      durationValue: dto.durationValue, durationUnit: dto.durationUnit, payoutTiming: dto.payoutTiming, principalRule: dto.principalRule,
+    };
+    const start = dto.startRule === 'FIXED_DATE' && dto.fixedStartDate ? dto.fixedStartDate.slice(0, 10) : todayMY();
+    const one = (amount: string) => {
+      const pr = project(toSen(amount), terms, start);
+      return { amount, totalProfit: fromSen(pr.totalProfit), totalReturn: fromSen(pr.totalReturn), startDate: pr.startDate, maturityDate: pr.maturityDate, totalDays: pr.totalDays, schedule: pr.schedule };
+    };
+    return { minimum: one(dto.minAmount), maximum: one(dto.maxAmount) };
+  }
+
+  async copy(planId: string, actor: { id: string; role: Role }, ip?: string) {
+    await this.mustExist(planId);
+    const latest = await this.prisma.planVersion.findFirstOrThrow({ where: { planId }, orderBy: { version: 'desc' } });
+    const code = `PLN-${Date.now().toString(36).toUpperCase()}${Math.floor(Math.random() * 36 ** 2).toString(36).toUpperCase()}`;
+    const src = await this.prisma.plan.findUniqueOrThrow({ where: { id: planId } });
+    const { id: _i, planId: _p, createdAt: _c, publishedAt: _pa, version: _v, createdById: _by, name, ...rest } = latest;
+    const made = await this.prisma.$transaction(async (tx) => {
+      const p = await tx.plan.create({ data: { code, isPublic: src.isPublic, category: src.category, status: 'DRAFT' } });
+      await tx.planVersion.create({ data: { ...rest, name: `${name} (copy)`, planId: p.id, version: 1, createdById: actor.id } });
+      await this.audit.log({ actorId: actor.id, actorRole: actor.role, action: 'PLAN_COPIED', recordType: 'Plan', recordId: p.id, newValue: { from: planId }, ipAddress: ip }, tx);
+      return p;
+    });
+    return this.adminGet(made.id);
+  }
+
+  /** A plan with investments, or one that was ever published, can never be deleted. */
+  async remove(planId: string, actor: { id: string; role: Role }, ip?: string) {
+    const p = await this.mustExist(planId);
+    const used = await this.prisma.investment.count({ where: { planVersion: { planId } } });
+    if (used > 0 || p.currentVersionId) throw new ConflictException({ code: 'PLAN_IN_USE', message: 'A plan that was published or has investments cannot be deleted. Close it instead.' });
+    await this.prisma.$transaction(async (tx) => {
+      await tx.planVersion.deleteMany({ where: { planId } });
+      await tx.plan.delete({ where: { id: planId } });
+      await this.audit.log({ actorId: actor.id, actorRole: actor.role, action: 'PLAN_DELETED', recordType: 'Plan', recordId: planId, ipAddress: ip }, tx);
+    });
+    return { ok: true };
   }
 
   async adminGet(planId: string) {
@@ -216,7 +269,7 @@ export class PlansService {
       exampleProfit: fromSen(p.totalProfit), exampleTotal: fromSen(p.totalReturn),
       roiPercent: v.roiPercent == null ? null : v.roiPercent.toString(),
       profitMethod: v.profitMethod, profitPeriod: v.profitPeriod, payoutTiming: v.payoutTiming, principalRule: v.principalRule,
-      imageUrl: null as string | null, remainingCapacity: remaining ?? null, riskNotice: 'Returns are projected, not guaranteed. You can lose money.',
+      imageUrl: v.imageKey ? this.storage.signedUrl(v.imageKey, 3600) : null, remainingCapacity: remaining ?? null, riskNotice: 'Returns are projected, not guaranteed. You can lose money.',
     };
   }
 

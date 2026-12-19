@@ -1,14 +1,30 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { API } from '../src/api';
 import { AuthProvider, useAuth } from '../src/auth';
 import { C } from '../src/theme';
-import { Loading } from '../src/ui';
+import { Loading, P, H1 } from '../src/ui';
+import { mustUpdate } from '../src/version';
+import { useEffect, useState } from 'react';
+import { Text, View } from 'react-native';
 
 function Routes() {
   const { ready, signedIn } = useAuth();
+  const [old, setOld] = useState(false);
+  const [offline, setOffline] = useState(false);
+  useEffect(() => { void mustUpdate().then(setOld); }, []);
+  useEffect(() => {
+    let live = true;
+    const ping = () => fetch(`${API}/public/app-config`).then(() => live && setOffline(false)).catch(() => live && setOffline(true));
+    void ping(); const t = setInterval(ping, 20000);
+    return () => { live = false; clearInterval(t); };
+  }, []);
   if (!ready) return <Loading />;
+  if (old) return <View style={{ flex: 1, justifyContent: 'center', padding: 28, gap: 12, backgroundColor: C.bg }}><H1>Please update the app</H1><P>This version is too old to be used safely. Install the newest version from the app store, then open it again.</P></View>;
   return (
+    <>
+    {offline ? <View style={{ backgroundColor: '#92400E', paddingTop: 36, paddingBottom: 6, paddingHorizontal: 12 }}><Text style={{ color: '#fff', textAlign: 'center', fontSize: 13 }}>You are offline. Some information may be out of date.</Text></View> : null}
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.bg } }}>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="index" />
@@ -27,9 +43,12 @@ function Routes() {
         <Stack.Screen name="support" options={{ headerShown: true, title: 'Help and complaints', headerTintColor: C.navy }} />
         <Stack.Screen name="reports" options={{ headerShown: true, title: 'Business reports', headerTintColor: C.navy }} />
         <Stack.Screen name="security" options={{ headerShown: true, title: 'Security', headerTintColor: C.navy }} />
+        <Stack.Screen name="profile-edit" options={{ headerShown: true, title: 'My details', headerTintColor: C.navy }} />
+        <Stack.Screen name="shares" options={{ headerShown: true, title: 'Shares', headerTintColor: C.navy }} />
         <Stack.Screen name="transactions" options={{ headerShown: true, title: 'Transactions', headerTintColor: C.navy }} />
       </Stack.Protected>
     </Stack>
+    </>
   );
 }
 

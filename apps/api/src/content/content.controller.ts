@@ -60,6 +60,7 @@ class ComplianceUploadDto {
   @IsOptional() @IsString() @MaxLength(500) note?: string;
 }
 class DecideDto { @IsOptional() @IsString() @MaxLength(500) note?: string; }
+class DeviceDto { @IsString() @MinLength(10) @MaxLength(300) token!: string; @IsIn(['ios', 'android']) platform!: string; }
 class AcceptDto { @IsArray() @ArrayNotEmpty() @IsString({ each: true }) documentIds!: string[]; }
 class ReportQ {
   @IsOptional() @IsDateString() from?: string;
@@ -76,6 +77,7 @@ export class PublicContentController {
   constructor(private readonly c: ContentService) {}
   @Public() @Get('site') site() { return this.c.site(); }
   @Public() @Get('pages/:slug') page(@Param('slug') slug: string) { return this.c.publicPage(slug); }
+  @Public() @Get('app-config') appConfig() { return this.c.appConfig(); }
   @Public() @Get('faqs') faqs() { return this.c.publicFaqs(); }
   @Public() @Get('legal/:type') legal(@Param('type') type: string) {
     const t = type.toUpperCase().replace(/-/g, '_');
@@ -91,6 +93,8 @@ export class MeContentController {
   constructor(private readonly c: ContentService) {}
   @Get('me/legal-status') async legal(@CurrentUser() u: AuthUser) { const p = await this.c.legalPending(u.id); return { pending: p, mustAccept: p.length > 0 }; }
   @Post('me/accept-legal') @HttpCode(200) accept(@CurrentUser() u: AuthUser, @Body() d: AcceptDto, @ClientIp() ip: string) { return this.c.acceptLegal(u.id, d.documentIds, ip); }
+  @Post('me/device-token') @HttpCode(200) device(@CurrentUser() u: AuthUser, @Body() d: DeviceDto) { return this.c.saveDevice(u.id, d.token, d.platform); }
+  @Post('me/device-token/remove') @HttpCode(200) removeDevice(@CurrentUser() u: AuthUser, @Body() d: DeviceDto) { return this.c.removeDevice(u.id, d.token); }
   @Get('announcements') @Roles('INVESTOR', 'AGENT') list(@CurrentUser() u: AuthUser) { return this.c.visibleAnnouncements(u.role as 'INVESTOR' | 'AGENT'); }
 }
 

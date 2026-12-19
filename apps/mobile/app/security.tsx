@@ -1,5 +1,5 @@
 import { Text } from 'react-native';
-import { post } from '../src/api';
+import { api, post } from '../src/api';
 import { C } from '../src/theme';
 import { useLoad } from '../src/useLoad';
 import { Badge, Button, Card, ErrorText, H1, Loading, P, Screen } from '../src/ui';
@@ -21,7 +21,7 @@ export default function Security() {
           <Text style={{ fontWeight: '600', color: C.ink }}>{(x.device ?? 'Unknown device').slice(0, 60)}</Text>
           {x.current ? <Badge text="THIS DEVICE" /> : null}
           <P dim>{x.ipAddress} · last active {new Date(x.lastActiveAt).toLocaleString('en-GB')}</P>
-          {x.current ? null : <Button title="Sign out this device" kind="ghost" onPress={async () => { await post(`/auth/sessions/${x.id}/revoke`); await s.reload(); }} />}
+          {x.current ? null : <Button title="Sign out this device" kind="ghost" onPress={async () => { await api('DELETE', `/auth/sessions/${x.id}`); await s.reload(); }} />}
         </Card>
       ))}
       {(s.data?.length ?? 0) > 1 ? <Button title="Sign out all other devices" onPress={async () => { await post('/auth/sessions/revoke-others'); await s.reload(); }} /> : null}

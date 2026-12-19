@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
-import { Empty, Err, Pill, Spinner } from '@/components/dash/ui';
+import { Empty, Err, Pager, Pill, Spinner, usePaged } from '@/components/dash/ui';
 import { post, niceDate, rm } from '@/lib/api';
 import { adminNav } from '@/lib/nav';
 import { useLoad } from '@/lib/useLoad';
@@ -13,6 +13,9 @@ export default function AdminInvestments() {
   const [tab, setTab] = useState('UNDER_REVIEW');
   const l = useLoad<Inv[]>(`/admin/investments?status=${tab}`);
   const [error, setError] = useState<string | null>(null);
+  const [q, setQ] = useState(''); const [plan, setPlan] = useState(''); const [from, setFrom] = useState(''); const [to, setTo] = useState('');
+  const rows = (l.data ?? []).filter((i) => (!q || `${i.investorName} ${i.reference}`.toLowerCase().includes(q.toLowerCase())) && (!plan || i.planName === plan) && (!from || i.maturityDate >= from) && (!to || i.maturityDate <= to));
+  const pg = usePaged(rows);
 
   async function decide(id: string, ok: boolean) {
     setError(null);
@@ -31,12 +34,19 @@ export default function AdminInvestments() {
         <span style={{ flex: 1 }} />
         <button className="btn" onClick={runDaily} title="This runs by itself every night. Use it only to test.">Run daily check now</button>
       </div>
+      <div className="toolbar">
+        <input placeholder="Search investor or reference" value={q} onChange={(e) => setQ(e.target.value)} />
+        <select value={plan} onChange={(e) => setPlan(e.target.value)} aria-label="Plan"><option value="">All plans</option>{[...new Set((l.data ?? []).map((i) => i.planName))].map((p) => <option key={p}>{p}</option>)}</select>
+        <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} aria-label="Maturity from" /><input type="date" value={to} onChange={(e) => setTo(e.target.value)} aria-label="Maturity to" />
+        {q || plan || from || to ? <button className="btn" onClick={() => { setQ(''); setPlan(''); setFrom(''); setTo(''); }}>Clear filters</button> : null}
+        <button className="btn" onClick={() => import('@/lib/api').then((m) => m.download(`/admin/report/maturity?format=csv${tab === 'ACTIVE' ? '&status=SCHEDULED' : ''}`, 'investments.csv')).catch((e) => setError(e.message))}>Export</button>
+      </div>
       <Err>{error ?? l.error}</Err>
       {l.busy && !l.data ? <Spinner /> : null}
       <section className="panel">
-        {l.data?.length === 0 ? <Empty>Nothing here.</Empty> : (
+        {l.data && rows.length === 0 ? <Empty>Nothing here.</Empty> : (
           <div className="dtable-wrap"><table className="dtable"><thead><tr><th>Reference</th><th>Investor</th><th>Plan</th><th>Amount</th><th>Profit</th><th>Total</th><th>Paid on</th><th>Status</th><th /></tr></thead><tbody>
-            {l.data?.map((i) => (
+            {pg.slice.map((i) => (
               <tr key={i.id}>
                 <td>{i.reference}</td><td>{i.investorName}</td><td>{i.planName}</td><td>{rm(i.amount)}</td><td>{rm(i.projectedProfit)}</td><td><b>{rm(i.totalReturn)}</b></td>
                 <td>{niceDate(i.maturityDate)}</td><td><Pill text={i.status} /></td>
@@ -47,6 +57,7 @@ export default function AdminInvestments() {
             ))}
           </tbody></table></div>
         )}
+        <Pager {...pg} />
       </section>
     </DashboardShell>
   );

@@ -12,6 +12,8 @@ export default function Profile() {
         <Row a="Email" b={me?.email ?? '—'} />
         <Row a="Identity check" b={(me?.investor?.kycStatus ?? '—').replace(/_/g, ' ')} />
       </Card>
+      <Button title="My details and notifications" kind="ghost" onPress={() => router.push('/profile-edit')} />
+      <Button title="Shares" kind="ghost" onPress={() => router.push('/shares')} />
       <Button title="Profit and loss" kind="gold" onPress={() => router.push('/portfolio')} />
       <Button title="Notifications" kind="ghost" onPress={() => router.push('/notifications')} />
       <Button title="Business reports" kind="ghost" onPress={() => router.push('/reports')} />

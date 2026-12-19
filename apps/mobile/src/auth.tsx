@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { registerPush } from './push';
 import { clearTokens, get, loadTokens, post, saveTokens, setLoggedOutHandler } from './api';
 
 type Me = { email?: string; role?: string; investor?: { fullName?: string; kycStatus?: string } | null } | null;
@@ -12,7 +13,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<Me>(null);
 
   const reload = useCallback(async () => {
-    try { setMe(await get('/auth/me')); setSignedIn(true); } catch { setMe(null); setSignedIn(false); }
+    try { setMe(await get('/auth/me')); setSignedIn(true); void registerPush(); } catch { setMe(null); setSignedIn(false); }
   }, []);
 
   useEffect(() => {
