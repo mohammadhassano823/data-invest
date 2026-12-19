@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { get, niceDate, post } from '@/lib/api';
 import { displayName, homeFor, initialsOf, useAuth, type Me } from '@/lib/auth';
 import { Icon } from './Icons';
 import Logo from './Logo';
@@ -14,6 +15,10 @@ export default function DashboardShell({
   const { ready, me, logout } = useAuth();
   const router = useRouter();
   const path = usePathname();
+  const [bell, setBell] = useState<{ unread: number; items: { id: string; title: string; message: string; link: string | null; read: boolean; createdAt: string }[] }>({ unread: 0, items: [] });
+  const [open, setOpen] = useState(false);
+  const loadBell = useCallback(async () => { try { setBell(await get('/notifications')); } catch { /* ignore */ } }, []);
+  useEffect(() => { if (!me) return; void loadBell(); const t = setInterval(loadBell, 30_000); return () => clearInterval(t); }, [me, loadBell]);
 
   useEffect(() => {
     if (!ready) return;
@@ -45,7 +50,19 @@ export default function DashboardShell({
         <header className="topbar">
           <h1>{title}</h1>
           <div className="top-right">
-            <span className="bell"><Icon name="bell" size={20} /><i /></span>
+            <span className="bell" style={{ position: 'relative', cursor: 'pointer' }} onClick={() => setOpen((o) => !o)} aria-label="Notifications">
+              <Icon name="bell" size={20} />{bell.unread > 0 ? <i /> : null}
+              {open ? (
+                <div className="bell-menu" onClick={(e) => e.stopPropagation()}>
+                  <div className="bell-head"><b>Notifications</b>{bell.unread > 0 ? <a href="#" onClick={async (e) => { e.preventDefault(); await post('/notifications/read-all'); await loadBell(); }}>Mark all read</a> : null}</div>
+                  {bell.items.length === 0 ? <div className="bell-empty">Nothing yet.</div> : bell.items.map((n) => (
+                    <a key={n.id} href={n.link ?? '#'} className={n.read ? 'bell-item' : 'bell-item unread'} onClick={async () => { await post(`/notifications/${n.id}/read`); await loadBell(); setOpen(false); }}>
+                      <b>{n.title}</b><span>{n.message}</span><small>{niceDate(n.createdAt)}</small>
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+            </span>
             <span className="who"><span className="avatar">{initialsOf(name)}</span>{name}<Icon name="down" size={14} /></span>
           </div>
         </header>

@@ -130,6 +130,11 @@ export type StatusHistory = Prisma.StatusHistoryModel
  */
 export type ReturnSchedule = Prisma.ReturnScheduleModel
 /**
+ * Model InvestmentLoss
+ * 
+ */
+export type InvestmentLoss = Prisma.InvestmentLossModel
+/**
  * Model ProfitReceipt
  * 
  */

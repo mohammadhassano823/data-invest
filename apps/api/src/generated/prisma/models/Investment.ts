@@ -324,6 +324,7 @@ export type InvestmentWhereInput = {
   planVersion?: Prisma.XOR<Prisma.PlanVersionScalarRelationFilter, Prisma.PlanVersionWhereInput>
   deposit?: Prisma.XOR<Prisma.DepositNullableScalarRelationFilter, Prisma.DepositWhereInput> | null
   returns?: Prisma.ReturnScheduleListRelationFilter
+  losses?: Prisma.InvestmentLossListRelationFilter
   commission?: Prisma.XOR<Prisma.CommissionNullableScalarRelationFilter, Prisma.CommissionWhereInput> | null
 }
 
@@ -350,6 +351,7 @@ export type InvestmentOrderByWithRelationInput = {
   planVersion?: Prisma.PlanVersionOrderByWithRelationInput
   deposit?: Prisma.DepositOrderByWithRelationInput
   returns?: Prisma.ReturnScheduleOrderByRelationAggregateInput
+  losses?: Prisma.InvestmentLossOrderByRelationAggregateInput
   commission?: Prisma.CommissionOrderByWithRelationInput
 }
 
@@ -379,6 +381,7 @@ export type InvestmentWhereUniqueInput = Prisma.AtLeast<{
   planVersion?: Prisma.XOR<Prisma.PlanVersionScalarRelationFilter, Prisma.PlanVersionWhereInput>
   deposit?: Prisma.XOR<Prisma.DepositNullableScalarRelationFilter, Prisma.DepositWhereInput> | null
   returns?: Prisma.ReturnScheduleListRelationFilter
+  losses?: Prisma.InvestmentLossListRelationFilter
   commission?: Prisma.XOR<Prisma.CommissionNullableScalarRelationFilter, Prisma.CommissionWhereInput> | null
 }, "id" | "reference">
 
@@ -453,6 +456,7 @@ export type InvestmentCreateInput = {
   planVersion: Prisma.PlanVersionCreateNestedOneWithoutInvestmentsInput
   deposit?: Prisma.DepositCreateNestedOneWithoutInvestmentInput
   returns?: Prisma.ReturnScheduleCreateNestedManyWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossCreateNestedManyWithoutInvestmentInput
   commission?: Prisma.CommissionCreateNestedOneWithoutInvestmentInput
 }
 
@@ -477,6 +481,7 @@ export type InvestmentUncheckedCreateInput = {
   updatedAt?: Date | string
   deposit?: Prisma.DepositUncheckedCreateNestedOneWithoutInvestmentInput
   returns?: Prisma.ReturnScheduleUncheckedCreateNestedManyWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossUncheckedCreateNestedManyWithoutInvestmentInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutInvestmentInput
 }
 
@@ -501,6 +506,7 @@ export type InvestmentUpdateInput = {
   planVersion?: Prisma.PlanVersionUpdateOneRequiredWithoutInvestmentsNestedInput
   deposit?: Prisma.DepositUpdateOneWithoutInvestmentNestedInput
   returns?: Prisma.ReturnScheduleUpdateManyWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUpdateManyWithoutInvestmentNestedInput
   commission?: Prisma.CommissionUpdateOneWithoutInvestmentNestedInput
 }
 
@@ -525,6 +531,7 @@ export type InvestmentUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deposit?: Prisma.DepositUncheckedUpdateOneWithoutInvestmentNestedInput
   returns?: Prisma.ReturnScheduleUncheckedUpdateManyWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUncheckedUpdateManyWithoutInvestmentNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutInvestmentNestedInput
 }
 
@@ -786,6 +793,20 @@ export type InvestmentUpdateOneRequiredWithoutReturnsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InvestmentUpdateToOneWithWhereWithoutReturnsInput, Prisma.InvestmentUpdateWithoutReturnsInput>, Prisma.InvestmentUncheckedUpdateWithoutReturnsInput>
 }
 
+export type InvestmentCreateNestedOneWithoutLossesInput = {
+  create?: Prisma.XOR<Prisma.InvestmentCreateWithoutLossesInput, Prisma.InvestmentUncheckedCreateWithoutLossesInput>
+  connectOrCreate?: Prisma.InvestmentCreateOrConnectWithoutLossesInput
+  connect?: Prisma.InvestmentWhereUniqueInput
+}
+
+export type InvestmentUpdateOneRequiredWithoutLossesNestedInput = {
+  create?: Prisma.XOR<Prisma.InvestmentCreateWithoutLossesInput, Prisma.InvestmentUncheckedCreateWithoutLossesInput>
+  connectOrCreate?: Prisma.InvestmentCreateOrConnectWithoutLossesInput
+  upsert?: Prisma.InvestmentUpsertWithoutLossesInput
+  connect?: Prisma.InvestmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InvestmentUpdateToOneWithWhereWithoutLossesInput, Prisma.InvestmentUpdateWithoutLossesInput>, Prisma.InvestmentUncheckedUpdateWithoutLossesInput>
+}
+
 export type InvestmentCreateNestedOneWithoutDepositInput = {
   create?: Prisma.XOR<Prisma.InvestmentCreateWithoutDepositInput, Prisma.InvestmentUncheckedCreateWithoutDepositInput>
   connectOrCreate?: Prisma.InvestmentCreateOrConnectWithoutDepositInput
@@ -836,6 +857,7 @@ export type InvestmentCreateWithoutInvestorInput = {
   planVersion: Prisma.PlanVersionCreateNestedOneWithoutInvestmentsInput
   deposit?: Prisma.DepositCreateNestedOneWithoutInvestmentInput
   returns?: Prisma.ReturnScheduleCreateNestedManyWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossCreateNestedManyWithoutInvestmentInput
   commission?: Prisma.CommissionCreateNestedOneWithoutInvestmentInput
 }
 
@@ -859,6 +881,7 @@ export type InvestmentUncheckedCreateWithoutInvestorInput = {
   updatedAt?: Date | string
   deposit?: Prisma.DepositUncheckedCreateNestedOneWithoutInvestmentInput
   returns?: Prisma.ReturnScheduleUncheckedCreateNestedManyWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossUncheckedCreateNestedManyWithoutInvestmentInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutInvestmentInput
 }
 
@@ -932,6 +955,7 @@ export type InvestmentCreateWithoutPlanVersionInput = {
   investor: Prisma.InvestorCreateNestedOneWithoutInvestmentsInput
   deposit?: Prisma.DepositCreateNestedOneWithoutInvestmentInput
   returns?: Prisma.ReturnScheduleCreateNestedManyWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossCreateNestedManyWithoutInvestmentInput
   commission?: Prisma.CommissionCreateNestedOneWithoutInvestmentInput
 }
 
@@ -955,6 +979,7 @@ export type InvestmentUncheckedCreateWithoutPlanVersionInput = {
   updatedAt?: Date | string
   deposit?: Prisma.DepositUncheckedCreateNestedOneWithoutInvestmentInput
   returns?: Prisma.ReturnScheduleUncheckedCreateNestedManyWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossUncheckedCreateNestedManyWithoutInvestmentInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutInvestmentInput
 }
 
@@ -1004,6 +1029,7 @@ export type InvestmentCreateWithoutReturnsInput = {
   investor: Prisma.InvestorCreateNestedOneWithoutInvestmentsInput
   planVersion: Prisma.PlanVersionCreateNestedOneWithoutInvestmentsInput
   deposit?: Prisma.DepositCreateNestedOneWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossCreateNestedManyWithoutInvestmentInput
   commission?: Prisma.CommissionCreateNestedOneWithoutInvestmentInput
 }
 
@@ -1027,6 +1053,7 @@ export type InvestmentUncheckedCreateWithoutReturnsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   deposit?: Prisma.DepositUncheckedCreateNestedOneWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossUncheckedCreateNestedManyWithoutInvestmentInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutInvestmentInput
 }
 
@@ -1066,6 +1093,7 @@ export type InvestmentUpdateWithoutReturnsInput = {
   investor?: Prisma.InvestorUpdateOneRequiredWithoutInvestmentsNestedInput
   planVersion?: Prisma.PlanVersionUpdateOneRequiredWithoutInvestmentsNestedInput
   deposit?: Prisma.DepositUpdateOneWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUpdateManyWithoutInvestmentNestedInput
   commission?: Prisma.CommissionUpdateOneWithoutInvestmentNestedInput
 }
 
@@ -1089,6 +1117,119 @@ export type InvestmentUncheckedUpdateWithoutReturnsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deposit?: Prisma.DepositUncheckedUpdateOneWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUncheckedUpdateManyWithoutInvestmentNestedInput
+  commission?: Prisma.CommissionUncheckedUpdateOneWithoutInvestmentNestedInput
+}
+
+export type InvestmentCreateWithoutLossesInput = {
+  id?: string
+  reference: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  projectedProfit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fundingSource: $Enums.FundingSource
+  status?: $Enums.InvestmentStatus
+  acceptedTerms: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string
+  acceptedIp?: string | null
+  startDate?: Date | string | null
+  maturityDate?: Date | string | null
+  expiresAt?: Date | string | null
+  rejectionReason?: string | null
+  agentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  investor: Prisma.InvestorCreateNestedOneWithoutInvestmentsInput
+  planVersion: Prisma.PlanVersionCreateNestedOneWithoutInvestmentsInput
+  deposit?: Prisma.DepositCreateNestedOneWithoutInvestmentInput
+  returns?: Prisma.ReturnScheduleCreateNestedManyWithoutInvestmentInput
+  commission?: Prisma.CommissionCreateNestedOneWithoutInvestmentInput
+}
+
+export type InvestmentUncheckedCreateWithoutLossesInput = {
+  id?: string
+  reference: string
+  investorId: string
+  planVersionId: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  projectedProfit: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fundingSource: $Enums.FundingSource
+  status?: $Enums.InvestmentStatus
+  acceptedTerms: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string
+  acceptedIp?: string | null
+  startDate?: Date | string | null
+  maturityDate?: Date | string | null
+  expiresAt?: Date | string | null
+  rejectionReason?: string | null
+  agentId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deposit?: Prisma.DepositUncheckedCreateNestedOneWithoutInvestmentInput
+  returns?: Prisma.ReturnScheduleUncheckedCreateNestedManyWithoutInvestmentInput
+  commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutInvestmentInput
+}
+
+export type InvestmentCreateOrConnectWithoutLossesInput = {
+  where: Prisma.InvestmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.InvestmentCreateWithoutLossesInput, Prisma.InvestmentUncheckedCreateWithoutLossesInput>
+}
+
+export type InvestmentUpsertWithoutLossesInput = {
+  update: Prisma.XOR<Prisma.InvestmentUpdateWithoutLossesInput, Prisma.InvestmentUncheckedUpdateWithoutLossesInput>
+  create: Prisma.XOR<Prisma.InvestmentCreateWithoutLossesInput, Prisma.InvestmentUncheckedCreateWithoutLossesInput>
+  where?: Prisma.InvestmentWhereInput
+}
+
+export type InvestmentUpdateToOneWithWhereWithoutLossesInput = {
+  where?: Prisma.InvestmentWhereInput
+  data: Prisma.XOR<Prisma.InvestmentUpdateWithoutLossesInput, Prisma.InvestmentUncheckedUpdateWithoutLossesInput>
+}
+
+export type InvestmentUpdateWithoutLossesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  projectedProfit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fundingSource?: Prisma.EnumFundingSourceFieldUpdateOperationsInput | $Enums.FundingSource
+  status?: Prisma.EnumInvestmentStatusFieldUpdateOperationsInput | $Enums.InvestmentStatus
+  acceptedTerms?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acceptedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  maturityDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  investor?: Prisma.InvestorUpdateOneRequiredWithoutInvestmentsNestedInput
+  planVersion?: Prisma.PlanVersionUpdateOneRequiredWithoutInvestmentsNestedInput
+  deposit?: Prisma.DepositUpdateOneWithoutInvestmentNestedInput
+  returns?: Prisma.ReturnScheduleUpdateManyWithoutInvestmentNestedInput
+  commission?: Prisma.CommissionUpdateOneWithoutInvestmentNestedInput
+}
+
+export type InvestmentUncheckedUpdateWithoutLossesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  investorId?: Prisma.StringFieldUpdateOperationsInput | string
+  planVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  projectedProfit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fundingSource?: Prisma.EnumFundingSourceFieldUpdateOperationsInput | $Enums.FundingSource
+  status?: Prisma.EnumInvestmentStatusFieldUpdateOperationsInput | $Enums.InvestmentStatus
+  acceptedTerms?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acceptedIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  maturityDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deposit?: Prisma.DepositUncheckedUpdateOneWithoutInvestmentNestedInput
+  returns?: Prisma.ReturnScheduleUncheckedUpdateManyWithoutInvestmentNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutInvestmentNestedInput
 }
 
@@ -1112,6 +1253,7 @@ export type InvestmentCreateWithoutDepositInput = {
   investor: Prisma.InvestorCreateNestedOneWithoutInvestmentsInput
   planVersion: Prisma.PlanVersionCreateNestedOneWithoutInvestmentsInput
   returns?: Prisma.ReturnScheduleCreateNestedManyWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossCreateNestedManyWithoutInvestmentInput
   commission?: Prisma.CommissionCreateNestedOneWithoutInvestmentInput
 }
 
@@ -1135,6 +1277,7 @@ export type InvestmentUncheckedCreateWithoutDepositInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   returns?: Prisma.ReturnScheduleUncheckedCreateNestedManyWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossUncheckedCreateNestedManyWithoutInvestmentInput
   commission?: Prisma.CommissionUncheckedCreateNestedOneWithoutInvestmentInput
 }
 
@@ -1174,6 +1317,7 @@ export type InvestmentUpdateWithoutDepositInput = {
   investor?: Prisma.InvestorUpdateOneRequiredWithoutInvestmentsNestedInput
   planVersion?: Prisma.PlanVersionUpdateOneRequiredWithoutInvestmentsNestedInput
   returns?: Prisma.ReturnScheduleUpdateManyWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUpdateManyWithoutInvestmentNestedInput
   commission?: Prisma.CommissionUpdateOneWithoutInvestmentNestedInput
 }
 
@@ -1197,6 +1341,7 @@ export type InvestmentUncheckedUpdateWithoutDepositInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   returns?: Prisma.ReturnScheduleUncheckedUpdateManyWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUncheckedUpdateManyWithoutInvestmentNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutInvestmentNestedInput
 }
 
@@ -1221,6 +1366,7 @@ export type InvestmentCreateWithoutCommissionInput = {
   planVersion: Prisma.PlanVersionCreateNestedOneWithoutInvestmentsInput
   deposit?: Prisma.DepositCreateNestedOneWithoutInvestmentInput
   returns?: Prisma.ReturnScheduleCreateNestedManyWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossCreateNestedManyWithoutInvestmentInput
 }
 
 export type InvestmentUncheckedCreateWithoutCommissionInput = {
@@ -1244,6 +1390,7 @@ export type InvestmentUncheckedCreateWithoutCommissionInput = {
   updatedAt?: Date | string
   deposit?: Prisma.DepositUncheckedCreateNestedOneWithoutInvestmentInput
   returns?: Prisma.ReturnScheduleUncheckedCreateNestedManyWithoutInvestmentInput
+  losses?: Prisma.InvestmentLossUncheckedCreateNestedManyWithoutInvestmentInput
 }
 
 export type InvestmentCreateOrConnectWithoutCommissionInput = {
@@ -1283,6 +1430,7 @@ export type InvestmentUpdateWithoutCommissionInput = {
   planVersion?: Prisma.PlanVersionUpdateOneRequiredWithoutInvestmentsNestedInput
   deposit?: Prisma.DepositUpdateOneWithoutInvestmentNestedInput
   returns?: Prisma.ReturnScheduleUpdateManyWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUpdateManyWithoutInvestmentNestedInput
 }
 
 export type InvestmentUncheckedUpdateWithoutCommissionInput = {
@@ -1306,6 +1454,7 @@ export type InvestmentUncheckedUpdateWithoutCommissionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deposit?: Prisma.DepositUncheckedUpdateOneWithoutInvestmentNestedInput
   returns?: Prisma.ReturnScheduleUncheckedUpdateManyWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUncheckedUpdateManyWithoutInvestmentNestedInput
 }
 
 export type InvestmentCreateManyInvestorInput = {
@@ -1348,6 +1497,7 @@ export type InvestmentUpdateWithoutInvestorInput = {
   planVersion?: Prisma.PlanVersionUpdateOneRequiredWithoutInvestmentsNestedInput
   deposit?: Prisma.DepositUpdateOneWithoutInvestmentNestedInput
   returns?: Prisma.ReturnScheduleUpdateManyWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUpdateManyWithoutInvestmentNestedInput
   commission?: Prisma.CommissionUpdateOneWithoutInvestmentNestedInput
 }
 
@@ -1371,6 +1521,7 @@ export type InvestmentUncheckedUpdateWithoutInvestorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deposit?: Prisma.DepositUncheckedUpdateOneWithoutInvestmentNestedInput
   returns?: Prisma.ReturnScheduleUncheckedUpdateManyWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUncheckedUpdateManyWithoutInvestmentNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutInvestmentNestedInput
 }
 
@@ -1434,6 +1585,7 @@ export type InvestmentUpdateWithoutPlanVersionInput = {
   investor?: Prisma.InvestorUpdateOneRequiredWithoutInvestmentsNestedInput
   deposit?: Prisma.DepositUpdateOneWithoutInvestmentNestedInput
   returns?: Prisma.ReturnScheduleUpdateManyWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUpdateManyWithoutInvestmentNestedInput
   commission?: Prisma.CommissionUpdateOneWithoutInvestmentNestedInput
 }
 
@@ -1457,6 +1609,7 @@ export type InvestmentUncheckedUpdateWithoutPlanVersionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deposit?: Prisma.DepositUncheckedUpdateOneWithoutInvestmentNestedInput
   returns?: Prisma.ReturnScheduleUncheckedUpdateManyWithoutInvestmentNestedInput
+  losses?: Prisma.InvestmentLossUncheckedUpdateManyWithoutInvestmentNestedInput
   commission?: Prisma.CommissionUncheckedUpdateOneWithoutInvestmentNestedInput
 }
 
@@ -1487,10 +1640,12 @@ export type InvestmentUncheckedUpdateManyWithoutPlanVersionInput = {
 
 export type InvestmentCountOutputType = {
   returns: number
+  losses: number
 }
 
 export type InvestmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   returns?: boolean | InvestmentCountOutputTypeCountReturnsArgs
+  losses?: boolean | InvestmentCountOutputTypeCountLossesArgs
 }
 
 /**
@@ -1508,6 +1663,13 @@ export type InvestmentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
  */
 export type InvestmentCountOutputTypeCountReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ReturnScheduleWhereInput
+}
+
+/**
+ * InvestmentCountOutputType without action
+ */
+export type InvestmentCountOutputTypeCountLossesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InvestmentLossWhereInput
 }
 
 
@@ -1534,6 +1696,7 @@ export type InvestmentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   planVersion?: boolean | Prisma.PlanVersionDefaultArgs<ExtArgs>
   deposit?: boolean | Prisma.Investment$depositArgs<ExtArgs>
   returns?: boolean | Prisma.Investment$returnsArgs<ExtArgs>
+  losses?: boolean | Prisma.Investment$lossesArgs<ExtArgs>
   commission?: boolean | Prisma.Investment$commissionArgs<ExtArgs>
   _count?: boolean | Prisma.InvestmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["investment"]>
@@ -1611,6 +1774,7 @@ export type InvestmentInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   planVersion?: boolean | Prisma.PlanVersionDefaultArgs<ExtArgs>
   deposit?: boolean | Prisma.Investment$depositArgs<ExtArgs>
   returns?: boolean | Prisma.Investment$returnsArgs<ExtArgs>
+  losses?: boolean | Prisma.Investment$lossesArgs<ExtArgs>
   commission?: boolean | Prisma.Investment$commissionArgs<ExtArgs>
   _count?: boolean | Prisma.InvestmentCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1630,6 +1794,7 @@ export type $InvestmentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     planVersion: Prisma.$PlanVersionPayload<ExtArgs>
     deposit: Prisma.$DepositPayload<ExtArgs> | null
     returns: Prisma.$ReturnSchedulePayload<ExtArgs>[]
+    losses: Prisma.$InvestmentLossPayload<ExtArgs>[]
     commission: Prisma.$CommissionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2049,6 +2214,7 @@ export interface Prisma__InvestmentClient<T, Null = never, ExtArgs extends runti
   planVersion<T extends Prisma.PlanVersionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlanVersionDefaultArgs<ExtArgs>>): Prisma.Prisma__PlanVersionClient<runtime.Types.Result.GetResult<Prisma.$PlanVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   deposit<T extends Prisma.Investment$depositArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Investment$depositArgs<ExtArgs>>): Prisma.Prisma__DepositClient<runtime.Types.Result.GetResult<Prisma.$DepositPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   returns<T extends Prisma.Investment$returnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Investment$returnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReturnSchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  losses<T extends Prisma.Investment$lossesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Investment$lossesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvestmentLossPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   commission<T extends Prisma.Investment$commissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Investment$commissionArgs<ExtArgs>>): Prisma.Prisma__CommissionClient<runtime.Types.Result.GetResult<Prisma.$CommissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2538,6 +2704,30 @@ export type Investment$returnsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.ReturnScheduleScalarFieldEnum | Prisma.ReturnScheduleScalarFieldEnum[]
+}
+
+/**
+ * Investment.losses
+ */
+export type Investment$lossesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InvestmentLoss
+   */
+  select?: Prisma.InvestmentLossSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InvestmentLoss
+   */
+  omit?: Prisma.InvestmentLossOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvestmentLossInclude<ExtArgs> | null
+  where?: Prisma.InvestmentLossWhereInput
+  orderBy?: Prisma.InvestmentLossOrderByWithRelationInput | Prisma.InvestmentLossOrderByWithRelationInput[]
+  cursor?: Prisma.InvestmentLossWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InvestmentLossScalarFieldEnum | Prisma.InvestmentLossScalarFieldEnum[]
 }
 
 /**

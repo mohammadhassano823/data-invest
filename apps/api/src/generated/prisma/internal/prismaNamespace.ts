@@ -415,6 +415,7 @@ export const ModelName = {
   Investment: 'Investment',
   StatusHistory: 'StatusHistory',
   ReturnSchedule: 'ReturnSchedule',
+  InvestmentLoss: 'InvestmentLoss',
   ProfitReceipt: 'ProfitReceipt',
   ProfitAllocation: 'ProfitAllocation',
   Deposit: 'Deposit',
@@ -462,7 +463,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "otpCode" | "legalDocument" | "consent" | "investor" | "agent" | "agentChange" | "privateNote" | "kycSubmission" | "kycDocument" | "bankAccount" | "paymentMethod" | "plan" | "planVersion" | "investment" | "statusHistory" | "returnSchedule" | "profitReceipt" | "profitAllocation" | "deposit" | "withdrawal" | "ledgerAccount" | "journalEntry" | "ledgerLine" | "businessCapitalMovement" | "commissionRule" | "commission" | "shareCategory" | "sharePriceHistory" | "shareOrder" | "shareRegisterEntry" | "shareholding" | "dividend" | "notification" | "notificationDelivery" | "deviceToken" | "announcement" | "supportTicket" | "ticketMessage" | "enquiry" | "websitePage" | "faq" | "banner" | "complianceDocument" | "setting" | "balanceCheck" | "auditLog" | "idempotencyKey" | "referenceCounter"
+    modelProps: "user" | "session" | "otpCode" | "legalDocument" | "consent" | "investor" | "agent" | "agentChange" | "privateNote" | "kycSubmission" | "kycDocument" | "bankAccount" | "paymentMethod" | "plan" | "planVersion" | "investment" | "statusHistory" | "returnSchedule" | "investmentLoss" | "profitReceipt" | "profitAllocation" | "deposit" | "withdrawal" | "ledgerAccount" | "journalEntry" | "ledgerLine" | "businessCapitalMovement" | "commissionRule" | "commission" | "shareCategory" | "sharePriceHistory" | "shareOrder" | "shareRegisterEntry" | "shareholding" | "dividend" | "notification" | "notificationDelivery" | "deviceToken" | "announcement" | "supportTicket" | "ticketMessage" | "enquiry" | "websitePage" | "faq" | "banner" | "complianceDocument" | "setting" | "balanceCheck" | "auditLog" | "idempotencyKey" | "referenceCounter"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1795,6 +1796,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ReturnScheduleCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ReturnScheduleCountAggregateOutputType> | number
+        }
+      }
+    }
+    InvestmentLoss: {
+      payload: Prisma.$InvestmentLossPayload<ExtArgs>
+      fields: Prisma.InvestmentLossFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InvestmentLossFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InvestmentLossFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload>
+        }
+        findFirst: {
+          args: Prisma.InvestmentLossFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InvestmentLossFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload>
+        }
+        findMany: {
+          args: Prisma.InvestmentLossFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload>[]
+        }
+        create: {
+          args: Prisma.InvestmentLossCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload>
+        }
+        createMany: {
+          args: Prisma.InvestmentLossCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InvestmentLossCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload>[]
+        }
+        delete: {
+          args: Prisma.InvestmentLossDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload>
+        }
+        update: {
+          args: Prisma.InvestmentLossUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload>
+        }
+        deleteMany: {
+          args: Prisma.InvestmentLossDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InvestmentLossUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InvestmentLossUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload>[]
+        }
+        upsert: {
+          args: Prisma.InvestmentLossUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvestmentLossPayload>
+        }
+        aggregate: {
+          args: Prisma.InvestmentLossAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvestmentLoss>
+        }
+        groupBy: {
+          args: Prisma.InvestmentLossGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvestmentLossGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InvestmentLossCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InvestmentLossCountAggregateOutputType> | number
         }
       }
     }
@@ -4518,6 +4593,20 @@ export const ReturnScheduleScalarFieldEnum = {
 export type ReturnScheduleScalarFieldEnum = (typeof ReturnScheduleScalarFieldEnum)[keyof typeof ReturnScheduleScalarFieldEnum]
 
 
+export const InvestmentLossScalarFieldEnum = {
+  id: 'id',
+  investmentId: 'investmentId',
+  amount: 'amount',
+  lossDate: 'lossDate',
+  reason: 'reason',
+  proofKey: 'proofKey',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type InvestmentLossScalarFieldEnum = (typeof InvestmentLossScalarFieldEnum)[keyof typeof InvestmentLossScalarFieldEnum]
+
+
 export const ProfitReceiptScalarFieldEnum = {
   id: 'id',
   reference: 'reference',
@@ -5761,6 +5850,7 @@ export type GlobalOmitConfig = {
   investment?: Prisma.InvestmentOmit
   statusHistory?: Prisma.StatusHistoryOmit
   returnSchedule?: Prisma.ReturnScheduleOmit
+  investmentLoss?: Prisma.InvestmentLossOmit
   profitReceipt?: Prisma.ProfitReceiptOmit
   profitAllocation?: Prisma.ProfitAllocationOmit
   deposit?: Prisma.DepositOmit

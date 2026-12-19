@@ -73,3 +73,19 @@ export const upload = <T = any>(p: string, file: File) => { const f = new FormDa
 export const rm = (v: string | number | null | undefined) =>
   `RM ${Number(v ?? 0).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 export const niceDate = (d: string | Date) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+/** Downloads a file that needs the login (PDF statement, CSV report). */
+export async function download(path: string, fallbackName: string) {
+  const go = () => fetch(`/api${path}`, { headers: { Authorization: `Bearer ${store.get(A) ?? ''}` } });
+  let res: Response;
+  try { res = await go(); if (res.status === 401 && (await refresh())) res = await go(); } catch { throw new ApiError(0, 'NETWORK', 'Cannot reach the server. Please try again.'); }
+  if (!res.ok) {
+    const d = await res.json().catch(() => null);
+    throw new ApiError(res.status, d?.code ?? 'ERROR', d?.message ?? 'Could not create the file.');
+  }
+  const name = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') ?? '')?.[1] ?? fallbackName;
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}

@@ -127,7 +127,11 @@ export class ReturnsService {
       if (claim.count === 0) throw new ConflictException({ code: 'WRONG_STATE', message: 'Only an approved return can be paid.' });
       const userId = r.investment.investor.userId;
       const profit = toSen(r.profit.toString());
-      const principal = toSen(r.principal.toString());
+      // A recorded loss reduces the principal that comes back. The lost part already left the invested balance.
+      const lossRows = await tx.investmentLoss.findMany({ where: { investmentId: r.investmentId } });
+      const lost = lossRows.reduce((sum, l) => sum + toSen(l.amount.toString()), 0n);
+      const gross = toSen(r.principal.toString());
+      const principal = gross > 0n ? (gross > lost ? gross - lost : 0n) : 0n;
       if (profit > 0n) {
         await this.ledger.post({ type: 'RETURN_PAID', idempotencyKey: `return-profit:${id}`, description: `Profit for ${r.investment.reference}`, linkedType: 'RETURN', linkedId: id, createdById: a.id,
           moves: [{ from: POOL, to: { type: 'INVESTOR_AVAILABLE', userId }, amount: profit }] }, tx);
@@ -148,7 +152,7 @@ export class ReturnsService {
       }
       await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'RETURN_PAID', recordType: 'ReturnSchedule', recordId: id, newValue: { profit: fromSen(profit), principal: fromSen(principal) }, ipAddress: ip }, tx);
       await this.notes.notify({ userId, type: 'RETURN', title: 'Return paid', message: `RM ${fromSen(profit + principal)} from ${r.investment.reference} was added to your wallet.`, link: '/investor/wallet' }, tx);
-    });
+    }, { timeout: 30_000, maxWait: 10_000 });
     return this.view(id);
   }
 

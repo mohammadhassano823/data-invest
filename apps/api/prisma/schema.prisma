@@ -195,6 +195,7 @@ enum JournalType {
   OWNER_CONTRIBUTION
   RETURN_PAID
   PRINCIPAL_RETURNED
+  LOSS_RECORDED
   WITHDRAWAL_PAID
   FEE_TRANSFER
   COMMISSION_APPROVED
@@ -608,6 +609,7 @@ model Investment {
 
   deposit           Deposit?
   returns           ReturnSchedule[]
+  losses            InvestmentLoss[]
   commission        Commission?
 
   @@index([investorId, status])
@@ -647,6 +649,21 @@ model ReturnSchedule {
 
   @@unique([investmentId, number])
   @@index([status, dueDate])
+}
+
+// A loss the business suffered, recorded with proof and reasons. It reduces the investor's principal. Never edited.
+model InvestmentLoss {
+  id           String     @id @default(uuid())
+  investmentId String
+  investment   Investment @relation(fields: [investmentId], references: [id])
+  amount       Decimal    @db.Decimal(18, 2)
+  lossDate     DateTime   @db.Date
+  reason       String
+  proofKey     String
+  recordedById String
+  createdAt    DateTime   @default(now())
+
+  @@index([investmentId])
 }
 
 model ProfitReceipt {

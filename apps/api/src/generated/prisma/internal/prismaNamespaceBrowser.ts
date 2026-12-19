@@ -69,6 +69,7 @@ export const ModelName = {
   Investment: 'Investment',
   StatusHistory: 'StatusHistory',
   ReturnSchedule: 'ReturnSchedule',
+  InvestmentLoss: 'InvestmentLoss',
   ProfitReceipt: 'ProfitReceipt',
   ProfitAllocation: 'ProfitAllocation',
   Deposit: 'Deposit',
@@ -430,6 +431,20 @@ export const ReturnScheduleScalarFieldEnum = {
 } as const
 
 export type ReturnScheduleScalarFieldEnum = (typeof ReturnScheduleScalarFieldEnum)[keyof typeof ReturnScheduleScalarFieldEnum]
+
+
+export const InvestmentLossScalarFieldEnum = {
+  id: 'id',
+  investmentId: 'investmentId',
+  amount: 'amount',
+  lossDate: 'lossDate',
+  reason: 'reason',
+  proofKey: 'proofKey',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type InvestmentLossScalarFieldEnum = (typeof InvestmentLossScalarFieldEnum)[keyof typeof InvestmentLossScalarFieldEnum]
 
 
 export const ProfitReceiptScalarFieldEnum = {

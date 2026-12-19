@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
 import { Empty, Err, Note, Pill, Spinner } from '@/components/dash/ui';
+import LossForm from '@/components/dash/LossForm';
 import { post } from '@/lib/api';
 import { adminNav } from '@/lib/nav';
 import { useLoad } from '@/lib/useLoad';
@@ -20,6 +21,7 @@ export default function AdminPlans() {
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [lossPlan, setLossPlan] = useState<string | null>(null);
   const set = (k: keyof typeof blank) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setF((o) => ({ ...o, [k]: k === 'durationValue' ? Number(e.target.value) : k === 'amountFixed' ? e.target.value === 'yes' : e.target.value }));
 
@@ -54,10 +56,12 @@ export default function AdminPlans() {
               <div style={{ display: 'flex', gap: 6 }}>
                 {p.hasDraft ? <button className="btn btn-gold" onClick={() => publish(p.id)}>Publish</button> : null}
                 {p.currentVersion && p.status === 'ACTIVE' ? <button className="btn" onClick={() => status(p.id, 'PAUSED')}>Pause</button> : null}
+                {p.currentVersion ? <button className="btn" onClick={() => setLossPlan(lossPlan === p.id ? null : p.id)}>Record loss</button> : null}
                 {p.currentVersion && p.status !== 'ACTIVE' ? <button className="btn" onClick={() => status(p.id, 'ACTIVE')}>Turn on</button> : null}
               </div>
             </div>
           ))}
+          {lossPlan ? <div style={{ marginTop: 14 }}><LossForm target={{ kind: 'plan', id: lossPlan }} onDone={() => setLossPlan(null)} /></div> : null}
         </section>
         <section className="panel">
           <h2>Create a plan</h2>

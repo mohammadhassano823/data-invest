@@ -403,3 +403,16 @@ button.btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .kv .total { font-weight: 800; font-size: 16px; border-top: 1px solid var(--line); padding-top: 10px; }
 .plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
 .page-stack { display: grid; gap: 18px; }
+
+.bell-menu { position: absolute; right: 0; top: 34px; width: 340px; max-height: 420px; overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(7, 27, 61, 0.2); z-index: 30; text-align: left; cursor: default; }
+.bell-head { display: flex; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.bell-head a { font-size: 12px; color: var(--royal); font-weight: 600; }
+.bell-item { display: grid; gap: 2px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink); }
+.bell-item span { color: var(--muted); }
+.bell-item small { color: #94a3b8; }
+.bell-item.unread { background: #f0f6ff; }
+.bell-empty { padding: 20px; text-align: center; color: var(--muted); }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #138a5b; margin-right: 6px; animation: pulse 1.6s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+.gain { color: #138a5b; font-weight: 700; }
+.lossc { color: #b42318; font-weight: 700; }
