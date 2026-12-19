@@ -12,11 +12,16 @@ function readEnv(): Record<string, string> {
   return out;
 }
 
-/** Tests run on the Neon database from apps/api/.env. resetDb refuses if real people's data is in it. */
+export const TEST_SCHEMA = 'di_test';
+
+/**
+ * Tests run in their own schema ("di_test") inside the same Neon database, so the real tables (schema "public") are never touched.
+ * They use the direct (non-pooled) link because the schema is chosen per connection.
+ */
 export function testDb() {
   const env = readEnv();
-  const url = env.DATABASE_URL;
-  const direct = env.DIRECT_URL || url;
-  if (!url) throw new Error('DATABASE_URL is missing in apps/api/.env');
-  return { url, direct: direct as string };
+  const base = env.DIRECT_URL || env.DATABASE_URL;
+  if (!base) throw new Error('DIRECT_URL is missing in apps/api/.env');
+  const join = base.includes('?') ? '&' : '?';
+  return { url: base, direct: base, migrateUrl: `${base}${join}schema=${TEST_SCHEMA}`, schema: TEST_SCHEMA };
 }

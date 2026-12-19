@@ -15,6 +15,8 @@ export const SETTING_DEFAULTS = {
   'money.withdrawalMax': '0.00',
   'money.withdrawalFee': '0.00',
   'money.withdrawalProcessingText': 'To be confirmed',
+  'shares.enabled': false,
+  'shares.terms': 'DRAFT. The share terms must be replaced with the approved legal text before launch.',
   'system.realMoneyMode': false,
   'system.maintenanceNotice': '',
   'system.minAppVersion': '0.0.0',

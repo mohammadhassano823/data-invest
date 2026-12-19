@@ -30,12 +30,16 @@ export type ShareCategoryAvgAggregateOutputType = {
   pricePerShare: runtime.Decimal | null
   authorizedQuantity: number | null
   issuedQuantity: number | null
+  minQuantity: number | null
+  maxPerInvestor: number | null
 }
 
 export type ShareCategorySumAggregateOutputType = {
   pricePerShare: runtime.Decimal | null
   authorizedQuantity: number | null
   issuedQuantity: number | null
+  minQuantity: number | null
+  maxPerInvestor: number | null
 }
 
 export type ShareCategoryMinAggregateOutputType = {
@@ -45,6 +49,8 @@ export type ShareCategoryMinAggregateOutputType = {
   pricePerShare: runtime.Decimal | null
   authorizedQuantity: number | null
   issuedQuantity: number | null
+  minQuantity: number | null
+  maxPerInvestor: number | null
   active: boolean | null
   createdAt: Date | null
 }
@@ -56,6 +62,8 @@ export type ShareCategoryMaxAggregateOutputType = {
   pricePerShare: runtime.Decimal | null
   authorizedQuantity: number | null
   issuedQuantity: number | null
+  minQuantity: number | null
+  maxPerInvestor: number | null
   active: boolean | null
   createdAt: Date | null
 }
@@ -67,6 +75,8 @@ export type ShareCategoryCountAggregateOutputType = {
   pricePerShare: number
   authorizedQuantity: number
   issuedQuantity: number
+  minQuantity: number
+  maxPerInvestor: number
   active: number
   createdAt: number
   _all: number
@@ -77,12 +87,16 @@ export type ShareCategoryAvgAggregateInputType = {
   pricePerShare?: true
   authorizedQuantity?: true
   issuedQuantity?: true
+  minQuantity?: true
+  maxPerInvestor?: true
 }
 
 export type ShareCategorySumAggregateInputType = {
   pricePerShare?: true
   authorizedQuantity?: true
   issuedQuantity?: true
+  minQuantity?: true
+  maxPerInvestor?: true
 }
 
 export type ShareCategoryMinAggregateInputType = {
@@ -92,6 +106,8 @@ export type ShareCategoryMinAggregateInputType = {
   pricePerShare?: true
   authorizedQuantity?: true
   issuedQuantity?: true
+  minQuantity?: true
+  maxPerInvestor?: true
   active?: true
   createdAt?: true
 }
@@ -103,6 +119,8 @@ export type ShareCategoryMaxAggregateInputType = {
   pricePerShare?: true
   authorizedQuantity?: true
   issuedQuantity?: true
+  minQuantity?: true
+  maxPerInvestor?: true
   active?: true
   createdAt?: true
 }
@@ -114,6 +132,8 @@ export type ShareCategoryCountAggregateInputType = {
   pricePerShare?: true
   authorizedQuantity?: true
   issuedQuantity?: true
+  minQuantity?: true
+  maxPerInvestor?: true
   active?: true
   createdAt?: true
   _all?: true
@@ -212,6 +232,8 @@ export type ShareCategoryGroupByOutputType = {
   pricePerShare: runtime.Decimal
   authorizedQuantity: number
   issuedQuantity: number
+  minQuantity: number
+  maxPerInvestor: number | null
   active: boolean
   createdAt: Date
   _count: ShareCategoryCountAggregateOutputType | null
@@ -246,10 +268,13 @@ export type ShareCategoryWhereInput = {
   pricePerShare?: Prisma.DecimalFilter<"ShareCategory"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFilter<"ShareCategory"> | number
   issuedQuantity?: Prisma.IntFilter<"ShareCategory"> | number
+  minQuantity?: Prisma.IntFilter<"ShareCategory"> | number
+  maxPerInvestor?: Prisma.IntNullableFilter<"ShareCategory"> | number | null
   active?: Prisma.BoolFilter<"ShareCategory"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ShareCategory"> | Date | string
   orders?: Prisma.ShareOrderListRelationFilter
   holdings?: Prisma.ShareholdingListRelationFilter
+  register?: Prisma.ShareRegisterEntryListRelationFilter
   dividends?: Prisma.DividendListRelationFilter
   priceHistory?: Prisma.SharePriceHistoryListRelationFilter
 }
@@ -261,10 +286,13 @@ export type ShareCategoryOrderByWithRelationInput = {
   pricePerShare?: Prisma.SortOrder
   authorizedQuantity?: Prisma.SortOrder
   issuedQuantity?: Prisma.SortOrder
+  minQuantity?: Prisma.SortOrder
+  maxPerInvestor?: Prisma.SortOrderInput | Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   orders?: Prisma.ShareOrderOrderByRelationAggregateInput
   holdings?: Prisma.ShareholdingOrderByRelationAggregateInput
+  register?: Prisma.ShareRegisterEntryOrderByRelationAggregateInput
   dividends?: Prisma.DividendOrderByRelationAggregateInput
   priceHistory?: Prisma.SharePriceHistoryOrderByRelationAggregateInput
 }
@@ -279,10 +307,13 @@ export type ShareCategoryWhereUniqueInput = Prisma.AtLeast<{
   pricePerShare?: Prisma.DecimalFilter<"ShareCategory"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFilter<"ShareCategory"> | number
   issuedQuantity?: Prisma.IntFilter<"ShareCategory"> | number
+  minQuantity?: Prisma.IntFilter<"ShareCategory"> | number
+  maxPerInvestor?: Prisma.IntNullableFilter<"ShareCategory"> | number | null
   active?: Prisma.BoolFilter<"ShareCategory"> | boolean
   createdAt?: Prisma.DateTimeFilter<"ShareCategory"> | Date | string
   orders?: Prisma.ShareOrderListRelationFilter
   holdings?: Prisma.ShareholdingListRelationFilter
+  register?: Prisma.ShareRegisterEntryListRelationFilter
   dividends?: Prisma.DividendListRelationFilter
   priceHistory?: Prisma.SharePriceHistoryListRelationFilter
 }, "id" | "name">
@@ -294,6 +325,8 @@ export type ShareCategoryOrderByWithAggregationInput = {
   pricePerShare?: Prisma.SortOrder
   authorizedQuantity?: Prisma.SortOrder
   issuedQuantity?: Prisma.SortOrder
+  minQuantity?: Prisma.SortOrder
+  maxPerInvestor?: Prisma.SortOrderInput | Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ShareCategoryCountOrderByAggregateInput
@@ -313,6 +346,8 @@ export type ShareCategoryScalarWhereWithAggregatesInput = {
   pricePerShare?: Prisma.DecimalWithAggregatesFilter<"ShareCategory"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntWithAggregatesFilter<"ShareCategory"> | number
   issuedQuantity?: Prisma.IntWithAggregatesFilter<"ShareCategory"> | number
+  minQuantity?: Prisma.IntWithAggregatesFilter<"ShareCategory"> | number
+  maxPerInvestor?: Prisma.IntNullableWithAggregatesFilter<"ShareCategory"> | number | null
   active?: Prisma.BoolWithAggregatesFilter<"ShareCategory"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ShareCategory"> | Date | string
 }
@@ -324,10 +359,13 @@ export type ShareCategoryCreateInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
   orders?: Prisma.ShareOrderCreateNestedManyWithoutCategoryInput
   holdings?: Prisma.ShareholdingCreateNestedManyWithoutCategoryInput
+  register?: Prisma.ShareRegisterEntryCreateNestedManyWithoutCategoryInput
   dividends?: Prisma.DividendCreateNestedManyWithoutCategoryInput
   priceHistory?: Prisma.SharePriceHistoryCreateNestedManyWithoutCategoryInput
 }
@@ -339,10 +377,13 @@ export type ShareCategoryUncheckedCreateInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
   orders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutCategoryInput
   holdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutCategoryInput
+  register?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutCategoryInput
   dividends?: Prisma.DividendUncheckedCreateNestedManyWithoutCategoryInput
   priceHistory?: Prisma.SharePriceHistoryUncheckedCreateNestedManyWithoutCategoryInput
 }
@@ -354,10 +395,13 @@ export type ShareCategoryUpdateInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.ShareOrderUpdateManyWithoutCategoryNestedInput
   holdings?: Prisma.ShareholdingUpdateManyWithoutCategoryNestedInput
+  register?: Prisma.ShareRegisterEntryUpdateManyWithoutCategoryNestedInput
   dividends?: Prisma.DividendUpdateManyWithoutCategoryNestedInput
   priceHistory?: Prisma.SharePriceHistoryUpdateManyWithoutCategoryNestedInput
 }
@@ -369,10 +413,13 @@ export type ShareCategoryUncheckedUpdateInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.ShareOrderUncheckedUpdateManyWithoutCategoryNestedInput
   holdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutCategoryNestedInput
+  register?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutCategoryNestedInput
   dividends?: Prisma.DividendUncheckedUpdateManyWithoutCategoryNestedInput
   priceHistory?: Prisma.SharePriceHistoryUncheckedUpdateManyWithoutCategoryNestedInput
 }
@@ -384,6 +431,8 @@ export type ShareCategoryCreateManyInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
 }
@@ -395,6 +444,8 @@ export type ShareCategoryUpdateManyMutationInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -406,6 +457,8 @@ export type ShareCategoryUncheckedUpdateManyInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -417,6 +470,8 @@ export type ShareCategoryCountOrderByAggregateInput = {
   pricePerShare?: Prisma.SortOrder
   authorizedQuantity?: Prisma.SortOrder
   issuedQuantity?: Prisma.SortOrder
+  minQuantity?: Prisma.SortOrder
+  maxPerInvestor?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -425,6 +480,8 @@ export type ShareCategoryAvgOrderByAggregateInput = {
   pricePerShare?: Prisma.SortOrder
   authorizedQuantity?: Prisma.SortOrder
   issuedQuantity?: Prisma.SortOrder
+  minQuantity?: Prisma.SortOrder
+  maxPerInvestor?: Prisma.SortOrder
 }
 
 export type ShareCategoryMaxOrderByAggregateInput = {
@@ -434,6 +491,8 @@ export type ShareCategoryMaxOrderByAggregateInput = {
   pricePerShare?: Prisma.SortOrder
   authorizedQuantity?: Prisma.SortOrder
   issuedQuantity?: Prisma.SortOrder
+  minQuantity?: Prisma.SortOrder
+  maxPerInvestor?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -445,6 +504,8 @@ export type ShareCategoryMinOrderByAggregateInput = {
   pricePerShare?: Prisma.SortOrder
   authorizedQuantity?: Prisma.SortOrder
   issuedQuantity?: Prisma.SortOrder
+  minQuantity?: Prisma.SortOrder
+  maxPerInvestor?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -453,11 +514,21 @@ export type ShareCategorySumOrderByAggregateInput = {
   pricePerShare?: Prisma.SortOrder
   authorizedQuantity?: Prisma.SortOrder
   issuedQuantity?: Prisma.SortOrder
+  minQuantity?: Prisma.SortOrder
+  maxPerInvestor?: Prisma.SortOrder
 }
 
 export type ShareCategoryScalarRelationFilter = {
   is?: Prisma.ShareCategoryWhereInput
   isNot?: Prisma.ShareCategoryWhereInput
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type ShareCategoryCreateNestedOneWithoutPriceHistoryInput = {
@@ -486,6 +557,20 @@ export type ShareCategoryUpdateOneRequiredWithoutOrdersNestedInput = {
   upsert?: Prisma.ShareCategoryUpsertWithoutOrdersInput
   connect?: Prisma.ShareCategoryWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ShareCategoryUpdateToOneWithWhereWithoutOrdersInput, Prisma.ShareCategoryUpdateWithoutOrdersInput>, Prisma.ShareCategoryUncheckedUpdateWithoutOrdersInput>
+}
+
+export type ShareCategoryCreateNestedOneWithoutRegisterInput = {
+  create?: Prisma.XOR<Prisma.ShareCategoryCreateWithoutRegisterInput, Prisma.ShareCategoryUncheckedCreateWithoutRegisterInput>
+  connectOrCreate?: Prisma.ShareCategoryCreateOrConnectWithoutRegisterInput
+  connect?: Prisma.ShareCategoryWhereUniqueInput
+}
+
+export type ShareCategoryUpdateOneRequiredWithoutRegisterNestedInput = {
+  create?: Prisma.XOR<Prisma.ShareCategoryCreateWithoutRegisterInput, Prisma.ShareCategoryUncheckedCreateWithoutRegisterInput>
+  connectOrCreate?: Prisma.ShareCategoryCreateOrConnectWithoutRegisterInput
+  upsert?: Prisma.ShareCategoryUpsertWithoutRegisterInput
+  connect?: Prisma.ShareCategoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShareCategoryUpdateToOneWithWhereWithoutRegisterInput, Prisma.ShareCategoryUpdateWithoutRegisterInput>, Prisma.ShareCategoryUncheckedUpdateWithoutRegisterInput>
 }
 
 export type ShareCategoryCreateNestedOneWithoutHoldingsInput = {
@@ -523,10 +608,13 @@ export type ShareCategoryCreateWithoutPriceHistoryInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
   orders?: Prisma.ShareOrderCreateNestedManyWithoutCategoryInput
   holdings?: Prisma.ShareholdingCreateNestedManyWithoutCategoryInput
+  register?: Prisma.ShareRegisterEntryCreateNestedManyWithoutCategoryInput
   dividends?: Prisma.DividendCreateNestedManyWithoutCategoryInput
 }
 
@@ -537,10 +625,13 @@ export type ShareCategoryUncheckedCreateWithoutPriceHistoryInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
   orders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutCategoryInput
   holdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutCategoryInput
+  register?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutCategoryInput
   dividends?: Prisma.DividendUncheckedCreateNestedManyWithoutCategoryInput
 }
 
@@ -567,10 +658,13 @@ export type ShareCategoryUpdateWithoutPriceHistoryInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.ShareOrderUpdateManyWithoutCategoryNestedInput
   holdings?: Prisma.ShareholdingUpdateManyWithoutCategoryNestedInput
+  register?: Prisma.ShareRegisterEntryUpdateManyWithoutCategoryNestedInput
   dividends?: Prisma.DividendUpdateManyWithoutCategoryNestedInput
 }
 
@@ -581,10 +675,13 @@ export type ShareCategoryUncheckedUpdateWithoutPriceHistoryInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.ShareOrderUncheckedUpdateManyWithoutCategoryNestedInput
   holdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutCategoryNestedInput
+  register?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutCategoryNestedInput
   dividends?: Prisma.DividendUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
@@ -595,9 +692,12 @@ export type ShareCategoryCreateWithoutOrdersInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
   holdings?: Prisma.ShareholdingCreateNestedManyWithoutCategoryInput
+  register?: Prisma.ShareRegisterEntryCreateNestedManyWithoutCategoryInput
   dividends?: Prisma.DividendCreateNestedManyWithoutCategoryInput
   priceHistory?: Prisma.SharePriceHistoryCreateNestedManyWithoutCategoryInput
 }
@@ -609,9 +709,12 @@ export type ShareCategoryUncheckedCreateWithoutOrdersInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
   holdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutCategoryInput
+  register?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutCategoryInput
   dividends?: Prisma.DividendUncheckedCreateNestedManyWithoutCategoryInput
   priceHistory?: Prisma.SharePriceHistoryUncheckedCreateNestedManyWithoutCategoryInput
 }
@@ -639,9 +742,12 @@ export type ShareCategoryUpdateWithoutOrdersInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   holdings?: Prisma.ShareholdingUpdateManyWithoutCategoryNestedInput
+  register?: Prisma.ShareRegisterEntryUpdateManyWithoutCategoryNestedInput
   dividends?: Prisma.DividendUpdateManyWithoutCategoryNestedInput
   priceHistory?: Prisma.SharePriceHistoryUpdateManyWithoutCategoryNestedInput
 }
@@ -653,8 +759,95 @@ export type ShareCategoryUncheckedUpdateWithoutOrdersInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  holdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutCategoryNestedInput
+  register?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutCategoryNestedInput
+  dividends?: Prisma.DividendUncheckedUpdateManyWithoutCategoryNestedInput
+  priceHistory?: Prisma.SharePriceHistoryUncheckedUpdateManyWithoutCategoryNestedInput
+}
+
+export type ShareCategoryCreateWithoutRegisterInput = {
+  id?: string
+  name: string
+  rights: string
+  pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
+  authorizedQuantity: number
+  issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
+  active?: boolean
+  createdAt?: Date | string
+  orders?: Prisma.ShareOrderCreateNestedManyWithoutCategoryInput
+  holdings?: Prisma.ShareholdingCreateNestedManyWithoutCategoryInput
+  dividends?: Prisma.DividendCreateNestedManyWithoutCategoryInput
+  priceHistory?: Prisma.SharePriceHistoryCreateNestedManyWithoutCategoryInput
+}
+
+export type ShareCategoryUncheckedCreateWithoutRegisterInput = {
+  id?: string
+  name: string
+  rights: string
+  pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
+  authorizedQuantity: number
+  issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
+  active?: boolean
+  createdAt?: Date | string
+  orders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutCategoryInput
+  holdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutCategoryInput
+  dividends?: Prisma.DividendUncheckedCreateNestedManyWithoutCategoryInput
+  priceHistory?: Prisma.SharePriceHistoryUncheckedCreateNestedManyWithoutCategoryInput
+}
+
+export type ShareCategoryCreateOrConnectWithoutRegisterInput = {
+  where: Prisma.ShareCategoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShareCategoryCreateWithoutRegisterInput, Prisma.ShareCategoryUncheckedCreateWithoutRegisterInput>
+}
+
+export type ShareCategoryUpsertWithoutRegisterInput = {
+  update: Prisma.XOR<Prisma.ShareCategoryUpdateWithoutRegisterInput, Prisma.ShareCategoryUncheckedUpdateWithoutRegisterInput>
+  create: Prisma.XOR<Prisma.ShareCategoryCreateWithoutRegisterInput, Prisma.ShareCategoryUncheckedCreateWithoutRegisterInput>
+  where?: Prisma.ShareCategoryWhereInput
+}
+
+export type ShareCategoryUpdateToOneWithWhereWithoutRegisterInput = {
+  where?: Prisma.ShareCategoryWhereInput
+  data: Prisma.XOR<Prisma.ShareCategoryUpdateWithoutRegisterInput, Prisma.ShareCategoryUncheckedUpdateWithoutRegisterInput>
+}
+
+export type ShareCategoryUpdateWithoutRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  rights?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.ShareOrderUpdateManyWithoutCategoryNestedInput
+  holdings?: Prisma.ShareholdingUpdateManyWithoutCategoryNestedInput
+  dividends?: Prisma.DividendUpdateManyWithoutCategoryNestedInput
+  priceHistory?: Prisma.SharePriceHistoryUpdateManyWithoutCategoryNestedInput
+}
+
+export type ShareCategoryUncheckedUpdateWithoutRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  rights?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.ShareOrderUncheckedUpdateManyWithoutCategoryNestedInput
   holdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutCategoryNestedInput
   dividends?: Prisma.DividendUncheckedUpdateManyWithoutCategoryNestedInput
   priceHistory?: Prisma.SharePriceHistoryUncheckedUpdateManyWithoutCategoryNestedInput
@@ -667,9 +860,12 @@ export type ShareCategoryCreateWithoutHoldingsInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
   orders?: Prisma.ShareOrderCreateNestedManyWithoutCategoryInput
+  register?: Prisma.ShareRegisterEntryCreateNestedManyWithoutCategoryInput
   dividends?: Prisma.DividendCreateNestedManyWithoutCategoryInput
   priceHistory?: Prisma.SharePriceHistoryCreateNestedManyWithoutCategoryInput
 }
@@ -681,9 +877,12 @@ export type ShareCategoryUncheckedCreateWithoutHoldingsInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
   orders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutCategoryInput
+  register?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutCategoryInput
   dividends?: Prisma.DividendUncheckedCreateNestedManyWithoutCategoryInput
   priceHistory?: Prisma.SharePriceHistoryUncheckedCreateNestedManyWithoutCategoryInput
 }
@@ -711,9 +910,12 @@ export type ShareCategoryUpdateWithoutHoldingsInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.ShareOrderUpdateManyWithoutCategoryNestedInput
+  register?: Prisma.ShareRegisterEntryUpdateManyWithoutCategoryNestedInput
   dividends?: Prisma.DividendUpdateManyWithoutCategoryNestedInput
   priceHistory?: Prisma.SharePriceHistoryUpdateManyWithoutCategoryNestedInput
 }
@@ -725,9 +927,12 @@ export type ShareCategoryUncheckedUpdateWithoutHoldingsInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.ShareOrderUncheckedUpdateManyWithoutCategoryNestedInput
+  register?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutCategoryNestedInput
   dividends?: Prisma.DividendUncheckedUpdateManyWithoutCategoryNestedInput
   priceHistory?: Prisma.SharePriceHistoryUncheckedUpdateManyWithoutCategoryNestedInput
 }
@@ -739,10 +944,13 @@ export type ShareCategoryCreateWithoutDividendsInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
   orders?: Prisma.ShareOrderCreateNestedManyWithoutCategoryInput
   holdings?: Prisma.ShareholdingCreateNestedManyWithoutCategoryInput
+  register?: Prisma.ShareRegisterEntryCreateNestedManyWithoutCategoryInput
   priceHistory?: Prisma.SharePriceHistoryCreateNestedManyWithoutCategoryInput
 }
 
@@ -753,10 +961,13 @@ export type ShareCategoryUncheckedCreateWithoutDividendsInput = {
   pricePerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity: number
   issuedQuantity?: number
+  minQuantity?: number
+  maxPerInvestor?: number | null
   active?: boolean
   createdAt?: Date | string
   orders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutCategoryInput
   holdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutCategoryInput
+  register?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutCategoryInput
   priceHistory?: Prisma.SharePriceHistoryUncheckedCreateNestedManyWithoutCategoryInput
 }
 
@@ -783,10 +994,13 @@ export type ShareCategoryUpdateWithoutDividendsInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.ShareOrderUpdateManyWithoutCategoryNestedInput
   holdings?: Prisma.ShareholdingUpdateManyWithoutCategoryNestedInput
+  register?: Prisma.ShareRegisterEntryUpdateManyWithoutCategoryNestedInput
   priceHistory?: Prisma.SharePriceHistoryUpdateManyWithoutCategoryNestedInput
 }
 
@@ -797,10 +1011,13 @@ export type ShareCategoryUncheckedUpdateWithoutDividendsInput = {
   pricePerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   authorizedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
   issuedQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  minQuantity?: Prisma.IntFieldUpdateOperationsInput | number
+  maxPerInvestor?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.ShareOrderUncheckedUpdateManyWithoutCategoryNestedInput
   holdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutCategoryNestedInput
+  register?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutCategoryNestedInput
   priceHistory?: Prisma.SharePriceHistoryUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
@@ -812,6 +1029,7 @@ export type ShareCategoryUncheckedUpdateWithoutDividendsInput = {
 export type ShareCategoryCountOutputType = {
   orders: number
   holdings: number
+  register: number
   dividends: number
   priceHistory: number
 }
@@ -819,6 +1037,7 @@ export type ShareCategoryCountOutputType = {
 export type ShareCategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | ShareCategoryCountOutputTypeCountOrdersArgs
   holdings?: boolean | ShareCategoryCountOutputTypeCountHoldingsArgs
+  register?: boolean | ShareCategoryCountOutputTypeCountRegisterArgs
   dividends?: boolean | ShareCategoryCountOutputTypeCountDividendsArgs
   priceHistory?: boolean | ShareCategoryCountOutputTypeCountPriceHistoryArgs
 }
@@ -850,6 +1069,13 @@ export type ShareCategoryCountOutputTypeCountHoldingsArgs<ExtArgs extends runtim
 /**
  * ShareCategoryCountOutputType without action
  */
+export type ShareCategoryCountOutputTypeCountRegisterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShareRegisterEntryWhereInput
+}
+
+/**
+ * ShareCategoryCountOutputType without action
+ */
 export type ShareCategoryCountOutputTypeCountDividendsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.DividendWhereInput
 }
@@ -869,10 +1095,13 @@ export type ShareCategorySelect<ExtArgs extends runtime.Types.Extensions.Interna
   pricePerShare?: boolean
   authorizedQuantity?: boolean
   issuedQuantity?: boolean
+  minQuantity?: boolean
+  maxPerInvestor?: boolean
   active?: boolean
   createdAt?: boolean
   orders?: boolean | Prisma.ShareCategory$ordersArgs<ExtArgs>
   holdings?: boolean | Prisma.ShareCategory$holdingsArgs<ExtArgs>
+  register?: boolean | Prisma.ShareCategory$registerArgs<ExtArgs>
   dividends?: boolean | Prisma.ShareCategory$dividendsArgs<ExtArgs>
   priceHistory?: boolean | Prisma.ShareCategory$priceHistoryArgs<ExtArgs>
   _count?: boolean | Prisma.ShareCategoryCountOutputTypeDefaultArgs<ExtArgs>
@@ -885,6 +1114,8 @@ export type ShareCategorySelectCreateManyAndReturn<ExtArgs extends runtime.Types
   pricePerShare?: boolean
   authorizedQuantity?: boolean
   issuedQuantity?: boolean
+  minQuantity?: boolean
+  maxPerInvestor?: boolean
   active?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["shareCategory"]>
@@ -896,6 +1127,8 @@ export type ShareCategorySelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   pricePerShare?: boolean
   authorizedQuantity?: boolean
   issuedQuantity?: boolean
+  minQuantity?: boolean
+  maxPerInvestor?: boolean
   active?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["shareCategory"]>
@@ -907,14 +1140,17 @@ export type ShareCategorySelectScalar = {
   pricePerShare?: boolean
   authorizedQuantity?: boolean
   issuedQuantity?: boolean
+  minQuantity?: boolean
+  maxPerInvestor?: boolean
   active?: boolean
   createdAt?: boolean
 }
 
-export type ShareCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "rights" | "pricePerShare" | "authorizedQuantity" | "issuedQuantity" | "active" | "createdAt", ExtArgs["result"]["shareCategory"]>
+export type ShareCategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "rights" | "pricePerShare" | "authorizedQuantity" | "issuedQuantity" | "minQuantity" | "maxPerInvestor" | "active" | "createdAt", ExtArgs["result"]["shareCategory"]>
 export type ShareCategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.ShareCategory$ordersArgs<ExtArgs>
   holdings?: boolean | Prisma.ShareCategory$holdingsArgs<ExtArgs>
+  register?: boolean | Prisma.ShareCategory$registerArgs<ExtArgs>
   dividends?: boolean | Prisma.ShareCategory$dividendsArgs<ExtArgs>
   priceHistory?: boolean | Prisma.ShareCategory$priceHistoryArgs<ExtArgs>
   _count?: boolean | Prisma.ShareCategoryCountOutputTypeDefaultArgs<ExtArgs>
@@ -927,6 +1163,7 @@ export type $ShareCategoryPayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     orders: Prisma.$ShareOrderPayload<ExtArgs>[]
     holdings: Prisma.$ShareholdingPayload<ExtArgs>[]
+    register: Prisma.$ShareRegisterEntryPayload<ExtArgs>[]
     dividends: Prisma.$DividendPayload<ExtArgs>[]
     priceHistory: Prisma.$SharePriceHistoryPayload<ExtArgs>[]
   }
@@ -937,6 +1174,8 @@ export type $ShareCategoryPayload<ExtArgs extends runtime.Types.Extensions.Inter
     pricePerShare: runtime.Decimal
     authorizedQuantity: number
     issuedQuantity: number
+    minQuantity: number
+    maxPerInvestor: number | null
     active: boolean
     createdAt: Date
   }, ExtArgs["result"]["shareCategory"]>
@@ -1335,6 +1574,7 @@ export interface Prisma__ShareCategoryClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   orders<T extends Prisma.ShareCategory$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShareCategory$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShareOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   holdings<T extends Prisma.ShareCategory$holdingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShareCategory$holdingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShareholdingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  register<T extends Prisma.ShareCategory$registerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShareCategory$registerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShareRegisterEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dividends<T extends Prisma.ShareCategory$dividendsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShareCategory$dividendsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DividendPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   priceHistory<T extends Prisma.ShareCategory$priceHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShareCategory$priceHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SharePriceHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1372,6 +1612,8 @@ export interface ShareCategoryFieldRefs {
   readonly pricePerShare: Prisma.FieldRef<"ShareCategory", 'Decimal'>
   readonly authorizedQuantity: Prisma.FieldRef<"ShareCategory", 'Int'>
   readonly issuedQuantity: Prisma.FieldRef<"ShareCategory", 'Int'>
+  readonly minQuantity: Prisma.FieldRef<"ShareCategory", 'Int'>
+  readonly maxPerInvestor: Prisma.FieldRef<"ShareCategory", 'Int'>
   readonly active: Prisma.FieldRef<"ShareCategory", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"ShareCategory", 'DateTime'>
 }
@@ -1812,6 +2054,30 @@ export type ShareCategory$holdingsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.ShareholdingScalarFieldEnum | Prisma.ShareholdingScalarFieldEnum[]
+}
+
+/**
+ * ShareCategory.register
+ */
+export type ShareCategory$registerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShareRegisterEntry
+   */
+  select?: Prisma.ShareRegisterEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShareRegisterEntry
+   */
+  omit?: Prisma.ShareRegisterEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShareRegisterEntryInclude<ExtArgs> | null
+  where?: Prisma.ShareRegisterEntryWhereInput
+  orderBy?: Prisma.ShareRegisterEntryOrderByWithRelationInput | Prisma.ShareRegisterEntryOrderByWithRelationInput[]
+  cursor?: Prisma.ShareRegisterEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShareRegisterEntryScalarFieldEnum | Prisma.ShareRegisterEntryScalarFieldEnum[]
 }
 
 /**

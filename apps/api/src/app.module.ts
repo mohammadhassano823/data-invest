@@ -19,6 +19,7 @@ import { InvestmentsModule } from './investments/investments.module';
 import { ReturnsModule } from './returns/returns.module';
 import { KycModule } from './kyc/kyc.module';
 import { WithdrawalsModule } from './withdrawals/withdrawals.module';
+import { SharesModule } from './shares/shares.module';
 import { HealthController } from './health/health.controller';
 import { PrismaModule } from './prisma/prisma.module';
 
@@ -34,6 +35,7 @@ import { PrismaModule } from './prisma/prisma.module';
     ReturnsModule,
     KycModule,
     WithdrawalsModule,
+    SharesModule,
     JwtModule.register({}),
     ScheduleModule.forRoot(),
     ThrottlerModule.forRoot({

@@ -428,6 +428,7 @@ export const ModelName = {
   ShareCategory: 'ShareCategory',
   SharePriceHistory: 'SharePriceHistory',
   ShareOrder: 'ShareOrder',
+  ShareRegisterEntry: 'ShareRegisterEntry',
   Shareholding: 'Shareholding',
   Dividend: 'Dividend',
   Notification: 'Notification',
@@ -461,7 +462,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "otpCode" | "legalDocument" | "consent" | "investor" | "agent" | "agentChange" | "privateNote" | "kycSubmission" | "kycDocument" | "bankAccount" | "paymentMethod" | "plan" | "planVersion" | "investment" | "statusHistory" | "returnSchedule" | "profitReceipt" | "profitAllocation" | "deposit" | "withdrawal" | "ledgerAccount" | "journalEntry" | "ledgerLine" | "businessCapitalMovement" | "commissionRule" | "commission" | "shareCategory" | "sharePriceHistory" | "shareOrder" | "shareholding" | "dividend" | "notification" | "notificationDelivery" | "deviceToken" | "announcement" | "supportTicket" | "ticketMessage" | "enquiry" | "websitePage" | "faq" | "banner" | "complianceDocument" | "setting" | "balanceCheck" | "auditLog" | "idempotencyKey" | "referenceCounter"
+    modelProps: "user" | "session" | "otpCode" | "legalDocument" | "consent" | "investor" | "agent" | "agentChange" | "privateNote" | "kycSubmission" | "kycDocument" | "bankAccount" | "paymentMethod" | "plan" | "planVersion" | "investment" | "statusHistory" | "returnSchedule" | "profitReceipt" | "profitAllocation" | "deposit" | "withdrawal" | "ledgerAccount" | "journalEntry" | "ledgerLine" | "businessCapitalMovement" | "commissionRule" | "commission" | "shareCategory" | "sharePriceHistory" | "shareOrder" | "shareRegisterEntry" | "shareholding" | "dividend" | "notification" | "notificationDelivery" | "deviceToken" | "announcement" | "supportTicket" | "ticketMessage" | "enquiry" | "websitePage" | "faq" | "banner" | "complianceDocument" | "setting" | "balanceCheck" | "auditLog" | "idempotencyKey" | "referenceCounter"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2759,6 +2760,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ShareRegisterEntry: {
+      payload: Prisma.$ShareRegisterEntryPayload<ExtArgs>
+      fields: Prisma.ShareRegisterEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShareRegisterEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShareRegisterEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.ShareRegisterEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShareRegisterEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload>
+        }
+        findMany: {
+          args: Prisma.ShareRegisterEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload>[]
+        }
+        create: {
+          args: Prisma.ShareRegisterEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload>
+        }
+        createMany: {
+          args: Prisma.ShareRegisterEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ShareRegisterEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.ShareRegisterEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload>
+        }
+        update: {
+          args: Prisma.ShareRegisterEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.ShareRegisterEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShareRegisterEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ShareRegisterEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.ShareRegisterEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShareRegisterEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.ShareRegisterEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShareRegisterEntry>
+        }
+        groupBy: {
+          args: Prisma.ShareRegisterEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShareRegisterEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShareRegisterEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShareRegisterEntryCountAggregateOutputType> | number
+        }
+      }
+    }
     Shareholding: {
       payload: Prisma.$ShareholdingPayload<ExtArgs>
       fields: Prisma.ShareholdingFieldRefs
@@ -4608,6 +4683,8 @@ export const ShareCategoryScalarFieldEnum = {
   pricePerShare: 'pricePerShare',
   authorizedQuantity: 'authorizedQuantity',
   issuedQuantity: 'issuedQuantity',
+  minQuantity: 'minQuantity',
+  maxPerInvestor: 'maxPerInvestor',
   active: 'active',
   createdAt: 'createdAt'
 } as const
@@ -4635,11 +4712,30 @@ export const ShareOrderScalarFieldEnum = {
   total: 'total',
   status: 'status',
   reason: 'reason',
+  reviewerId: 'reviewerId',
+  decidedAt: 'decidedAt',
+  acceptedTerms: 'acceptedTerms',
+  acceptedAt: 'acceptedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ShareOrderScalarFieldEnum = (typeof ShareOrderScalarFieldEnum)[keyof typeof ShareOrderScalarFieldEnum]
+
+
+export const ShareRegisterEntryScalarFieldEnum = {
+  id: 'id',
+  certificateNo: 'certificateNo',
+  categoryId: 'categoryId',
+  investorId: 'investorId',
+  type: 'type',
+  quantity: 'quantity',
+  pricePerShare: 'pricePerShare',
+  orderId: 'orderId',
+  createdAt: 'createdAt'
+} as const
+
+export type ShareRegisterEntryScalarFieldEnum = (typeof ShareRegisterEntryScalarFieldEnum)[keyof typeof ShareRegisterEntryScalarFieldEnum]
 
 
 export const ShareholdingScalarFieldEnum = {
@@ -5678,6 +5774,7 @@ export type GlobalOmitConfig = {
   shareCategory?: Prisma.ShareCategoryOmit
   sharePriceHistory?: Prisma.SharePriceHistoryOmit
   shareOrder?: Prisma.ShareOrderOmit
+  shareRegisterEntry?: Prisma.ShareRegisterEntryOmit
   shareholding?: Prisma.ShareholdingOmit
   dividend?: Prisma.DividendOmit
   notification?: Prisma.NotificationOmit

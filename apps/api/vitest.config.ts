@@ -18,6 +18,7 @@ export default defineConfig({
       APP_ENV: 'development',
       DATABASE_URL: DB.url,
       DIRECT_URL: DB.direct,
+      DB_SCHEMA: DB.schema,
       TESTS_ON_ISOLATED_DB: '1',
       JWT_ACCESS_SECRET: 'test-access-secret-test-access-secret-1234',
       FIELD_ENCRYPTION_KEY: '11'.repeat(32),

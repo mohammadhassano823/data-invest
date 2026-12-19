@@ -188,8 +188,8 @@ export class AuthService {
       throw new ForbiddenException({ code: 'ACCOUNT_CLOSED', message: 'This account is closed. Please contact support if this is a mistake.' });
     }
 
-    if (user.role === 'SUPER_ADMIN') {
-      // Super Admin always needs an OTP (section 7.1).
+    // Super Admin always needs an OTP (section 7.1). Only the developer TEST_MODE (impossible in production) skips it.
+    if (user.role === 'SUPER_ADMIN' && !env.testMode) {
       const otp = await this.otp.issue({ purpose: 'LOGIN', email: user.email, userId: user.id });
       return { otpRequired: true, ...otp };
     }

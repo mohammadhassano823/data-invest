@@ -40,9 +40,11 @@ export async function resetDb(prisma: PrismaService) {
   const users = await prisma.user.findMany({ select: { email: true } });
   const real = users.filter((u) => !/@(example\.com|test\.local|datainvest\.local|x\.com)$/i.test(u.email));
   if (real.length > 0) throw new Error(`resetDb refused: the database holds ${real.length} real account(s). Tests will not erase them.`);
+  const schema = process.env.DB_SCHEMA;
+  if (!schema || schema === 'public') throw new Error('resetDb refused: tests must run in their own schema, never in the real one.');
   const rows = await prisma.$queryRaw<{ tablename: string }[]>`
-    SELECT tablename FROM pg_tables WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'`;
-  const list = rows.map((r) => `"${r.tablename}"`).join(', ');
+    SELECT tablename FROM pg_tables WHERE schemaname = ${schema} AND tablename <> '_prisma_migrations'`;
+  const list = rows.map((r) => `"${schema}"."${r.tablename}"`).join(', ');
   await prisma.$executeRawUnsafe(`TRUNCATE ${list} RESTART IDENTITY CASCADE`);
   sentMail.length = 0;
 }

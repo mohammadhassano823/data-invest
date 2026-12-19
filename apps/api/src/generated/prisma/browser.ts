@@ -173,6 +173,11 @@ export type SharePriceHistory = Prisma.SharePriceHistoryModel
  */
 export type ShareOrder = Prisma.ShareOrderModel
 /**
+ * Model ShareRegisterEntry
+ * 
+ */
+export type ShareRegisterEntry = Prisma.ShareRegisterEntryModel
+/**
  * Model Shareholding
  * 
  */

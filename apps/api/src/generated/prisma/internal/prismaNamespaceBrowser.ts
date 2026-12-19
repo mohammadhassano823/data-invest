@@ -82,6 +82,7 @@ export const ModelName = {
   ShareCategory: 'ShareCategory',
   SharePriceHistory: 'SharePriceHistory',
   ShareOrder: 'ShareOrder',
+  ShareRegisterEntry: 'ShareRegisterEntry',
   Shareholding: 'Shareholding',
   Dividend: 'Dividend',
   Notification: 'Notification',
@@ -596,6 +597,8 @@ export const ShareCategoryScalarFieldEnum = {
   pricePerShare: 'pricePerShare',
   authorizedQuantity: 'authorizedQuantity',
   issuedQuantity: 'issuedQuantity',
+  minQuantity: 'minQuantity',
+  maxPerInvestor: 'maxPerInvestor',
   active: 'active',
   createdAt: 'createdAt'
 } as const
@@ -623,11 +626,30 @@ export const ShareOrderScalarFieldEnum = {
   total: 'total',
   status: 'status',
   reason: 'reason',
+  reviewerId: 'reviewerId',
+  decidedAt: 'decidedAt',
+  acceptedTerms: 'acceptedTerms',
+  acceptedAt: 'acceptedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type ShareOrderScalarFieldEnum = (typeof ShareOrderScalarFieldEnum)[keyof typeof ShareOrderScalarFieldEnum]
+
+
+export const ShareRegisterEntryScalarFieldEnum = {
+  id: 'id',
+  certificateNo: 'certificateNo',
+  categoryId: 'categoryId',
+  investorId: 'investorId',
+  type: 'type',
+  quantity: 'quantity',
+  pricePerShare: 'pricePerShare',
+  orderId: 'orderId',
+  createdAt: 'createdAt'
+} as const
+
+export type ShareRegisterEntryScalarFieldEnum = (typeof ShareRegisterEntryScalarFieldEnum)[keyof typeof ShareRegisterEntryScalarFieldEnum]
 
 
 export const ShareholdingScalarFieldEnum = {

@@ -48,6 +48,9 @@ export type ShareOrderMinAggregateOutputType = {
   total: runtime.Decimal | null
   status: $Enums.ShareOrderStatus | null
   reason: string | null
+  reviewerId: string | null
+  decidedAt: Date | null
+  acceptedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +65,9 @@ export type ShareOrderMaxAggregateOutputType = {
   total: runtime.Decimal | null
   status: $Enums.ShareOrderStatus | null
   reason: string | null
+  reviewerId: string | null
+  decidedAt: Date | null
+  acceptedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -76,6 +82,10 @@ export type ShareOrderCountAggregateOutputType = {
   total: number
   status: number
   reason: number
+  reviewerId: number
+  decidedAt: number
+  acceptedTerms: number
+  acceptedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -104,6 +114,9 @@ export type ShareOrderMinAggregateInputType = {
   total?: true
   status?: true
   reason?: true
+  reviewerId?: true
+  decidedAt?: true
+  acceptedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -118,6 +131,9 @@ export type ShareOrderMaxAggregateInputType = {
   total?: true
   status?: true
   reason?: true
+  reviewerId?: true
+  decidedAt?: true
+  acceptedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -132,6 +148,10 @@ export type ShareOrderCountAggregateInputType = {
   total?: true
   status?: true
   reason?: true
+  reviewerId?: true
+  decidedAt?: true
+  acceptedTerms?: true
+  acceptedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -233,6 +253,10 @@ export type ShareOrderGroupByOutputType = {
   total: runtime.Decimal
   status: $Enums.ShareOrderStatus
   reason: string | null
+  reviewerId: string | null
+  decidedAt: Date | null
+  acceptedTerms: runtime.JsonValue | null
+  acceptedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: ShareOrderCountAggregateOutputType | null
@@ -270,10 +294,15 @@ export type ShareOrderWhereInput = {
   total?: Prisma.DecimalFilter<"ShareOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFilter<"ShareOrder"> | $Enums.ShareOrderStatus
   reason?: Prisma.StringNullableFilter<"ShareOrder"> | string | null
+  reviewerId?: Prisma.StringNullableFilter<"ShareOrder"> | string | null
+  decidedAt?: Prisma.DateTimeNullableFilter<"ShareOrder"> | Date | string | null
+  acceptedTerms?: Prisma.JsonNullableFilter<"ShareOrder">
+  acceptedAt?: Prisma.DateTimeNullableFilter<"ShareOrder"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ShareOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShareOrder"> | Date | string
   investor?: Prisma.XOR<Prisma.InvestorScalarRelationFilter, Prisma.InvestorWhereInput>
   category?: Prisma.XOR<Prisma.ShareCategoryScalarRelationFilter, Prisma.ShareCategoryWhereInput>
+  register?: Prisma.ShareRegisterEntryListRelationFilter
 }
 
 export type ShareOrderOrderByWithRelationInput = {
@@ -286,10 +315,15 @@ export type ShareOrderOrderByWithRelationInput = {
   total?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  decidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  acceptedTerms?: Prisma.SortOrderInput | Prisma.SortOrder
+  acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   investor?: Prisma.InvestorOrderByWithRelationInput
   category?: Prisma.ShareCategoryOrderByWithRelationInput
+  register?: Prisma.ShareRegisterEntryOrderByRelationAggregateInput
 }
 
 export type ShareOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -305,10 +339,15 @@ export type ShareOrderWhereUniqueInput = Prisma.AtLeast<{
   total?: Prisma.DecimalFilter<"ShareOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFilter<"ShareOrder"> | $Enums.ShareOrderStatus
   reason?: Prisma.StringNullableFilter<"ShareOrder"> | string | null
+  reviewerId?: Prisma.StringNullableFilter<"ShareOrder"> | string | null
+  decidedAt?: Prisma.DateTimeNullableFilter<"ShareOrder"> | Date | string | null
+  acceptedTerms?: Prisma.JsonNullableFilter<"ShareOrder">
+  acceptedAt?: Prisma.DateTimeNullableFilter<"ShareOrder"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ShareOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShareOrder"> | Date | string
   investor?: Prisma.XOR<Prisma.InvestorScalarRelationFilter, Prisma.InvestorWhereInput>
   category?: Prisma.XOR<Prisma.ShareCategoryScalarRelationFilter, Prisma.ShareCategoryWhereInput>
+  register?: Prisma.ShareRegisterEntryListRelationFilter
 }, "id" | "reference">
 
 export type ShareOrderOrderByWithAggregationInput = {
@@ -321,6 +360,10 @@ export type ShareOrderOrderByWithAggregationInput = {
   total?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  decidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  acceptedTerms?: Prisma.SortOrderInput | Prisma.SortOrder
+  acceptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ShareOrderCountOrderByAggregateInput
@@ -343,6 +386,10 @@ export type ShareOrderScalarWhereWithAggregatesInput = {
   total?: Prisma.DecimalWithAggregatesFilter<"ShareOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusWithAggregatesFilter<"ShareOrder"> | $Enums.ShareOrderStatus
   reason?: Prisma.StringNullableWithAggregatesFilter<"ShareOrder"> | string | null
+  reviewerId?: Prisma.StringNullableWithAggregatesFilter<"ShareOrder"> | string | null
+  decidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShareOrder"> | Date | string | null
+  acceptedTerms?: Prisma.JsonNullableWithAggregatesFilter<"ShareOrder">
+  acceptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ShareOrder"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ShareOrder"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ShareOrder"> | Date | string
 }
@@ -355,10 +402,15 @@ export type ShareOrderCreateInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ShareOrderStatus
   reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   investor: Prisma.InvestorCreateNestedOneWithoutShareOrdersInput
   category: Prisma.ShareCategoryCreateNestedOneWithoutOrdersInput
+  register?: Prisma.ShareRegisterEntryCreateNestedManyWithoutOrderInput
 }
 
 export type ShareOrderUncheckedCreateInput = {
@@ -371,8 +423,13 @@ export type ShareOrderUncheckedCreateInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ShareOrderStatus
   reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  register?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type ShareOrderUpdateInput = {
@@ -383,10 +440,15 @@ export type ShareOrderUpdateInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   investor?: Prisma.InvestorUpdateOneRequiredWithoutShareOrdersNestedInput
   category?: Prisma.ShareCategoryUpdateOneRequiredWithoutOrdersNestedInput
+  register?: Prisma.ShareRegisterEntryUpdateManyWithoutOrderNestedInput
 }
 
 export type ShareOrderUncheckedUpdateInput = {
@@ -399,8 +461,13 @@ export type ShareOrderUncheckedUpdateInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  register?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type ShareOrderCreateManyInput = {
@@ -413,6 +480,10 @@ export type ShareOrderCreateManyInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ShareOrderStatus
   reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -425,6 +496,10 @@ export type ShareOrderUpdateManyMutationInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -439,6 +514,10 @@ export type ShareOrderUncheckedUpdateManyInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -463,6 +542,10 @@ export type ShareOrderCountOrderByAggregateInput = {
   total?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  reviewerId?: Prisma.SortOrder
+  decidedAt?: Prisma.SortOrder
+  acceptedTerms?: Prisma.SortOrder
+  acceptedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -483,6 +566,9 @@ export type ShareOrderMaxOrderByAggregateInput = {
   total?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  reviewerId?: Prisma.SortOrder
+  decidedAt?: Prisma.SortOrder
+  acceptedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -497,6 +583,9 @@ export type ShareOrderMinOrderByAggregateInput = {
   total?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reason?: Prisma.SortOrder
+  reviewerId?: Prisma.SortOrder
+  decidedAt?: Prisma.SortOrder
+  acceptedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -505,6 +594,11 @@ export type ShareOrderSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   price?: Prisma.SortOrder
   total?: Prisma.SortOrder
+}
+
+export type ShareOrderNullableScalarRelationFilter = {
+  is?: Prisma.ShareOrderWhereInput | null
+  isNot?: Prisma.ShareOrderWhereInput | null
 }
 
 export type ShareOrderCreateNestedManyWithoutInvestorInput = {
@@ -595,6 +689,22 @@ export type EnumShareOrderStatusFieldUpdateOperationsInput = {
   set?: $Enums.ShareOrderStatus
 }
 
+export type ShareOrderCreateNestedOneWithoutRegisterInput = {
+  create?: Prisma.XOR<Prisma.ShareOrderCreateWithoutRegisterInput, Prisma.ShareOrderUncheckedCreateWithoutRegisterInput>
+  connectOrCreate?: Prisma.ShareOrderCreateOrConnectWithoutRegisterInput
+  connect?: Prisma.ShareOrderWhereUniqueInput
+}
+
+export type ShareOrderUpdateOneWithoutRegisterNestedInput = {
+  create?: Prisma.XOR<Prisma.ShareOrderCreateWithoutRegisterInput, Prisma.ShareOrderUncheckedCreateWithoutRegisterInput>
+  connectOrCreate?: Prisma.ShareOrderCreateOrConnectWithoutRegisterInput
+  upsert?: Prisma.ShareOrderUpsertWithoutRegisterInput
+  disconnect?: Prisma.ShareOrderWhereInput | boolean
+  delete?: Prisma.ShareOrderWhereInput | boolean
+  connect?: Prisma.ShareOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShareOrderUpdateToOneWithWhereWithoutRegisterInput, Prisma.ShareOrderUpdateWithoutRegisterInput>, Prisma.ShareOrderUncheckedUpdateWithoutRegisterInput>
+}
+
 export type ShareOrderCreateWithoutInvestorInput = {
   id?: string
   reference: string
@@ -603,9 +713,14 @@ export type ShareOrderCreateWithoutInvestorInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ShareOrderStatus
   reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.ShareCategoryCreateNestedOneWithoutOrdersInput
+  register?: Prisma.ShareRegisterEntryCreateNestedManyWithoutOrderInput
 }
 
 export type ShareOrderUncheckedCreateWithoutInvestorInput = {
@@ -617,8 +732,13 @@ export type ShareOrderUncheckedCreateWithoutInvestorInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ShareOrderStatus
   reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  register?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type ShareOrderCreateOrConnectWithoutInvestorInput = {
@@ -660,6 +780,10 @@ export type ShareOrderScalarWhereInput = {
   total?: Prisma.DecimalFilter<"ShareOrder"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFilter<"ShareOrder"> | $Enums.ShareOrderStatus
   reason?: Prisma.StringNullableFilter<"ShareOrder"> | string | null
+  reviewerId?: Prisma.StringNullableFilter<"ShareOrder"> | string | null
+  decidedAt?: Prisma.DateTimeNullableFilter<"ShareOrder"> | Date | string | null
+  acceptedTerms?: Prisma.JsonNullableFilter<"ShareOrder">
+  acceptedAt?: Prisma.DateTimeNullableFilter<"ShareOrder"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ShareOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ShareOrder"> | Date | string
 }
@@ -672,9 +796,14 @@ export type ShareOrderCreateWithoutCategoryInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ShareOrderStatus
   reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   investor: Prisma.InvestorCreateNestedOneWithoutShareOrdersInput
+  register?: Prisma.ShareRegisterEntryCreateNestedManyWithoutOrderInput
 }
 
 export type ShareOrderUncheckedCreateWithoutCategoryInput = {
@@ -686,8 +815,13 @@ export type ShareOrderUncheckedCreateWithoutCategoryInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ShareOrderStatus
   reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  register?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type ShareOrderCreateOrConnectWithoutCategoryInput = {
@@ -716,6 +850,94 @@ export type ShareOrderUpdateManyWithWhereWithoutCategoryInput = {
   data: Prisma.XOR<Prisma.ShareOrderUpdateManyMutationInput, Prisma.ShareOrderUncheckedUpdateManyWithoutCategoryInput>
 }
 
+export type ShareOrderCreateWithoutRegisterInput = {
+  id?: string
+  reference: string
+  quantity: number
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.ShareOrderStatus
+  reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  investor: Prisma.InvestorCreateNestedOneWithoutShareOrdersInput
+  category: Prisma.ShareCategoryCreateNestedOneWithoutOrdersInput
+}
+
+export type ShareOrderUncheckedCreateWithoutRegisterInput = {
+  id?: string
+  reference: string
+  investorId: string
+  categoryId: string
+  quantity: number
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.ShareOrderStatus
+  reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ShareOrderCreateOrConnectWithoutRegisterInput = {
+  where: Prisma.ShareOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShareOrderCreateWithoutRegisterInput, Prisma.ShareOrderUncheckedCreateWithoutRegisterInput>
+}
+
+export type ShareOrderUpsertWithoutRegisterInput = {
+  update: Prisma.XOR<Prisma.ShareOrderUpdateWithoutRegisterInput, Prisma.ShareOrderUncheckedUpdateWithoutRegisterInput>
+  create: Prisma.XOR<Prisma.ShareOrderCreateWithoutRegisterInput, Prisma.ShareOrderUncheckedCreateWithoutRegisterInput>
+  where?: Prisma.ShareOrderWhereInput
+}
+
+export type ShareOrderUpdateToOneWithWhereWithoutRegisterInput = {
+  where?: Prisma.ShareOrderWhereInput
+  data: Prisma.XOR<Prisma.ShareOrderUpdateWithoutRegisterInput, Prisma.ShareOrderUncheckedUpdateWithoutRegisterInput>
+}
+
+export type ShareOrderUpdateWithoutRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  investor?: Prisma.InvestorUpdateOneRequiredWithoutShareOrdersNestedInput
+  category?: Prisma.ShareCategoryUpdateOneRequiredWithoutOrdersNestedInput
+}
+
+export type ShareOrderUncheckedUpdateWithoutRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  investorId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type ShareOrderCreateManyInvestorInput = {
   id?: string
   reference: string
@@ -725,6 +947,10 @@ export type ShareOrderCreateManyInvestorInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ShareOrderStatus
   reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -737,9 +963,14 @@ export type ShareOrderUpdateWithoutInvestorInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.ShareCategoryUpdateOneRequiredWithoutOrdersNestedInput
+  register?: Prisma.ShareRegisterEntryUpdateManyWithoutOrderNestedInput
 }
 
 export type ShareOrderUncheckedUpdateWithoutInvestorInput = {
@@ -751,8 +982,13 @@ export type ShareOrderUncheckedUpdateWithoutInvestorInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  register?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type ShareOrderUncheckedUpdateManyWithoutInvestorInput = {
@@ -764,6 +1000,10 @@ export type ShareOrderUncheckedUpdateManyWithoutInvestorInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -777,6 +1017,10 @@ export type ShareOrderCreateManyCategoryInput = {
   total: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.ShareOrderStatus
   reason?: string | null
+  reviewerId?: string | null
+  decidedAt?: Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -789,9 +1033,14 @@ export type ShareOrderUpdateWithoutCategoryInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   investor?: Prisma.InvestorUpdateOneRequiredWithoutShareOrdersNestedInput
+  register?: Prisma.ShareRegisterEntryUpdateManyWithoutOrderNestedInput
 }
 
 export type ShareOrderUncheckedUpdateWithoutCategoryInput = {
@@ -803,8 +1052,13 @@ export type ShareOrderUncheckedUpdateWithoutCategoryInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  register?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type ShareOrderUncheckedUpdateManyWithoutCategoryInput = {
@@ -816,10 +1070,43 @@ export type ShareOrderUncheckedUpdateManyWithoutCategoryInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumShareOrderStatusFieldUpdateOperationsInput | $Enums.ShareOrderStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  acceptedTerms?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  acceptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type ShareOrderCountOutputType
+ */
+
+export type ShareOrderCountOutputType = {
+  register: number
+}
+
+export type ShareOrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  register?: boolean | ShareOrderCountOutputTypeCountRegisterArgs
+}
+
+/**
+ * ShareOrderCountOutputType without action
+ */
+export type ShareOrderCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShareOrderCountOutputType
+   */
+  select?: Prisma.ShareOrderCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ShareOrderCountOutputType without action
+ */
+export type ShareOrderCountOutputTypeCountRegisterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShareRegisterEntryWhereInput
+}
 
 
 export type ShareOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -832,10 +1119,16 @@ export type ShareOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   total?: boolean
   status?: boolean
   reason?: boolean
+  reviewerId?: boolean
+  decidedAt?: boolean
+  acceptedTerms?: boolean
+  acceptedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   investor?: boolean | Prisma.InvestorDefaultArgs<ExtArgs>
   category?: boolean | Prisma.ShareCategoryDefaultArgs<ExtArgs>
+  register?: boolean | Prisma.ShareOrder$registerArgs<ExtArgs>
+  _count?: boolean | Prisma.ShareOrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["shareOrder"]>
 
 export type ShareOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -848,6 +1141,10 @@ export type ShareOrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   total?: boolean
   status?: boolean
   reason?: boolean
+  reviewerId?: boolean
+  decidedAt?: boolean
+  acceptedTerms?: boolean
+  acceptedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   investor?: boolean | Prisma.InvestorDefaultArgs<ExtArgs>
@@ -864,6 +1161,10 @@ export type ShareOrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   total?: boolean
   status?: boolean
   reason?: boolean
+  reviewerId?: boolean
+  decidedAt?: boolean
+  acceptedTerms?: boolean
+  acceptedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   investor?: boolean | Prisma.InvestorDefaultArgs<ExtArgs>
@@ -880,14 +1181,20 @@ export type ShareOrderSelectScalar = {
   total?: boolean
   status?: boolean
   reason?: boolean
+  reviewerId?: boolean
+  decidedAt?: boolean
+  acceptedTerms?: boolean
+  acceptedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ShareOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reference" | "investorId" | "categoryId" | "quantity" | "price" | "total" | "status" | "reason" | "createdAt" | "updatedAt", ExtArgs["result"]["shareOrder"]>
+export type ShareOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reference" | "investorId" | "categoryId" | "quantity" | "price" | "total" | "status" | "reason" | "reviewerId" | "decidedAt" | "acceptedTerms" | "acceptedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["shareOrder"]>
 export type ShareOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   investor?: boolean | Prisma.InvestorDefaultArgs<ExtArgs>
   category?: boolean | Prisma.ShareCategoryDefaultArgs<ExtArgs>
+  register?: boolean | Prisma.ShareOrder$registerArgs<ExtArgs>
+  _count?: boolean | Prisma.ShareOrderCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ShareOrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   investor?: boolean | Prisma.InvestorDefaultArgs<ExtArgs>
@@ -903,6 +1210,7 @@ export type $ShareOrderPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     investor: Prisma.$InvestorPayload<ExtArgs>
     category: Prisma.$ShareCategoryPayload<ExtArgs>
+    register: Prisma.$ShareRegisterEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -914,6 +1222,10 @@ export type $ShareOrderPayload<ExtArgs extends runtime.Types.Extensions.Internal
     total: runtime.Decimal
     status: $Enums.ShareOrderStatus
     reason: string | null
+    reviewerId: string | null
+    decidedAt: Date | null
+    acceptedTerms: runtime.JsonValue | null
+    acceptedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["shareOrder"]>
@@ -1312,6 +1624,7 @@ export interface Prisma__ShareOrderClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   investor<T extends Prisma.InvestorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InvestorDefaultArgs<ExtArgs>>): Prisma.Prisma__InvestorClient<runtime.Types.Result.GetResult<Prisma.$InvestorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   category<T extends Prisma.ShareCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShareCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__ShareCategoryClient<runtime.Types.Result.GetResult<Prisma.$ShareCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  register<T extends Prisma.ShareOrder$registerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShareOrder$registerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShareRegisterEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1350,6 +1663,10 @@ export interface ShareOrderFieldRefs {
   readonly total: Prisma.FieldRef<"ShareOrder", 'Decimal'>
   readonly status: Prisma.FieldRef<"ShareOrder", 'ShareOrderStatus'>
   readonly reason: Prisma.FieldRef<"ShareOrder", 'String'>
+  readonly reviewerId: Prisma.FieldRef<"ShareOrder", 'String'>
+  readonly decidedAt: Prisma.FieldRef<"ShareOrder", 'DateTime'>
+  readonly acceptedTerms: Prisma.FieldRef<"ShareOrder", 'Json'>
+  readonly acceptedAt: Prisma.FieldRef<"ShareOrder", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ShareOrder", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ShareOrder", 'DateTime'>
 }
@@ -1750,6 +2067,30 @@ export type ShareOrderDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many ShareOrders to delete.
    */
   limit?: number
+}
+
+/**
+ * ShareOrder.register
+ */
+export type ShareOrder$registerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShareRegisterEntry
+   */
+  select?: Prisma.ShareRegisterEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShareRegisterEntry
+   */
+  omit?: Prisma.ShareRegisterEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShareRegisterEntryInclude<ExtArgs> | null
+  where?: Prisma.ShareRegisterEntryWhereInput
+  orderBy?: Prisma.ShareRegisterEntryOrderByWithRelationInput | Prisma.ShareRegisterEntryOrderByWithRelationInput[]
+  cursor?: Prisma.ShareRegisterEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShareRegisterEntryScalarFieldEnum | Prisma.ShareRegisterEntryScalarFieldEnum[]
 }
 
 /**

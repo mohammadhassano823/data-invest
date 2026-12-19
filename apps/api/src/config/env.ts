@@ -16,6 +16,8 @@ export const env = {
   testMode: process.env.TEST_MODE === '1' && appEnv !== 'production',
   port: Number(process.env.PORT ?? 4000),
   databaseUrl: required('DATABASE_URL'),
+  /** Only the automatic tests set this: they run in their own schema so real data is never touched. */
+  dbSchema: process.env.DB_SCHEMA || undefined,
   redisUrl: process.env.REDIS_URL ?? 'redis://localhost:6379',
   jwtAccessSecret: required('JWT_ACCESS_SECRET'),
   fieldEncryptionKey: required('FIELD_ENCRYPTION_KEY'),

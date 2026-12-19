@@ -255,6 +255,7 @@ export type InvestorWhereInput = {
   withdrawals?: Prisma.WithdrawalListRelationFilter
   shareOrders?: Prisma.ShareOrderListRelationFilter
   shareholdings?: Prisma.ShareholdingListRelationFilter
+  shareRegister?: Prisma.ShareRegisterEntryListRelationFilter
   notes?: Prisma.PrivateNoteListRelationFilter
   agentChanges?: Prisma.AgentChangeListRelationFilter
 }
@@ -282,6 +283,7 @@ export type InvestorOrderByWithRelationInput = {
   withdrawals?: Prisma.WithdrawalOrderByRelationAggregateInput
   shareOrders?: Prisma.ShareOrderOrderByRelationAggregateInput
   shareholdings?: Prisma.ShareholdingOrderByRelationAggregateInput
+  shareRegister?: Prisma.ShareRegisterEntryOrderByRelationAggregateInput
   notes?: Prisma.PrivateNoteOrderByRelationAggregateInput
   agentChanges?: Prisma.AgentChangeOrderByRelationAggregateInput
 }
@@ -312,6 +314,7 @@ export type InvestorWhereUniqueInput = Prisma.AtLeast<{
   withdrawals?: Prisma.WithdrawalListRelationFilter
   shareOrders?: Prisma.ShareOrderListRelationFilter
   shareholdings?: Prisma.ShareholdingListRelationFilter
+  shareRegister?: Prisma.ShareRegisterEntryListRelationFilter
   notes?: Prisma.PrivateNoteListRelationFilter
   agentChanges?: Prisma.AgentChangeListRelationFilter
 }, "id" | "userId">
@@ -375,6 +378,7 @@ export type InvestorCreateInput = {
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
@@ -400,6 +404,7 @@ export type InvestorUncheckedCreateInput = {
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
@@ -425,6 +430,7 @@ export type InvestorUpdateInput = {
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
@@ -450,6 +456,7 @@ export type InvestorUncheckedUpdateInput = {
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
 }
@@ -760,6 +767,20 @@ export type InvestorUpdateOneRequiredWithoutShareOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InvestorUpdateToOneWithWhereWithoutShareOrdersInput, Prisma.InvestorUpdateWithoutShareOrdersInput>, Prisma.InvestorUncheckedUpdateWithoutShareOrdersInput>
 }
 
+export type InvestorCreateNestedOneWithoutShareRegisterInput = {
+  create?: Prisma.XOR<Prisma.InvestorCreateWithoutShareRegisterInput, Prisma.InvestorUncheckedCreateWithoutShareRegisterInput>
+  connectOrCreate?: Prisma.InvestorCreateOrConnectWithoutShareRegisterInput
+  connect?: Prisma.InvestorWhereUniqueInput
+}
+
+export type InvestorUpdateOneRequiredWithoutShareRegisterNestedInput = {
+  create?: Prisma.XOR<Prisma.InvestorCreateWithoutShareRegisterInput, Prisma.InvestorUncheckedCreateWithoutShareRegisterInput>
+  connectOrCreate?: Prisma.InvestorCreateOrConnectWithoutShareRegisterInput
+  upsert?: Prisma.InvestorUpsertWithoutShareRegisterInput
+  connect?: Prisma.InvestorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InvestorUpdateToOneWithWhereWithoutShareRegisterInput, Prisma.InvestorUpdateWithoutShareRegisterInput>, Prisma.InvestorUncheckedUpdateWithoutShareRegisterInput>
+}
+
 export type InvestorCreateNestedOneWithoutShareholdingsInput = {
   create?: Prisma.XOR<Prisma.InvestorCreateWithoutShareholdingsInput, Prisma.InvestorUncheckedCreateWithoutShareholdingsInput>
   connectOrCreate?: Prisma.InvestorCreateOrConnectWithoutShareholdingsInput
@@ -794,6 +815,7 @@ export type InvestorCreateWithoutUserInput = {
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
@@ -818,6 +840,7 @@ export type InvestorUncheckedCreateWithoutUserInput = {
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
@@ -858,6 +881,7 @@ export type InvestorUpdateWithoutUserInput = {
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
@@ -882,6 +906,7 @@ export type InvestorUncheckedUpdateWithoutUserInput = {
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
 }
@@ -906,6 +931,7 @@ export type InvestorCreateWithoutAgentInput = {
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
@@ -930,6 +956,7 @@ export type InvestorUncheckedCreateWithoutAgentInput = {
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
@@ -1000,6 +1027,7 @@ export type InvestorCreateWithoutAgentChangesInput = {
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
 }
 
@@ -1024,6 +1052,7 @@ export type InvestorUncheckedCreateWithoutAgentChangesInput = {
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
 }
 
@@ -1064,6 +1093,7 @@ export type InvestorUpdateWithoutAgentChangesInput = {
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
 }
 
@@ -1088,6 +1118,7 @@ export type InvestorUncheckedUpdateWithoutAgentChangesInput = {
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
 }
 
@@ -1112,6 +1143,7 @@ export type InvestorCreateWithoutNotesInput = {
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
 
@@ -1136,6 +1168,7 @@ export type InvestorUncheckedCreateWithoutNotesInput = {
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
 
@@ -1176,6 +1209,7 @@ export type InvestorUpdateWithoutNotesInput = {
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
 
@@ -1200,6 +1234,7 @@ export type InvestorUncheckedUpdateWithoutNotesInput = {
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
 }
 
@@ -1223,6 +1258,7 @@ export type InvestorCreateWithoutKycSubmissionsInput = {
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
@@ -1247,6 +1283,7 @@ export type InvestorUncheckedCreateWithoutKycSubmissionsInput = {
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
@@ -1287,6 +1324,7 @@ export type InvestorUpdateWithoutKycSubmissionsInput = {
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
@@ -1311,6 +1349,7 @@ export type InvestorUncheckedUpdateWithoutKycSubmissionsInput = {
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
 }
@@ -1335,6 +1374,7 @@ export type InvestorCreateWithoutBankAccountsInput = {
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
@@ -1359,6 +1399,7 @@ export type InvestorUncheckedCreateWithoutBankAccountsInput = {
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
@@ -1399,6 +1440,7 @@ export type InvestorUpdateWithoutBankAccountsInput = {
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
@@ -1423,6 +1465,7 @@ export type InvestorUncheckedUpdateWithoutBankAccountsInput = {
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
 }
@@ -1447,6 +1490,7 @@ export type InvestorCreateWithoutInvestmentsInput = {
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
@@ -1471,6 +1515,7 @@ export type InvestorUncheckedCreateWithoutInvestmentsInput = {
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
@@ -1511,6 +1556,7 @@ export type InvestorUpdateWithoutInvestmentsInput = {
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
@@ -1535,6 +1581,7 @@ export type InvestorUncheckedUpdateWithoutInvestmentsInput = {
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
 }
@@ -1559,6 +1606,7 @@ export type InvestorCreateWithoutDepositsInput = {
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
@@ -1583,6 +1631,7 @@ export type InvestorUncheckedCreateWithoutDepositsInput = {
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
@@ -1623,6 +1672,7 @@ export type InvestorUpdateWithoutDepositsInput = {
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
@@ -1647,6 +1697,7 @@ export type InvestorUncheckedUpdateWithoutDepositsInput = {
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
 }
@@ -1671,6 +1722,7 @@ export type InvestorCreateWithoutWithdrawalsInput = {
   deposits?: Prisma.DepositCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
@@ -1695,6 +1747,7 @@ export type InvestorUncheckedCreateWithoutWithdrawalsInput = {
   deposits?: Prisma.DepositUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
@@ -1735,6 +1788,7 @@ export type InvestorUpdateWithoutWithdrawalsInput = {
   deposits?: Prisma.DepositUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
@@ -1759,6 +1813,7 @@ export type InvestorUncheckedUpdateWithoutWithdrawalsInput = {
   deposits?: Prisma.DepositUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
 }
@@ -1783,6 +1838,7 @@ export type InvestorCreateWithoutShareOrdersInput = {
   deposits?: Prisma.DepositCreateNestedManyWithoutInvestorInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
@@ -1807,6 +1863,7 @@ export type InvestorUncheckedCreateWithoutShareOrdersInput = {
   deposits?: Prisma.DepositUncheckedCreateNestedManyWithoutInvestorInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
@@ -1847,6 +1904,7 @@ export type InvestorUpdateWithoutShareOrdersInput = {
   deposits?: Prisma.DepositUpdateManyWithoutInvestorNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
@@ -1870,6 +1928,123 @@ export type InvestorUncheckedUpdateWithoutShareOrdersInput = {
   investments?: Prisma.InvestmentUncheckedUpdateManyWithoutInvestorNestedInput
   deposits?: Prisma.DepositUncheckedUpdateManyWithoutInvestorNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
+  shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
+  notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
+  agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
+}
+
+export type InvestorCreateWithoutShareRegisterInput = {
+  id?: string
+  fullName: string
+  dateOfBirth?: Date | string | null
+  country: string
+  address?: string | null
+  kycStatus?: $Enums.KycStatus
+  referredByCode?: string | null
+  notifyEmail?: boolean
+  notifyPush?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutInvestorInput
+  agent?: Prisma.AgentCreateNestedOneWithoutInvestorsInput
+  kycSubmissions?: Prisma.KycSubmissionCreateNestedManyWithoutInvestorInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutInvestorInput
+  investments?: Prisma.InvestmentCreateNestedManyWithoutInvestorInput
+  deposits?: Prisma.DepositCreateNestedManyWithoutInvestorInput
+  withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
+  shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
+  shareholdings?: Prisma.ShareholdingCreateNestedManyWithoutInvestorInput
+  notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
+  agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
+}
+
+export type InvestorUncheckedCreateWithoutShareRegisterInput = {
+  id?: string
+  userId: string
+  fullName: string
+  dateOfBirth?: Date | string | null
+  country: string
+  address?: string | null
+  kycStatus?: $Enums.KycStatus
+  agentId?: string | null
+  referredByCode?: string | null
+  notifyEmail?: boolean
+  notifyPush?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  kycSubmissions?: Prisma.KycSubmissionUncheckedCreateNestedManyWithoutInvestorInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutInvestorInput
+  investments?: Prisma.InvestmentUncheckedCreateNestedManyWithoutInvestorInput
+  deposits?: Prisma.DepositUncheckedCreateNestedManyWithoutInvestorInput
+  withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
+  shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
+  shareholdings?: Prisma.ShareholdingUncheckedCreateNestedManyWithoutInvestorInput
+  notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
+  agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
+}
+
+export type InvestorCreateOrConnectWithoutShareRegisterInput = {
+  where: Prisma.InvestorWhereUniqueInput
+  create: Prisma.XOR<Prisma.InvestorCreateWithoutShareRegisterInput, Prisma.InvestorUncheckedCreateWithoutShareRegisterInput>
+}
+
+export type InvestorUpsertWithoutShareRegisterInput = {
+  update: Prisma.XOR<Prisma.InvestorUpdateWithoutShareRegisterInput, Prisma.InvestorUncheckedUpdateWithoutShareRegisterInput>
+  create: Prisma.XOR<Prisma.InvestorCreateWithoutShareRegisterInput, Prisma.InvestorUncheckedCreateWithoutShareRegisterInput>
+  where?: Prisma.InvestorWhereInput
+}
+
+export type InvestorUpdateToOneWithWhereWithoutShareRegisterInput = {
+  where?: Prisma.InvestorWhereInput
+  data: Prisma.XOR<Prisma.InvestorUpdateWithoutShareRegisterInput, Prisma.InvestorUncheckedUpdateWithoutShareRegisterInput>
+}
+
+export type InvestorUpdateWithoutShareRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kycStatus?: Prisma.EnumKycStatusFieldUpdateOperationsInput | $Enums.KycStatus
+  referredByCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyPush?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutInvestorNestedInput
+  agent?: Prisma.AgentUpdateOneWithoutInvestorsNestedInput
+  kycSubmissions?: Prisma.KycSubmissionUpdateManyWithoutInvestorNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutInvestorNestedInput
+  investments?: Prisma.InvestmentUpdateManyWithoutInvestorNestedInput
+  deposits?: Prisma.DepositUpdateManyWithoutInvestorNestedInput
+  withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
+  shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
+  shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
+  agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
+}
+
+export type InvestorUncheckedUpdateWithoutShareRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kycStatus?: Prisma.EnumKycStatusFieldUpdateOperationsInput | $Enums.KycStatus
+  agentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referredByCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notifyEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notifyPush?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  kycSubmissions?: Prisma.KycSubmissionUncheckedUpdateManyWithoutInvestorNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutInvestorNestedInput
+  investments?: Prisma.InvestmentUncheckedUpdateManyWithoutInvestorNestedInput
+  deposits?: Prisma.DepositUncheckedUpdateManyWithoutInvestorNestedInput
+  withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
+  shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
@@ -1895,6 +2070,7 @@ export type InvestorCreateWithoutShareholdingsInput = {
   deposits?: Prisma.DepositCreateNestedManyWithoutInvestorInput
   withdrawals?: Prisma.WithdrawalCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeCreateNestedManyWithoutInvestorInput
 }
@@ -1919,6 +2095,7 @@ export type InvestorUncheckedCreateWithoutShareholdingsInput = {
   deposits?: Prisma.DepositUncheckedCreateNestedManyWithoutInvestorInput
   withdrawals?: Prisma.WithdrawalUncheckedCreateNestedManyWithoutInvestorInput
   shareOrders?: Prisma.ShareOrderUncheckedCreateNestedManyWithoutInvestorInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedCreateNestedManyWithoutInvestorInput
   notes?: Prisma.PrivateNoteUncheckedCreateNestedManyWithoutInvestorInput
   agentChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutInvestorInput
 }
@@ -1959,6 +2136,7 @@ export type InvestorUpdateWithoutShareholdingsInput = {
   deposits?: Prisma.DepositUpdateManyWithoutInvestorNestedInput
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
@@ -1983,6 +2161,7 @@ export type InvestorUncheckedUpdateWithoutShareholdingsInput = {
   deposits?: Prisma.DepositUncheckedUpdateManyWithoutInvestorNestedInput
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
 }
@@ -2022,6 +2201,7 @@ export type InvestorUpdateWithoutAgentInput = {
   withdrawals?: Prisma.WithdrawalUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUpdateManyWithoutInvestorNestedInput
 }
@@ -2046,6 +2226,7 @@ export type InvestorUncheckedUpdateWithoutAgentInput = {
   withdrawals?: Prisma.WithdrawalUncheckedUpdateManyWithoutInvestorNestedInput
   shareOrders?: Prisma.ShareOrderUncheckedUpdateManyWithoutInvestorNestedInput
   shareholdings?: Prisma.ShareholdingUncheckedUpdateManyWithoutInvestorNestedInput
+  shareRegister?: Prisma.ShareRegisterEntryUncheckedUpdateManyWithoutInvestorNestedInput
   notes?: Prisma.PrivateNoteUncheckedUpdateManyWithoutInvestorNestedInput
   agentChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutInvestorNestedInput
 }
@@ -2078,6 +2259,7 @@ export type InvestorCountOutputType = {
   withdrawals: number
   shareOrders: number
   shareholdings: number
+  shareRegister: number
   notes: number
   agentChanges: number
 }
@@ -2090,6 +2272,7 @@ export type InvestorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   withdrawals?: boolean | InvestorCountOutputTypeCountWithdrawalsArgs
   shareOrders?: boolean | InvestorCountOutputTypeCountShareOrdersArgs
   shareholdings?: boolean | InvestorCountOutputTypeCountShareholdingsArgs
+  shareRegister?: boolean | InvestorCountOutputTypeCountShareRegisterArgs
   notes?: boolean | InvestorCountOutputTypeCountNotesArgs
   agentChanges?: boolean | InvestorCountOutputTypeCountAgentChangesArgs
 }
@@ -2156,6 +2339,13 @@ export type InvestorCountOutputTypeCountShareholdingsArgs<ExtArgs extends runtim
 /**
  * InvestorCountOutputType without action
  */
+export type InvestorCountOutputTypeCountShareRegisterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ShareRegisterEntryWhereInput
+}
+
+/**
+ * InvestorCountOutputType without action
+ */
 export type InvestorCountOutputTypeCountNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PrivateNoteWhereInput
 }
@@ -2191,6 +2381,7 @@ export type InvestorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   withdrawals?: boolean | Prisma.Investor$withdrawalsArgs<ExtArgs>
   shareOrders?: boolean | Prisma.Investor$shareOrdersArgs<ExtArgs>
   shareholdings?: boolean | Prisma.Investor$shareholdingsArgs<ExtArgs>
+  shareRegister?: boolean | Prisma.Investor$shareRegisterArgs<ExtArgs>
   notes?: boolean | Prisma.Investor$notesArgs<ExtArgs>
   agentChanges?: boolean | Prisma.Investor$agentChangesArgs<ExtArgs>
   _count?: boolean | Prisma.InvestorCountOutputTypeDefaultArgs<ExtArgs>
@@ -2259,6 +2450,7 @@ export type InvestorInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   withdrawals?: boolean | Prisma.Investor$withdrawalsArgs<ExtArgs>
   shareOrders?: boolean | Prisma.Investor$shareOrdersArgs<ExtArgs>
   shareholdings?: boolean | Prisma.Investor$shareholdingsArgs<ExtArgs>
+  shareRegister?: boolean | Prisma.Investor$shareRegisterArgs<ExtArgs>
   notes?: boolean | Prisma.Investor$notesArgs<ExtArgs>
   agentChanges?: boolean | Prisma.Investor$agentChangesArgs<ExtArgs>
   _count?: boolean | Prisma.InvestorCountOutputTypeDefaultArgs<ExtArgs>
@@ -2284,6 +2476,7 @@ export type $InvestorPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     withdrawals: Prisma.$WithdrawalPayload<ExtArgs>[]
     shareOrders: Prisma.$ShareOrderPayload<ExtArgs>[]
     shareholdings: Prisma.$ShareholdingPayload<ExtArgs>[]
+    shareRegister: Prisma.$ShareRegisterEntryPayload<ExtArgs>[]
     notes: Prisma.$PrivateNotePayload<ExtArgs>[]
     agentChanges: Prisma.$AgentChangePayload<ExtArgs>[]
   }
@@ -2704,6 +2897,7 @@ export interface Prisma__InvestorClient<T, Null = never, ExtArgs extends runtime
   withdrawals<T extends Prisma.Investor$withdrawalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Investor$withdrawalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WithdrawalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shareOrders<T extends Prisma.Investor$shareOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Investor$shareOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShareOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   shareholdings<T extends Prisma.Investor$shareholdingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Investor$shareholdingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShareholdingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shareRegister<T extends Prisma.Investor$shareRegisterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Investor$shareRegisterArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShareRegisterEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notes<T extends Prisma.Investor$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Investor$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrivateNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   agentChanges<T extends Prisma.Investor$agentChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Investor$agentChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgentChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -3333,6 +3527,30 @@ export type Investor$shareholdingsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.ShareholdingScalarFieldEnum | Prisma.ShareholdingScalarFieldEnum[]
+}
+
+/**
+ * Investor.shareRegister
+ */
+export type Investor$shareRegisterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShareRegisterEntry
+   */
+  select?: Prisma.ShareRegisterEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShareRegisterEntry
+   */
+  omit?: Prisma.ShareRegisterEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShareRegisterEntryInclude<ExtArgs> | null
+  where?: Prisma.ShareRegisterEntryWhereInput
+  orderBy?: Prisma.ShareRegisterEntryOrderByWithRelationInput | Prisma.ShareRegisterEntryOrderByWithRelationInput[]
+  cursor?: Prisma.ShareRegisterEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ShareRegisterEntryScalarFieldEnum | Prisma.ShareRegisterEntryScalarFieldEnum[]
 }
 
 /**

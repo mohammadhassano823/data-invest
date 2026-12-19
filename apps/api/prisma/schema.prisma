@@ -394,6 +394,7 @@ model Investor {
   withdrawals    Withdrawal[]
   shareOrders    ShareOrder[]
   shareholdings  Shareholding[]
+  shareRegister  ShareRegisterEntry[]
   notes          PrivateNote[]
   agentChanges   AgentChange[]
 
@@ -840,11 +841,14 @@ model ShareCategory {
   pricePerShare      Decimal  @db.Decimal(18, 2)
   authorizedQuantity Int
   issuedQuantity     Int      @default(0)
+  minQuantity        Int      @default(1)
+  maxPerInvestor     Int?
   active             Boolean  @default(false)
   createdAt          DateTime @default(now())
 
   orders             ShareOrder[]
   holdings           Shareholding[]
+  register           ShareRegisterEntry[]
   dividends          Dividend[]
   priceHistory       SharePriceHistory[]
 }
@@ -869,8 +873,36 @@ model ShareOrder {
   total      Decimal          @db.Decimal(18, 2)
   status     ShareOrderStatus @default(PENDING)
   reason     String?
+  reviewerId String?
+  decidedAt  DateTime?
+  acceptedTerms Json?
+  acceptedAt DateTime?
   createdAt  DateTime         @default(now())
   updatedAt  DateTime         @updatedAt
+
+  register   ShareRegisterEntry[]
+
+  @@index([investorId, status])
+  @@index([status, createdAt])
+}
+
+// The share register: one line for every share ever issued or moved. Never edited, never deleted.
+model ShareRegisterEntry {
+  id            String        @id @default(uuid())
+  certificateNo String        @unique
+  categoryId    String
+  category      ShareCategory @relation(fields: [categoryId], references: [id])
+  investorId    String
+  investor      Investor      @relation(fields: [investorId], references: [id])
+  type          String        // ISSUE (later: TRANSFER_IN, TRANSFER_OUT)
+  quantity      Int
+  pricePerShare Decimal       @db.Decimal(18, 2)
+  orderId       String?
+  order         ShareOrder?   @relation(fields: [orderId], references: [id])
+  createdAt     DateTime      @default(now())
+
+  @@index([investorId])
+  @@index([categoryId])
 }
 
 model Shareholding {

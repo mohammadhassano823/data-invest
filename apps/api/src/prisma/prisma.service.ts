@@ -6,7 +6,13 @@ import { PrismaClient } from '../generated/prisma/client';
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   constructor() {
-    super({ adapter: new PrismaPg({ connectionString: env.databaseUrl }) });
+    super({
+      adapter: new PrismaPg(
+        // Tests only: run in their own schema, for the generated queries and for raw SQL alike.
+        env.dbSchema ? { connectionString: env.databaseUrl, options: `-c search_path=${env.dbSchema}` } : { connectionString: env.databaseUrl },
+        env.dbSchema ? { schema: env.dbSchema } : undefined,
+      ),
+    });
   }
   async onModuleInit() {
     await this.$connect();
