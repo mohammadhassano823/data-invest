@@ -1,5 +1,5 @@
 import { Transform, Type } from 'class-transformer';
-import { IsBoolean, IsInt, IsOptional, IsString, IsUUID, Matches, MaxLength, Min, MinLength } from 'class-validator';
+import { IsBoolean, IsDateString, IsInt, IsOptional, IsString, IsUUID, Matches, MaxLength, Min, MinLength } from 'class-validator';
 
 const trim = () => Transform(({ value }) => (typeof value === 'string' ? value.trim() : value));
 const MONEY = /^\d{1,13}(\.\d{1,2})?$/;
@@ -33,4 +33,12 @@ export class ShareDecisionDto {
 export class SharesSwitchDto {
   @IsBoolean() enabled!: boolean;
   @trim() @IsString() @MinLength(5) @MaxLength(300) reason!: string;
+}
+
+export class DeclareDividendDto {
+  @IsUUID() categoryId!: string;
+  @Matches(/^\d{1,9}(\.\d{1,4})?$/, { message: 'Enter the amount per share, for example 0.0500.' }) amountPerShare!: string;
+  @IsDateString({ strict: true }) recordDate!: string;
+  @IsDateString({ strict: true }) paymentDate!: string;
+  @IsUUID() receiptId!: string;
 }

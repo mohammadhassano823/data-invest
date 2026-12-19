@@ -2,6 +2,7 @@ import { CanActivate, ExecutionContext, ForbiddenException, Injectable, Unauthor
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { env } from '../../config/env';
+import { AT_COOKIE, readCookie } from '../interceptors/web-session.interceptor';
 import { SettingsService } from '../services/settings.service';
 import { PrismaService } from '../../prisma/prisma.service';
 import {
@@ -31,7 +32,13 @@ export class AuthGuard implements CanActivate {
 
     const req = ctx.switchToHttp().getRequest();
     const header: string | undefined = req.headers['authorization'];
-    const token = header?.startsWith('Bearer ') ? header.slice(7) : undefined;
+    const bearer = header?.startsWith('Bearer ') ? header.slice(7) : undefined;
+    // The website keeps its token in an httpOnly cookie. Such calls must also prove they come from our own pages.
+    const cookieToken = bearer ? undefined : readCookie(req, AT_COOKIE);
+    const token = bearer ?? cookieToken;
+    if (cookieToken && !['GET', 'HEAD', 'OPTIONS'].includes(req.method) && req.headers['x-requested-with'] !== 'datainvest') {
+      throw new ForbiddenException({ code: 'CSRF', message: 'This request did not come from the DataInvest website.' });
+    }
     if (!token) throw new UnauthorizedException({ code: 'NOT_LOGGED_IN', message: 'Please log in to continue.' });
 
     let payload: { sub: string; sid: string };

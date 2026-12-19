@@ -83,3 +83,32 @@ describe('staff security', () => {
     await http().post(`/api/auth/sessions/${list.find((s: { current: boolean }) => s.current).id}/revoke`).set({ Authorization: `Bearer ${U.adminToken}` }).expect(404); // not theirs
   });
 });
+
+describe('browser sign-in with httpOnly cookies', () => {
+  const W = { 'X-Client': 'web', 'X-Requested-With': 'datainvest' };
+  const cookiesOf = (r: { headers: Record<string, unknown> }) => ((r.headers['set-cookie'] as string[] | undefined) ?? []);
+  const jar = (cs: string[]) => cs.map((c) => c.split(';')[0]).join('; ');
+
+  it('the website gets cookies and no token in the reply; the app keeps getting tokens', async () => {
+    const app1 = await http().post('/api/auth/login').send({ email: 'inv@example.com', password: STRONG }).expect(200);
+    expect(app1.body.accessToken).toBeTruthy();                                   // the phone app
+    const web = await http().post('/api/auth/login').set(W).send({ email: 'inv@example.com', password: STRONG }).expect(200);
+    expect(web.body.accessToken).toBeUndefined(); expect(web.body.refreshToken).toBeUndefined(); expect(web.body.authenticated).toBe(true);
+    const cs = cookiesOf(web);
+    expect(cs.find((c) => c.startsWith('di_at='))).toMatch(/HttpOnly/i);
+    expect(cs.find((c) => c.startsWith('di_at='))).toMatch(/SameSite=Strict/i);
+    expect(cs.find((c) => c.startsWith('di_rt='))).toMatch(/HttpOnly/i);
+    expect(cs.find((c) => c.startsWith('di_s='))).not.toMatch(/HttpOnly/i);
+    const cookie = jar(cs);
+
+    await http().get('/api/auth/me').set('Cookie', cookie).expect(200);
+    await http().post('/api/auth/sessions/revoke-others').set('Cookie', cookie).expect(403);               // no proof it came from our pages
+    await http().post('/api/auth/sessions/revoke-others').set('Cookie', cookie).set(W).expect(200);
+    const refreshed = await http().post('/api/auth/refresh').set('Cookie', cookie).set(W).send({}).expect(200);
+    expect(refreshed.body.accessToken).toBeUndefined(); expect(cookiesOf(refreshed).some((c) => c.startsWith('di_at='))).toBe(true);
+    await http().post('/api/auth/refresh').set(W).send({}).expect(401);                                     // no cookie, no refresh
+    const out = await http().post('/api/auth/logout').set('Cookie', jar(cookiesOf(refreshed))).set(W).send({}).expect(200);
+    expect(cookiesOf(out).some((c) => /^di_at=;/.test(c))).toBe(true);
+    await http().get('/api/auth/me').set('Cookie', jar(cookiesOf(refreshed))).expect(401);                  // the session itself is ended
+  });
+});

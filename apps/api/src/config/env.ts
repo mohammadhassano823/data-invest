@@ -22,6 +22,8 @@ export const env = {
   jwtAccessSecret: required('JWT_ACCESS_SECRET'),
   fieldEncryptionKey: required('FIELD_ENCRYPTION_KEY'),
   hmacKey: required('HMAC_KEY'),
+  /** host:port of a ClamAV server. When set, every upload is virus-scanned. */
+  clamavHost: process.env.CLAMAV_HOST || undefined,
   smtpHost: process.env.SMTP_HOST ?? 'localhost',
   smtpPort: Number(process.env.SMTP_PORT ?? 1025),
   smtpUser: process.env.SMTP_USER,

@@ -432,6 +432,7 @@ export const ModelName = {
   ShareRegisterEntry: 'ShareRegisterEntry',
   Shareholding: 'Shareholding',
   Dividend: 'Dividend',
+  DividendPayout: 'DividendPayout',
   Notification: 'Notification',
   NotificationDelivery: 'NotificationDelivery',
   DeviceToken: 'DeviceToken',
@@ -465,7 +466,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "otpCode" | "legalDocument" | "consent" | "investor" | "agent" | "agentChange" | "privateNote" | "kycSubmission" | "kycDocument" | "bankAccount" | "paymentMethod" | "plan" | "planVersion" | "investment" | "statusHistory" | "returnSchedule" | "investmentLoss" | "profitReceipt" | "profitAllocation" | "deposit" | "withdrawal" | "ledgerAccount" | "journalEntry" | "ledgerLine" | "businessCapitalMovement" | "commissionRule" | "commission" | "shareCategory" | "sharePriceHistory" | "shareOrder" | "shareRegisterEntry" | "shareholding" | "dividend" | "notification" | "notificationDelivery" | "deviceToken" | "announcement" | "supportTicket" | "ticketMessage" | "enquiry" | "websitePage" | "faq" | "banner" | "complianceDocument" | "setting" | "balanceCheck" | "auditLog" | "idempotencyKey" | "referenceCounter" | "monthlyReport" | "reconciliationRun"
+    modelProps: "user" | "session" | "otpCode" | "legalDocument" | "consent" | "investor" | "agent" | "agentChange" | "privateNote" | "kycSubmission" | "kycDocument" | "bankAccount" | "paymentMethod" | "plan" | "planVersion" | "investment" | "statusHistory" | "returnSchedule" | "investmentLoss" | "profitReceipt" | "profitAllocation" | "deposit" | "withdrawal" | "ledgerAccount" | "journalEntry" | "ledgerLine" | "businessCapitalMovement" | "commissionRule" | "commission" | "shareCategory" | "sharePriceHistory" | "shareOrder" | "shareRegisterEntry" | "shareholding" | "dividend" | "dividendPayout" | "notification" | "notificationDelivery" | "deviceToken" | "announcement" | "supportTicket" | "ticketMessage" | "enquiry" | "websitePage" | "faq" | "banner" | "complianceDocument" | "setting" | "balanceCheck" | "auditLog" | "idempotencyKey" | "referenceCounter" | "monthlyReport" | "reconciliationRun"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3059,6 +3060,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    DividendPayout: {
+      payload: Prisma.$DividendPayoutPayload<ExtArgs>
+      fields: Prisma.DividendPayoutFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DividendPayoutFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DividendPayoutFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload>
+        }
+        findFirst: {
+          args: Prisma.DividendPayoutFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DividendPayoutFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload>
+        }
+        findMany: {
+          args: Prisma.DividendPayoutFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload>[]
+        }
+        create: {
+          args: Prisma.DividendPayoutCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload>
+        }
+        createMany: {
+          args: Prisma.DividendPayoutCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DividendPayoutCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload>[]
+        }
+        delete: {
+          args: Prisma.DividendPayoutDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload>
+        }
+        update: {
+          args: Prisma.DividendPayoutUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload>
+        }
+        deleteMany: {
+          args: Prisma.DividendPayoutDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DividendPayoutUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DividendPayoutUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload>[]
+        }
+        upsert: {
+          args: Prisma.DividendPayoutUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DividendPayoutPayload>
+        }
+        aggregate: {
+          args: Prisma.DividendPayoutAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDividendPayout>
+        }
+        groupBy: {
+          args: Prisma.DividendPayoutGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DividendPayoutGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DividendPayoutCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DividendPayoutCountAggregateOutputType> | number
+        }
+      }
+    }
     Notification: {
       payload: Prisma.$NotificationPayload<ExtArgs>
       fields: Prisma.NotificationFieldRefs
@@ -5009,10 +5084,26 @@ export const DividendScalarFieldEnum = {
   paymentDate: 'paymentDate',
   receiptId: 'receiptId',
   status: 'status',
+  totalAmount: 'totalAmount',
+  declaredById: 'declaredById',
+  paidAt: 'paidAt',
   createdAt: 'createdAt'
 } as const
 
 export type DividendScalarFieldEnum = (typeof DividendScalarFieldEnum)[keyof typeof DividendScalarFieldEnum]
+
+
+export const DividendPayoutScalarFieldEnum = {
+  id: 'id',
+  dividendId: 'dividendId',
+  investorId: 'investorId',
+  quantity: 'quantity',
+  amount: 'amount',
+  paid: 'paid',
+  createdAt: 'createdAt'
+} as const
+
+export type DividendPayoutScalarFieldEnum = (typeof DividendPayoutScalarFieldEnum)[keyof typeof DividendPayoutScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {
@@ -6056,6 +6147,7 @@ export type GlobalOmitConfig = {
   shareRegisterEntry?: Prisma.ShareRegisterEntryOmit
   shareholding?: Prisma.ShareholdingOmit
   dividend?: Prisma.DividendOmit
+  dividendPayout?: Prisma.DividendPayoutOmit
   notification?: Prisma.NotificationOmit
   notificationDelivery?: Prisma.NotificationDeliveryOmit
   deviceToken?: Prisma.DeviceTokenOmit

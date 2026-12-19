@@ -3,6 +3,7 @@ import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve, sep } from 'node:path';
 import { env } from '../config/env';
+import { scanUpload, UnsafeFile } from './scan';
 import { EXT, MAX_UPLOAD_BYTES, sniffMime, type AllowedMime } from './file-check';
 
 export interface StoredFile {
@@ -31,6 +32,7 @@ export class StorageService {
     if (!mime) {
       throw new BadRequestException({ code: 'FILE_TYPE', message: 'Only JPG, PNG or PDF files are allowed.' });
     }
+    try { await scanUpload(buffer, mime); } catch (e) { if (e instanceof UnsafeFile) throw new BadRequestException({ code: 'FILE_UNSAFE', message: e.message }); throw e; }
     const safeFolder = folder.replace(/[^a-z0-9/_-]/gi, '');
     const key = `${safeFolder}/${randomUUID()}.${EXT[mime]}`;
     const path = this.pathFor(key);

@@ -86,6 +86,7 @@ export const ModelName = {
   ShareRegisterEntry: 'ShareRegisterEntry',
   Shareholding: 'Shareholding',
   Dividend: 'Dividend',
+  DividendPayout: 'DividendPayout',
   Notification: 'Notification',
   NotificationDelivery: 'NotificationDelivery',
   DeviceToken: 'DeviceToken',
@@ -701,10 +702,26 @@ export const DividendScalarFieldEnum = {
   paymentDate: 'paymentDate',
   receiptId: 'receiptId',
   status: 'status',
+  totalAmount: 'totalAmount',
+  declaredById: 'declaredById',
+  paidAt: 'paidAt',
   createdAt: 'createdAt'
 } as const
 
 export type DividendScalarFieldEnum = (typeof DividendScalarFieldEnum)[keyof typeof DividendScalarFieldEnum]
+
+
+export const DividendPayoutScalarFieldEnum = {
+  id: 'id',
+  dividendId: 'dividendId',
+  investorId: 'investorId',
+  quantity: 'quantity',
+  amount: 'amount',
+  paid: 'paid',
+  createdAt: 'createdAt'
+} as const
+
+export type DividendPayoutScalarFieldEnum = (typeof DividendPayoutScalarFieldEnum)[keyof typeof DividendPayoutScalarFieldEnum]
 
 
 export const NotificationScalarFieldEnum = {

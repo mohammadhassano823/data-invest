@@ -4,27 +4,21 @@ export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string, public field?: string) { super(message); }
 }
 
-const A = 'di_access';
-const R = 'di_refresh';
 let onLoggedOut: (() => void) | null = null;
 export const setLoggedOutHandler = (fn: () => void) => { onLoggedOut = fn; };
 
-const store = {
-  get: (k: string) => (typeof window === 'undefined' ? null : window.localStorage.getItem(k)),
-  set: (k: string, v: string) => window.localStorage.setItem(k, v),
-  del: (k: string) => window.localStorage.removeItem(k),
-};
-export const hasSession = () => !!store.get(R);
-export const saveTokens = (a: string, r: string) => { store.set(A, a); store.set(R, r); };
-export const clearTokens = () => { store.del(A); store.del(R); };
+// The login lives in httpOnly cookies that scripts cannot read. This flag cookie only says "someone is signed in".
+export const hasSession = () => typeof document !== 'undefined' && /(?:^|;\s*)di_s=1/.test(document.cookie);
+export const saveTokens = (_a?: string, _r?: string) => undefined;
+export const clearTokens = () => { if (typeof document !== 'undefined') document.cookie = 'di_s=; Max-Age=0; Path=/'; };
+const SITE = { 'X-Client': 'web', 'X-Requested-With': 'datainvest' };
 
 async function raw(method: string, path: string, body?: unknown, extra: Record<string, string> = {}, form?: FormData) {
-  const token = store.get(A);
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {
       method,
-      headers: { ...(form ? {} : { 'Content-Type': 'application/json' }), ...(token ? { Authorization: `Bearer ${token}` } : {}), ...extra },
+      headers: { ...(form ? {} : { 'Content-Type': 'application/json' }), ...SITE, ...extra },
       body: form ?? (body === undefined ? undefined : JSON.stringify(body)),
     });
   } catch {
@@ -43,13 +37,7 @@ async function raw(method: string, path: string, body?: unknown, extra: Record<s
 let refreshing: Promise<boolean> | null = null;
 function refresh(): Promise<boolean> {
   refreshing ??= (async () => {
-    try {
-      const r = store.get(R);
-      if (!r) return false;
-      const t = await raw('POST', '/auth/refresh', { refreshToken: r });
-      saveTokens(t.accessToken, t.refreshToken);
-      return true;
-    } catch { return false; } finally { setTimeout(() => { refreshing = null; }, 0); }
+    try { await raw('POST', '/auth/refresh', {}); return true; } catch { return false; } finally { setTimeout(() => { refreshing = null; }, 0); }
   })();
   return refreshing;
 }
@@ -59,7 +47,7 @@ export async function api<T = any>(method: string, path: string, body?: unknown,
   try {
     return await raw(method, path, body, extra, opts.form);
   } catch (e) {
-    if (e instanceof ApiError && e.status === 401 && store.get(A)) {
+    if (e instanceof ApiError && e.status === 401 && hasSession() && !/^\/auth\/(login|refresh)/.test(path)) {
       if (await refresh()) return raw(method, path, body, extra, opts.form);
       clearTokens(); onLoggedOut?.();
     }
@@ -76,7 +64,7 @@ export const niceDate = (d: string | Date) => new Date(d).toLocaleDateString('en
 
 /** Downloads a file that needs the login (PDF statement, CSV report). */
 export async function download(path: string, fallbackName: string) {
-  const go = () => fetch(`/api${path}`, { headers: { Authorization: `Bearer ${store.get(A) ?? ''}` } });
+  const go = () => fetch(`/api${path}`, { headers: SITE });
   let res: Response;
   try { res = await go(); if (res.status === 401 && (await refresh())) res = await go(); } catch { throw new ApiError(0, 'NETWORK', 'Cannot reach the server. Please try again.'); }
   if (!res.ok) {

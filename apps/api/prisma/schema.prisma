@@ -958,7 +958,25 @@ model Dividend {
   receiptId      String
   receipt        ProfitReceipt  @relation(fields: [receiptId], references: [id])
   status         String         @default("DECLARED")
+  totalAmount    Decimal        @default(0) @db.Decimal(18, 2)
+  declaredById   String?
+  paidAt         DateTime?
   createdAt      DateTime       @default(now())
+
+  payouts        DividendPayout[]
+}
+
+model DividendPayout {
+  id         String   @id @default(uuid())
+  dividendId String
+  dividend   Dividend @relation(fields: [dividendId], references: [id])
+  investorId String
+  quantity   Int
+  amount     Decimal  @db.Decimal(18, 2)
+  paid       Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@unique([dividendId, investorId])
 }
 
 // ───────────────────────────── Messaging & support ─────────────────────────────

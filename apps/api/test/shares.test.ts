@@ -116,4 +116,28 @@ describe('shares', () => {
     const b = await addInvestor(prisma, http, 'c@example.com', '+60111222444');
     await http().post(`/api/investor/share-orders/${o.id}/cancel`).set({ Authorization: `Bearer ${b.token}` }).expect(404);
   });
+
+  it('a dividend is paid only from real recorded profit, once, to each holder by shares held', async () => {
+    const id = await setup();
+    const o = (await order(id, 50).then((r) => r)).body;
+    await http().post(`/api/admin/share-orders/${o.id}/approve`).set(A()).expect(200);
+    const pf = (await http().post('/api/admin/proofs').set(A()).attach('file', (await import('./helpers')).PNG, 'p.png').expect(201)).body.key;
+    const rec = (await http().post('/api/admin/profit-receipts').set(A()).set('Idempotency-Key', key()).send({ source: 'BUSINESS_ACTIVITY', description: 'Business income for December', amount: '100.00', receivedOn: '2026-12-18', proofKey: pf }).expect(201)).body;
+    const body = (over: Record<string, unknown> = {}) => ({ categoryId: id, amountPerShare: '1.0000', recordDate: '2026-12-18', paymentDate: '2026-12-20', receiptId: rec.id, ...over });
+    await http().post('/api/admin/dividends').set(A()).send(body({ recordDate: '2099-01-01' })).expect(400);
+    await http().post('/api/admin/dividends').set(A()).send(body({ amountPerShare: '3.0000' })).expect(422);   // 50 x 3 = 150 > 100 of real profit
+    const d = (await http().post('/api/admin/dividends').set(A()).send(body()).expect(200)).body;               // 50 x 1 = 50
+    expect(d).toMatchObject({ total: '50.00', holders: 1 });
+    await http().post('/api/admin/dividends').set(A()).send(body({ amountPerShare: '1.2000' })).expect(422);   // only 50 left in the receipt
+    expect((await http().get('/api/admin/profit-receipts').set(A()).expect(200)).body[0]).toMatchObject({ remaining: '50.00' });
+    const before = (await wallet()).available;
+    await http().post(`/api/admin/dividends/${d.id}/pay`).set(A()).expect(200);
+    await http().post(`/api/admin/dividends/${d.id}/pay`).set(A()).expect(409);
+    expect(Number((await wallet()).available) - Number(before)).toBe(50);
+    expect((await http().get('/api/investor/dividends').set(I()).expect(200)).body[0]).toMatchObject({ amount: '50.00', paid: true, quantity: 50 });
+    const cash = (await sum('INVESTOR_MONEY_BANK')) + (await sum('CAPITAL_IN_BUSINESS'));
+    const owed = (await sum('INVESTOR_AVAILABLE')) + (await sum('INVESTOR_RESERVED')) + (await sum('INVESTOR_INVESTED')) + (await sum('RETURN_POOL'));
+    expect(cash).toBe(owed);
+    await http().post('/api/admin/dividends').set(I()).send(body()).expect(403);
+  });
 });

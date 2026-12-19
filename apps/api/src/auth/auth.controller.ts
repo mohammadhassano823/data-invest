@@ -1,4 +1,6 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Req, UnauthorizedException } from '@nestjs/common';
+import type { Request } from 'express';
+import { readCookie, RT_COOKIE } from '../common/interceptors/web-session.interceptor';
 import { Throttle } from '@nestjs/throttler';
 import { AllowPasswordChange, ClientIp, CurrentUser, Public, UserAgent, type AuthUser } from '../common/decorators';
 import { AuthService } from './auth.service';
@@ -45,8 +47,10 @@ export class AuthController {
   }
 
   @Public() @Throttle(STRICT) @HttpCode(200) @Post('refresh')
-  refresh(@Body() dto: RefreshDto) {
-    return this.auth.refresh(dto.refreshToken);
+  refresh(@Body() dto: RefreshDto, @Req() req: Request) {
+    const token = dto.refreshToken ?? readCookie(req, RT_COOKIE);
+    if (!token) throw new UnauthorizedException({ code: 'SESSION_ENDED', message: 'Your session has ended. Please log in again.' });
+    return this.auth.refresh(token);
   }
 
   @Public() @Throttle(STRICT) @HttpCode(200) @Post('forgot-password')

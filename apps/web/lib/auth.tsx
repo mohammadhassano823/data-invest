@@ -1,13 +1,13 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { clearTokens, get, hasSession, post, saveTokens, setLoggedOutHandler } from './api';
+import { clearTokens, get, hasSession, post, setLoggedOutHandler } from './api';
 
 export type Me = {
   id: string; email: string; role: 'SUPER_ADMIN' | 'AGENT' | 'INVESTOR' | 'AUDITOR'; status: string; mustChangePassword: boolean;
   investor: null | { fullName: string; kycStatus: string; country: string };
   agent: null | { fullName: string; status: string; referralCode: string };
 };
-type Ctx = { ready: boolean; me: Me | null; login: (email: string, password: string, totp?: string) => Promise<Me | 'OTP' | 'TOTP'>; finishLogin: (t: { accessToken: string; refreshToken: string }) => Promise<Me>; logout: () => Promise<void>; reload: () => Promise<void> };
+type Ctx = { ready: boolean; me: Me | null; login: (email: string, password: string, totp?: string) => Promise<Me | 'OTP' | 'TOTP'>; finishLogin: (t?: unknown) => Promise<Me>; logout: () => Promise<void>; reload: () => Promise<void> };
 const AuthCtx = createContext<Ctx>(null as never);
 export const useAuth = () => useContext(AuthCtx);
 export const displayName = (m: Me | null) => m?.investor?.fullName ?? m?.agent?.fullName ?? m?.email ?? '';
@@ -27,8 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     (async () => { if (hasSession()) await reload(); setReady(true); })();
   }, [reload]);
 
-  const finishLogin = useCallback(async (t: { accessToken: string; refreshToken: string }) => {
-    saveTokens(t.accessToken, t.refreshToken);
+  const finishLogin = useCallback(async (_t?: unknown) => {
     const m = await get<Me>('/auth/me');
     setMe(m);
     return m;

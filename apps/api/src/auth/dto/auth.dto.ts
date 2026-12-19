@@ -56,7 +56,7 @@ export class LoginOtpDto {
 }
 
 export class RefreshDto {
-  @IsString() @MaxLength(200) refreshToken!: string;
+  @IsOptional() @IsString() @MaxLength(200) refreshToken?: string;
 }
 
 export class ForgotPasswordDto extends EmailOnlyDto {}

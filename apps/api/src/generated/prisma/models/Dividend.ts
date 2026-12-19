@@ -28,10 +28,12 @@ export type AggregateDividend = {
 
 export type DividendAvgAggregateOutputType = {
   amountPerShare: runtime.Decimal | null
+  totalAmount: runtime.Decimal | null
 }
 
 export type DividendSumAggregateOutputType = {
   amountPerShare: runtime.Decimal | null
+  totalAmount: runtime.Decimal | null
 }
 
 export type DividendMinAggregateOutputType = {
@@ -42,6 +44,9 @@ export type DividendMinAggregateOutputType = {
   paymentDate: Date | null
   receiptId: string | null
   status: string | null
+  totalAmount: runtime.Decimal | null
+  declaredById: string | null
+  paidAt: Date | null
   createdAt: Date | null
 }
 
@@ -53,6 +58,9 @@ export type DividendMaxAggregateOutputType = {
   paymentDate: Date | null
   receiptId: string | null
   status: string | null
+  totalAmount: runtime.Decimal | null
+  declaredById: string | null
+  paidAt: Date | null
   createdAt: Date | null
 }
 
@@ -64,6 +72,9 @@ export type DividendCountAggregateOutputType = {
   paymentDate: number
   receiptId: number
   status: number
+  totalAmount: number
+  declaredById: number
+  paidAt: number
   createdAt: number
   _all: number
 }
@@ -71,10 +82,12 @@ export type DividendCountAggregateOutputType = {
 
 export type DividendAvgAggregateInputType = {
   amountPerShare?: true
+  totalAmount?: true
 }
 
 export type DividendSumAggregateInputType = {
   amountPerShare?: true
+  totalAmount?: true
 }
 
 export type DividendMinAggregateInputType = {
@@ -85,6 +98,9 @@ export type DividendMinAggregateInputType = {
   paymentDate?: true
   receiptId?: true
   status?: true
+  totalAmount?: true
+  declaredById?: true
+  paidAt?: true
   createdAt?: true
 }
 
@@ -96,6 +112,9 @@ export type DividendMaxAggregateInputType = {
   paymentDate?: true
   receiptId?: true
   status?: true
+  totalAmount?: true
+  declaredById?: true
+  paidAt?: true
   createdAt?: true
 }
 
@@ -107,6 +126,9 @@ export type DividendCountAggregateInputType = {
   paymentDate?: true
   receiptId?: true
   status?: true
+  totalAmount?: true
+  declaredById?: true
+  paidAt?: true
   createdAt?: true
   _all?: true
 }
@@ -205,6 +227,9 @@ export type DividendGroupByOutputType = {
   paymentDate: Date
   receiptId: string
   status: string
+  totalAmount: runtime.Decimal
+  declaredById: string | null
+  paidAt: Date | null
   createdAt: Date
   _count: DividendCountAggregateOutputType | null
   _avg: DividendAvgAggregateOutputType | null
@@ -239,9 +264,13 @@ export type DividendWhereInput = {
   paymentDate?: Prisma.DateTimeFilter<"Dividend"> | Date | string
   receiptId?: Prisma.StringFilter<"Dividend"> | string
   status?: Prisma.StringFilter<"Dividend"> | string
+  totalAmount?: Prisma.DecimalFilter<"Dividend"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.StringNullableFilter<"Dividend"> | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Dividend"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Dividend"> | Date | string
   category?: Prisma.XOR<Prisma.ShareCategoryScalarRelationFilter, Prisma.ShareCategoryWhereInput>
   receipt?: Prisma.XOR<Prisma.ProfitReceiptScalarRelationFilter, Prisma.ProfitReceiptWhereInput>
+  payouts?: Prisma.DividendPayoutListRelationFilter
 }
 
 export type DividendOrderByWithRelationInput = {
@@ -252,9 +281,13 @@ export type DividendOrderByWithRelationInput = {
   paymentDate?: Prisma.SortOrder
   receiptId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  declaredById?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   category?: Prisma.ShareCategoryOrderByWithRelationInput
   receipt?: Prisma.ProfitReceiptOrderByWithRelationInput
+  payouts?: Prisma.DividendPayoutOrderByRelationAggregateInput
 }
 
 export type DividendWhereUniqueInput = Prisma.AtLeast<{
@@ -268,9 +301,13 @@ export type DividendWhereUniqueInput = Prisma.AtLeast<{
   paymentDate?: Prisma.DateTimeFilter<"Dividend"> | Date | string
   receiptId?: Prisma.StringFilter<"Dividend"> | string
   status?: Prisma.StringFilter<"Dividend"> | string
+  totalAmount?: Prisma.DecimalFilter<"Dividend"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.StringNullableFilter<"Dividend"> | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Dividend"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Dividend"> | Date | string
   category?: Prisma.XOR<Prisma.ShareCategoryScalarRelationFilter, Prisma.ShareCategoryWhereInput>
   receipt?: Prisma.XOR<Prisma.ProfitReceiptScalarRelationFilter, Prisma.ProfitReceiptWhereInput>
+  payouts?: Prisma.DividendPayoutListRelationFilter
 }, "id">
 
 export type DividendOrderByWithAggregationInput = {
@@ -281,6 +318,9 @@ export type DividendOrderByWithAggregationInput = {
   paymentDate?: Prisma.SortOrder
   receiptId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  declaredById?: Prisma.SortOrderInput | Prisma.SortOrder
+  paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.DividendCountOrderByAggregateInput
   _avg?: Prisma.DividendAvgOrderByAggregateInput
@@ -300,6 +340,9 @@ export type DividendScalarWhereWithAggregatesInput = {
   paymentDate?: Prisma.DateTimeWithAggregatesFilter<"Dividend"> | Date | string
   receiptId?: Prisma.StringWithAggregatesFilter<"Dividend"> | string
   status?: Prisma.StringWithAggregatesFilter<"Dividend"> | string
+  totalAmount?: Prisma.DecimalWithAggregatesFilter<"Dividend"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.StringNullableWithAggregatesFilter<"Dividend"> | string | null
+  paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Dividend"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Dividend"> | Date | string
 }
 
@@ -309,9 +352,13 @@ export type DividendCreateInput = {
   recordDate: Date | string
   paymentDate: Date | string
   status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
   createdAt?: Date | string
   category: Prisma.ShareCategoryCreateNestedOneWithoutDividendsInput
   receipt: Prisma.ProfitReceiptCreateNestedOneWithoutDividendsInput
+  payouts?: Prisma.DividendPayoutCreateNestedManyWithoutDividendInput
 }
 
 export type DividendUncheckedCreateInput = {
@@ -322,7 +369,11 @@ export type DividendUncheckedCreateInput = {
   paymentDate: Date | string
   receiptId: string
   status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
   createdAt?: Date | string
+  payouts?: Prisma.DividendPayoutUncheckedCreateNestedManyWithoutDividendInput
 }
 
 export type DividendUpdateInput = {
@@ -331,9 +382,13 @@ export type DividendUpdateInput = {
   recordDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.ShareCategoryUpdateOneRequiredWithoutDividendsNestedInput
   receipt?: Prisma.ProfitReceiptUpdateOneRequiredWithoutDividendsNestedInput
+  payouts?: Prisma.DividendPayoutUpdateManyWithoutDividendNestedInput
 }
 
 export type DividendUncheckedUpdateInput = {
@@ -344,7 +399,11 @@ export type DividendUncheckedUpdateInput = {
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receiptId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payouts?: Prisma.DividendPayoutUncheckedUpdateManyWithoutDividendNestedInput
 }
 
 export type DividendCreateManyInput = {
@@ -355,6 +414,9 @@ export type DividendCreateManyInput = {
   paymentDate: Date | string
   receiptId: string
   status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -364,6 +426,9 @@ export type DividendUpdateManyMutationInput = {
   recordDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -375,6 +440,9 @@ export type DividendUncheckedUpdateManyInput = {
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receiptId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -396,11 +464,15 @@ export type DividendCountOrderByAggregateInput = {
   paymentDate?: Prisma.SortOrder
   receiptId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  declaredById?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type DividendAvgOrderByAggregateInput = {
   amountPerShare?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
 }
 
 export type DividendMaxOrderByAggregateInput = {
@@ -411,6 +483,9 @@ export type DividendMaxOrderByAggregateInput = {
   paymentDate?: Prisma.SortOrder
   receiptId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  declaredById?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -422,11 +497,20 @@ export type DividendMinOrderByAggregateInput = {
   paymentDate?: Prisma.SortOrder
   receiptId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+  declaredById?: Prisma.SortOrder
+  paidAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type DividendSumOrderByAggregateInput = {
   amountPerShare?: Prisma.SortOrder
+  totalAmount?: Prisma.SortOrder
+}
+
+export type DividendScalarRelationFilter = {
+  is?: Prisma.DividendWhereInput
+  isNot?: Prisma.DividendWhereInput
 }
 
 export type DividendCreateNestedManyWithoutReceiptInput = {
@@ -513,14 +597,32 @@ export type DividendUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.DividendScalarWhereInput | Prisma.DividendScalarWhereInput[]
 }
 
+export type DividendCreateNestedOneWithoutPayoutsInput = {
+  create?: Prisma.XOR<Prisma.DividendCreateWithoutPayoutsInput, Prisma.DividendUncheckedCreateWithoutPayoutsInput>
+  connectOrCreate?: Prisma.DividendCreateOrConnectWithoutPayoutsInput
+  connect?: Prisma.DividendWhereUniqueInput
+}
+
+export type DividendUpdateOneRequiredWithoutPayoutsNestedInput = {
+  create?: Prisma.XOR<Prisma.DividendCreateWithoutPayoutsInput, Prisma.DividendUncheckedCreateWithoutPayoutsInput>
+  connectOrCreate?: Prisma.DividendCreateOrConnectWithoutPayoutsInput
+  upsert?: Prisma.DividendUpsertWithoutPayoutsInput
+  connect?: Prisma.DividendWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DividendUpdateToOneWithWhereWithoutPayoutsInput, Prisma.DividendUpdateWithoutPayoutsInput>, Prisma.DividendUncheckedUpdateWithoutPayoutsInput>
+}
+
 export type DividendCreateWithoutReceiptInput = {
   id?: string
   amountPerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
   recordDate: Date | string
   paymentDate: Date | string
   status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
   createdAt?: Date | string
   category: Prisma.ShareCategoryCreateNestedOneWithoutDividendsInput
+  payouts?: Prisma.DividendPayoutCreateNestedManyWithoutDividendInput
 }
 
 export type DividendUncheckedCreateWithoutReceiptInput = {
@@ -530,7 +632,11 @@ export type DividendUncheckedCreateWithoutReceiptInput = {
   recordDate: Date | string
   paymentDate: Date | string
   status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
   createdAt?: Date | string
+  payouts?: Prisma.DividendPayoutUncheckedCreateNestedManyWithoutDividendInput
 }
 
 export type DividendCreateOrConnectWithoutReceiptInput = {
@@ -570,6 +676,9 @@ export type DividendScalarWhereInput = {
   paymentDate?: Prisma.DateTimeFilter<"Dividend"> | Date | string
   receiptId?: Prisma.StringFilter<"Dividend"> | string
   status?: Prisma.StringFilter<"Dividend"> | string
+  totalAmount?: Prisma.DecimalFilter<"Dividend"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.StringNullableFilter<"Dividend"> | string | null
+  paidAt?: Prisma.DateTimeNullableFilter<"Dividend"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Dividend"> | Date | string
 }
 
@@ -579,8 +688,12 @@ export type DividendCreateWithoutCategoryInput = {
   recordDate: Date | string
   paymentDate: Date | string
   status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
   createdAt?: Date | string
   receipt: Prisma.ProfitReceiptCreateNestedOneWithoutDividendsInput
+  payouts?: Prisma.DividendPayoutCreateNestedManyWithoutDividendInput
 }
 
 export type DividendUncheckedCreateWithoutCategoryInput = {
@@ -590,7 +703,11 @@ export type DividendUncheckedCreateWithoutCategoryInput = {
   paymentDate: Date | string
   receiptId: string
   status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
   createdAt?: Date | string
+  payouts?: Prisma.DividendPayoutUncheckedCreateNestedManyWithoutDividendInput
 }
 
 export type DividendCreateOrConnectWithoutCategoryInput = {
@@ -619,6 +736,78 @@ export type DividendUpdateManyWithWhereWithoutCategoryInput = {
   data: Prisma.XOR<Prisma.DividendUpdateManyMutationInput, Prisma.DividendUncheckedUpdateManyWithoutCategoryInput>
 }
 
+export type DividendCreateWithoutPayoutsInput = {
+  id?: string
+  amountPerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
+  recordDate: Date | string
+  paymentDate: Date | string
+  status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
+  createdAt?: Date | string
+  category: Prisma.ShareCategoryCreateNestedOneWithoutDividendsInput
+  receipt: Prisma.ProfitReceiptCreateNestedOneWithoutDividendsInput
+}
+
+export type DividendUncheckedCreateWithoutPayoutsInput = {
+  id?: string
+  categoryId: string
+  amountPerShare: runtime.Decimal | runtime.DecimalJsLike | number | string
+  recordDate: Date | string
+  paymentDate: Date | string
+  receiptId: string
+  status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type DividendCreateOrConnectWithoutPayoutsInput = {
+  where: Prisma.DividendWhereUniqueInput
+  create: Prisma.XOR<Prisma.DividendCreateWithoutPayoutsInput, Prisma.DividendUncheckedCreateWithoutPayoutsInput>
+}
+
+export type DividendUpsertWithoutPayoutsInput = {
+  update: Prisma.XOR<Prisma.DividendUpdateWithoutPayoutsInput, Prisma.DividendUncheckedUpdateWithoutPayoutsInput>
+  create: Prisma.XOR<Prisma.DividendCreateWithoutPayoutsInput, Prisma.DividendUncheckedCreateWithoutPayoutsInput>
+  where?: Prisma.DividendWhereInput
+}
+
+export type DividendUpdateToOneWithWhereWithoutPayoutsInput = {
+  where?: Prisma.DividendWhereInput
+  data: Prisma.XOR<Prisma.DividendUpdateWithoutPayoutsInput, Prisma.DividendUncheckedUpdateWithoutPayoutsInput>
+}
+
+export type DividendUpdateWithoutPayoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amountPerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  recordDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.ShareCategoryUpdateOneRequiredWithoutDividendsNestedInput
+  receipt?: Prisma.ProfitReceiptUpdateOneRequiredWithoutDividendsNestedInput
+}
+
+export type DividendUncheckedUpdateWithoutPayoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  amountPerShare?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  recordDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receiptId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type DividendCreateManyReceiptInput = {
   id?: string
   categoryId: string
@@ -626,6 +815,9 @@ export type DividendCreateManyReceiptInput = {
   recordDate: Date | string
   paymentDate: Date | string
   status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -635,8 +827,12 @@ export type DividendUpdateWithoutReceiptInput = {
   recordDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.ShareCategoryUpdateOneRequiredWithoutDividendsNestedInput
+  payouts?: Prisma.DividendPayoutUpdateManyWithoutDividendNestedInput
 }
 
 export type DividendUncheckedUpdateWithoutReceiptInput = {
@@ -646,7 +842,11 @@ export type DividendUncheckedUpdateWithoutReceiptInput = {
   recordDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payouts?: Prisma.DividendPayoutUncheckedUpdateManyWithoutDividendNestedInput
 }
 
 export type DividendUncheckedUpdateManyWithoutReceiptInput = {
@@ -656,6 +856,9 @@ export type DividendUncheckedUpdateManyWithoutReceiptInput = {
   recordDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -666,6 +869,9 @@ export type DividendCreateManyCategoryInput = {
   paymentDate: Date | string
   receiptId: string
   status?: string
+  totalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: string | null
+  paidAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -675,8 +881,12 @@ export type DividendUpdateWithoutCategoryInput = {
   recordDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receipt?: Prisma.ProfitReceiptUpdateOneRequiredWithoutDividendsNestedInput
+  payouts?: Prisma.DividendPayoutUpdateManyWithoutDividendNestedInput
 }
 
 export type DividendUncheckedUpdateWithoutCategoryInput = {
@@ -686,7 +896,11 @@ export type DividendUncheckedUpdateWithoutCategoryInput = {
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receiptId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payouts?: Prisma.DividendPayoutUncheckedUpdateManyWithoutDividendNestedInput
 }
 
 export type DividendUncheckedUpdateManyWithoutCategoryInput = {
@@ -696,9 +910,41 @@ export type DividendUncheckedUpdateManyWithoutCategoryInput = {
   paymentDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receiptId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  declaredById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type DividendCountOutputType
+ */
+
+export type DividendCountOutputType = {
+  payouts: number
+}
+
+export type DividendCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  payouts?: boolean | DividendCountOutputTypeCountPayoutsArgs
+}
+
+/**
+ * DividendCountOutputType without action
+ */
+export type DividendCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DividendCountOutputType
+   */
+  select?: Prisma.DividendCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * DividendCountOutputType without action
+ */
+export type DividendCountOutputTypeCountPayoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DividendPayoutWhereInput
+}
 
 
 export type DividendSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -709,9 +955,14 @@ export type DividendSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   paymentDate?: boolean
   receiptId?: boolean
   status?: boolean
+  totalAmount?: boolean
+  declaredById?: boolean
+  paidAt?: boolean
   createdAt?: boolean
   category?: boolean | Prisma.ShareCategoryDefaultArgs<ExtArgs>
   receipt?: boolean | Prisma.ProfitReceiptDefaultArgs<ExtArgs>
+  payouts?: boolean | Prisma.Dividend$payoutsArgs<ExtArgs>
+  _count?: boolean | Prisma.DividendCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["dividend"]>
 
 export type DividendSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -722,6 +973,9 @@ export type DividendSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   paymentDate?: boolean
   receiptId?: boolean
   status?: boolean
+  totalAmount?: boolean
+  declaredById?: boolean
+  paidAt?: boolean
   createdAt?: boolean
   category?: boolean | Prisma.ShareCategoryDefaultArgs<ExtArgs>
   receipt?: boolean | Prisma.ProfitReceiptDefaultArgs<ExtArgs>
@@ -735,6 +989,9 @@ export type DividendSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   paymentDate?: boolean
   receiptId?: boolean
   status?: boolean
+  totalAmount?: boolean
+  declaredById?: boolean
+  paidAt?: boolean
   createdAt?: boolean
   category?: boolean | Prisma.ShareCategoryDefaultArgs<ExtArgs>
   receipt?: boolean | Prisma.ProfitReceiptDefaultArgs<ExtArgs>
@@ -748,13 +1005,18 @@ export type DividendSelectScalar = {
   paymentDate?: boolean
   receiptId?: boolean
   status?: boolean
+  totalAmount?: boolean
+  declaredById?: boolean
+  paidAt?: boolean
   createdAt?: boolean
 }
 
-export type DividendOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "categoryId" | "amountPerShare" | "recordDate" | "paymentDate" | "receiptId" | "status" | "createdAt", ExtArgs["result"]["dividend"]>
+export type DividendOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "categoryId" | "amountPerShare" | "recordDate" | "paymentDate" | "receiptId" | "status" | "totalAmount" | "declaredById" | "paidAt" | "createdAt", ExtArgs["result"]["dividend"]>
 export type DividendInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.ShareCategoryDefaultArgs<ExtArgs>
   receipt?: boolean | Prisma.ProfitReceiptDefaultArgs<ExtArgs>
+  payouts?: boolean | Prisma.Dividend$payoutsArgs<ExtArgs>
+  _count?: boolean | Prisma.DividendCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DividendIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.ShareCategoryDefaultArgs<ExtArgs>
@@ -770,6 +1032,7 @@ export type $DividendPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     category: Prisma.$ShareCategoryPayload<ExtArgs>
     receipt: Prisma.$ProfitReceiptPayload<ExtArgs>
+    payouts: Prisma.$DividendPayoutPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -779,6 +1042,9 @@ export type $DividendPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     paymentDate: Date
     receiptId: string
     status: string
+    totalAmount: runtime.Decimal
+    declaredById: string | null
+    paidAt: Date | null
     createdAt: Date
   }, ExtArgs["result"]["dividend"]>
   composites: {}
@@ -1176,6 +1442,7 @@ export interface Prisma__DividendClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.ShareCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShareCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__ShareCategoryClient<runtime.Types.Result.GetResult<Prisma.$ShareCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   receipt<T extends Prisma.ProfitReceiptDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProfitReceiptDefaultArgs<ExtArgs>>): Prisma.Prisma__ProfitReceiptClient<runtime.Types.Result.GetResult<Prisma.$ProfitReceiptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  payouts<T extends Prisma.Dividend$payoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Dividend$payoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DividendPayoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1212,6 +1479,9 @@ export interface DividendFieldRefs {
   readonly paymentDate: Prisma.FieldRef<"Dividend", 'DateTime'>
   readonly receiptId: Prisma.FieldRef<"Dividend", 'String'>
   readonly status: Prisma.FieldRef<"Dividend", 'String'>
+  readonly totalAmount: Prisma.FieldRef<"Dividend", 'Decimal'>
+  readonly declaredById: Prisma.FieldRef<"Dividend", 'String'>
+  readonly paidAt: Prisma.FieldRef<"Dividend", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Dividend", 'DateTime'>
 }
     
@@ -1611,6 +1881,30 @@ export type DividendDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Dividends to delete.
    */
   limit?: number
+}
+
+/**
+ * Dividend.payouts
+ */
+export type Dividend$payoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DividendPayout
+   */
+  select?: Prisma.DividendPayoutSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DividendPayout
+   */
+  omit?: Prisma.DividendPayoutOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DividendPayoutInclude<ExtArgs> | null
+  where?: Prisma.DividendPayoutWhereInput
+  orderBy?: Prisma.DividendPayoutOrderByWithRelationInput | Prisma.DividendPayoutOrderByWithRelationInput[]
+  cursor?: Prisma.DividendPayoutWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DividendPayoutScalarFieldEnum | Prisma.DividendPayoutScalarFieldEnum[]
 }
 
 /**

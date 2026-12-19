@@ -215,6 +215,11 @@ export type Shareholding = Prisma.ShareholdingModel
  */
 export type Dividend = Prisma.DividendModel
 /**
+ * Model DividendPayout
+ * 
+ */
+export type DividendPayout = Prisma.DividendPayoutModel
+/**
  * Model Notification
  * 
  */

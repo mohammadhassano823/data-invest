@@ -2,13 +2,15 @@ import { BadRequestException, ValidationPipe } from '@nestjs/common';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import helmet from 'helmet';
 import { env } from './config/env';
+import { WebSessionInterceptor } from './common/interceptors/web-session.interceptor';
 
 /** Shared by main.ts and the tests so both run the same rules. */
 export function configureApp(app: NestExpressApplication) {
   app.set('trust proxy', 1);
   app.use(helmet());
-  app.enableCors({ origin: env.webOrigins, credentials: true });
+  app.enableCors({ origin: env.webOrigins, credentials: true, allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key', 'X-Client', 'X-Requested-With'] });
   app.setGlobalPrefix('api');
+  app.useGlobalInterceptors(new WebSessionInterceptor());
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

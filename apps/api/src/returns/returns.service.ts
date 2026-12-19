@@ -52,8 +52,8 @@ export class ReturnsService {
   }
 
   async receipts() {
-    const rows = await this.prisma.profitReceipt.findMany({ orderBy: { createdAt: 'desc' }, take: 200, include: { allocations: { select: { amount: true } } } });
-    return rows.map((r) => this.receiptView({ ...r, allocated: r.allocations.reduce((s, x) => s + toSen(x.amount.toString()), 0n) }));
+    const rows = await this.prisma.profitReceipt.findMany({ orderBy: { createdAt: 'desc' }, take: 200, include: { allocations: { select: { amount: true } }, dividends: { select: { totalAmount: true } } } });
+    return rows.map((r) => this.receiptView({ ...r, allocated: r.allocations.reduce((s, x) => s + toSen(x.amount.toString()), 0n) + r.dividends.reduce((s, x) => s + toSen(x.totalAmount.toString()), 0n) }));
   }
 
   // ───────── returns queue ─────────
@@ -86,9 +86,9 @@ export class ReturnsService {
       const have = r.allocations.reduce((s, x) => s + toSen(x.amount.toString()), 0n);
       const need = toSen(r.profit.toString()) - have;
       if (amount > need) throw new UnprocessableEntityException({ code: 'OVER_ALLOCATION', message: `This return needs only RM ${fromSen(need)} more profit.` });
-      const receipt = await tx.profitReceipt.findUnique({ where: { id: dto.receiptId }, include: { allocations: { select: { amount: true } } } });
+      const receipt = await tx.profitReceipt.findUnique({ where: { id: dto.receiptId }, include: { allocations: { select: { amount: true } }, dividends: { select: { totalAmount: true } } } });
       if (!receipt) throw new NotFoundException({ code: 'NOT_FOUND', message: 'Profit receipt not found.' });
-      const left = toSen(receipt.amount.toString()) - receipt.allocations.reduce((s, x) => s + toSen(x.amount.toString()), 0n);
+      const left = toSen(receipt.amount.toString()) - receipt.allocations.reduce((s, x) => s + toSen(x.amount.toString()), 0n) - receipt.dividends.reduce((s, x) => s + toSen(x.totalAmount.toString()), 0n);
       if (amount > left) throw new UnprocessableEntityException({ code: 'RECEIPT_TOO_SMALL', message: `This receipt has only RM ${fromSen(left)} left to allocate.` });
       await tx.profitAllocation.create({ data: { receiptId: receipt.id, returnId: id, amount: fromSen(amount), createdById: a.id } });
       if (have + amount === toSen(r.profit.toString())) {
