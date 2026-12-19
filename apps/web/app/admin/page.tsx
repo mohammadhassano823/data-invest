@@ -45,7 +45,7 @@ export default function Admin() {
               {d.data?.charts.monthly.map((m) => <div className="col" key={m.month} title={`${m.month}: deposits ${rm(m.deposits)}, withdrawals ${rm(m.withdrawals)}`}><i style={{ height: `${(Number(m.deposits) / max) * 100}%`, background: '#168BFF' }} /><i style={{ height: `${(Number(m.withdrawals) / max) * 100}%`, background: '#F59E0B' }} /></div>)}
             </div>
           )}
-          <small style={{ color: 'var(--muted)' }}>{d.data?.charts.monthly.map((m) => m.month.slice(5)).join(' · ')} — blue: deposits, orange: withdrawals</small>
+          <small style={{ color: 'var(--muted)' }}>Months: {d.data?.charts.monthly.map((m) => m.month).join(' · ')}. Blue = deposits, orange = withdrawals. Hover a bar for the amounts.</small>
         </section>
         <section className="panel"><h2>Investments by plan</h2>
           {d.data?.charts.byPlan.length === 0 ? <p style={{ color: 'var(--muted)' }}>No investments yet.</p> : d.data?.charts.byPlan.map((p) => (

@@ -60,7 +60,7 @@ export const upload = <T = any>(p: string, file: File) => { const f = new FormDa
 
 export const rm = (v: string | number | null | undefined) =>
   `RM ${Number(v ?? 0).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-export const niceDate = (d: string | Date) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+export const niceDate = (d: string | Date | null | undefined) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'After approval');
 
 /** Downloads a file that needs the login (PDF statement, CSV report). */
 export async function download(path: string, fallbackName: string) {

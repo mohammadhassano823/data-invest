@@ -14,6 +14,7 @@ export default function DashboardShell({
   title, role, nav, children,
 }: { title: string; role: Me['role']; nav: NavItem[]; children: React.ReactNode }) {
   const { ready, me, logout } = useAuth();
+  const [menu, setMenu] = useState(false);
   const router = useRouter();
   const path = usePathname();
   const [bell, setBell] = useState<{ unread: number; items: { id: string; title: string; message: string; link: string | null; read: boolean; createdAt: string }[] }>({ unread: 0, items: [] });
@@ -53,7 +54,7 @@ export default function DashboardShell({
   return (
     <div className="dash">
       <aside className="side">
-        <div className="logo-wrap"><Logo size={26} /></div>
+        <Link href="/" className="logo-wrap" aria-label="Go to the home page" style={{ display: 'block' }}><Logo size={26} /></Link>
         {nav.map((n, idx) => {
           const heading = n.group && n.group !== nav[idx - 1]?.group ? <div key={`g-${n.group}`} className="nav-group">{n.group}</div> : null;
           const on = n.href ? (n.href === path || (n.href.length > role.length + 2 && path.startsWith(n.href + '/'))) : !!n.active;
@@ -89,7 +90,16 @@ export default function DashboardShell({
                 </div>
               ) : null}
             </span>
-            <span className="who"><span className="avatar">{initialsOf(name)}</span>{name}<Icon name="down" size={14} /></span>
+            <span className="who" style={{ position: 'relative', cursor: 'pointer' }} tabIndex={0} role="button" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)} onBlur={() => setTimeout(() => setMenu(false), 150)}>
+              <span className="avatar">{initialsOf(name)}</span>{name}<Icon name="down" size={14} />
+              {menu ? (
+                <div className="user-menu" role="menu" onClick={(e) => e.stopPropagation()}>
+                  <Link href="/" role="menuitem">Home page</Link>
+                  <Link href={role === 'SUPER_ADMIN' ? '/admin/settings' : role === 'AGENT' ? '/agent/profile' : '/investor/profile'} role="menuitem">{role === 'SUPER_ADMIN' ? 'Settings' : role === 'AGENT' ? 'My profile' : 'My profile'}</Link>
+                  <a href="#" role="menuitem" onClick={async (e) => { e.preventDefault(); await logout(); router.replace('/login'); }}>Log out</a>
+                </div>
+              ) : null}
+            </span>
           </div>
         </header>
         {children}

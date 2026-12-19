@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
 import { Empty, Err, Field, Note, Pill, Spinner } from '@/components/dash/ui';
 import { download, niceDate, post, rm } from '@/lib/api';
@@ -66,11 +66,11 @@ export default function MoneyRecords() {
         {l.data?.rows.length === 0 ? <Empty>No money records match.</Empty> : (
           <div className="dtable-wrap"><table className="dtable"><thead><tr><th>Date</th><th>Reference</th><th>Type</th><th>From</th><th>To</th><th>Amount</th><th>Linked</th><th>Created by</th><th /></tr></thead><tbody>
             {l.data?.rows.map((r) => (
-              <>
-                <tr key={r.id}><td>{niceDate(r.date)}</td><td>{r.reference}{r.reversedBy ? <div style={{ fontSize: 12, color: '#b42318' }}>Reversed by {r.reversedBy}</div> : null}</td><td><Pill text={r.type} /></td><td style={{ maxWidth: 180 }}>{r.from}</td><td style={{ maxWidth: 180 }}>{r.to}</td><td><b>{rm(r.amount)}</b></td><td>{r.linkedType ?? '—'}</td><td>{r.createdBy}</td>
+              <Fragment key={r.id}>
+                <tr><td>{niceDate(r.date)}</td><td>{r.reference}{r.reversedBy ? <div style={{ fontSize: 12, color: '#b42318' }}>Reversed by {r.reversedBy}</div> : null}</td><td><Pill text={r.type} /></td><td style={{ maxWidth: 180 }}>{r.from}</td><td style={{ maxWidth: 180 }}>{r.to}</td><td><b>{rm(r.amount)}</b></td><td>{r.linkedType ?? '—'}</td><td>{r.createdBy}</td>
                   <td style={{ whiteSpace: 'nowrap' }}><button className="btn" onClick={() => setView(view === r.id ? null : r.id)}>View</button>{!r.reversedBy && !r.isReversal ? <> <button className="btn" onClick={() => reverse(r)}>Reverse</button></> : null}</td></tr>
                 {view === r.id ? <tr key={`${r.id}-v`}><td colSpan={9}><b>{r.description ?? '—'}</b>{r.reason ? <div>Reason: {r.reason}</div> : null}{r.linkedId ? <div style={{ fontSize: 12 }}>Linked record: {r.linkedType} {r.linkedId}</div> : null}</td></tr> : null}
-              </>
+              </Fragment>
             ))}
           </tbody></table></div>
         )}

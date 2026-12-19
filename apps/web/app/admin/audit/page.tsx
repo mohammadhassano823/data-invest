@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
 import { Empty, Err, Spinner } from '@/components/dash/ui';
 import { download } from '@/lib/api';
@@ -32,10 +32,10 @@ export default function Audit() {
         {l.data?.rows.length === 0 ? <Empty>No entries match.</Empty> : (
           <div className="dtable-wrap"><table className="dtable"><thead><tr><th>Time (Malaysia)</th><th>Person</th><th>Action</th><th>Record</th><th>Reason</th><th>IP address</th><th /></tr></thead><tbody>
             {l.data?.rows.map((r) => (
-              <>
-                <tr key={r.id}><td>{stamp(r.createdAt)}</td><td>{r.actorEmail}<div style={{ fontSize: 12, color: 'var(--muted)' }}>{r.actorRole}</div></td><td><b>{r.action}</b></td><td>{r.recordType} <small>{r.recordId?.slice(0, 8)}</small></td><td>{r.reason ?? '—'}</td><td>{r.ipAddress ?? '—'}</td><td>{r.oldValue || r.newValue ? <button className="btn" onClick={() => setOpen(open === r.id ? null : r.id)}>{open === r.id ? 'Hide' : 'Details'}</button> : null}</td></tr>
+              <Fragment key={r.id}>
+                <tr><td>{stamp(r.createdAt)}</td><td>{r.actorEmail}<div style={{ fontSize: 12, color: 'var(--muted)' }}>{r.actorRole}</div></td><td><b>{r.action}</b></td><td>{r.recordType} <small>{r.recordId?.slice(0, 8)}</small></td><td>{r.reason ?? '—'}</td><td>{r.ipAddress ?? '—'}</td><td>{r.oldValue || r.newValue ? <button className="btn" onClick={() => setOpen(open === r.id ? null : r.id)}>{open === r.id ? 'Hide' : 'Details'}</button> : null}</td></tr>
                 {open === r.id ? <tr key={`${r.id}-d`}><td colSpan={7}><div className="grid-2"><div><b>Old value</b><pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{JSON.stringify(r.oldValue, null, 2) ?? '—'}</pre></div><div><b>New value</b><pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{JSON.stringify(r.newValue, null, 2) ?? '—'}</pre></div></div></td></tr> : null}
-              </>
+              </Fragment>
             ))}
           </tbody></table></div>
         )}

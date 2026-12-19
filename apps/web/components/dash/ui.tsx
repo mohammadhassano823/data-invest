@@ -46,7 +46,7 @@ export function Pager({ page, pages, total, setPage }: { page: number; pages: nu
 
 /** A labelled field with its error shown beside it. */
 export function Field({ label, error, required, children }: { label: string; error?: string | null; required?: boolean; children: ReactNode }) {
-  return <label className="field"><span className={required ? 'req' : ''}>{label}</span>{children}{error ? <div className="err">{error}</div> : null}</label>;
+  return <label className="dfield"><span className={required ? 'req' : ''}>{label}</span>{children}{error ? <div className="err">{error}</div> : null}</label>;
 }
 
 /** Status names and colours are the same on every panel. */

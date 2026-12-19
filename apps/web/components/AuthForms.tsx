@@ -133,7 +133,7 @@ export function RegisterForm() {
         <label className="field"><Icon name="lock" size={18} /><input type="password" placeholder="Confirm password" aria-label="Confirm password" value={f.confirmPassword} onChange={set('confirmPassword')} autoComplete="new-password" required /></label>
         <label className="field"><Icon name="share" size={18} /><input placeholder="Referral code (optional)" aria-label="Referral code" value={f.referralCode} onChange={set('referralCode')} /></label>
         <div className="row-between" style={{ justifyContent: 'flex-start' }}>
-          <label style={{ textAlign: 'left' }}><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /> I accept the <Link href="/terms">Terms</Link>, the <Link href="/privacy">Privacy Policy</Link> and the <Link href="/risk-disclosure">Risk Disclosure</Link>. I understand returns are not guaranteed.</label>
+          <label className="agree"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /><span>I accept the <Link href="/terms">Terms</Link>, the <Link href="/privacy">Privacy Policy</Link> and the <Link href="/risk-disclosure">Risk Disclosure</Link>. I understand returns are not guaranteed.</span></label>
         </div>
         <Err>{error}</Err>
         <button className="btn btn-gold btn-block" disabled={busy || !agree} type="submit">{busy ? 'Please wait…' : 'Create Account'}</button>
