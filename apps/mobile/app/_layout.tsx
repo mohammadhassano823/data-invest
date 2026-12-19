@@ -22,6 +22,11 @@ function Routes() {
         <Stack.Screen name="withdraw" options={{ headerShown: true, title: 'Withdraw', headerTintColor: C.navy }} />
         <Stack.Screen name="bank" options={{ headerShown: true, title: 'Bank accounts', headerTintColor: C.navy }} />
         <Stack.Screen name="kyc" options={{ headerShown: true, title: 'Verify identity', headerTintColor: C.navy }} />
+        <Stack.Screen name="portfolio" options={{ headerShown: true, title: 'Profit and loss', headerTintColor: C.navy }} />
+        <Stack.Screen name="notifications" options={{ headerShown: true, title: 'Notifications', headerTintColor: C.navy }} />
+        <Stack.Screen name="support" options={{ headerShown: true, title: 'Help and complaints', headerTintColor: C.navy }} />
+        <Stack.Screen name="reports" options={{ headerShown: true, title: 'Business reports', headerTintColor: C.navy }} />
+        <Stack.Screen name="security" options={{ headerShown: true, title: 'Security', headerTintColor: C.navy }} />
         <Stack.Screen name="transactions" options={{ headerShown: true, title: 'Transactions', headerTintColor: C.navy }} />
       </Stack.Protected>
     </Stack>
