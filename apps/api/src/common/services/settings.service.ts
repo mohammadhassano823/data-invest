@@ -29,6 +29,16 @@ export const SETTING_DEFAULTS = {
   'company.address': '',
   'company.phone': '',
   'company.email': '',
+  'company.officeHours': '',
+  'company.mapLink': '',
+  'company.registrationNumber': '',
+  'company.licenceDetails': '',
+  'company.mission': '',
+  'messages.emailFooter': 'This is an automatic message from DataInvest. Please do not reply to it.',
+  'messages.otpSubject': 'Your DataInvest verification code',
+  'messages.maintenanceTitle': 'Scheduled maintenance',
+  'deposits.min': '0.00',
+  'deposits.max': '0.00',
 } as const;
 
 export type SettingKey = keyof typeof SETTING_DEFAULTS;

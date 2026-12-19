@@ -61,7 +61,7 @@ export class OtpService {
 
     await this.mail.send(
       email,
-      'Your DataInvest verification code',
+      await this.settings.get('messages.otpSubject'),
       `Your code to ${PURPOSE_TEXT[params.purpose]} is ${code}. It is valid for ${minutes} minutes. Never share this code with anyone.`,
     );
     return { resendAfterSeconds: resendSeconds, validMinutes: minutes };

@@ -18,7 +18,8 @@ type Actor = { id: string; role: Role };
 export const EDITABLE: SettingKey[] = [
   'money.withdrawalMin', 'money.withdrawalMax', 'money.withdrawalFee', 'money.withdrawalProcessingText', 'money.unpaidExpiryHours',
   'investments.coolingOffDays', 'support.complaintDays', 'system.maintenanceNotice',
-  'company.name', 'company.address', 'company.phone', 'company.email',
+  'company.name', 'company.address', 'company.phone', 'company.email', 'company.officeHours', 'company.mapLink', 'company.registrationNumber', 'company.licenceDetails', 'company.mission',
+  'messages.emailFooter', 'messages.otpSubject', 'security.otpMinutes', 'security.otpMaxTries', 'system.minAppVersion',
   'security.sessionDays', 'security.loginMaxTries', 'security.lockMinutes',
 ];
 

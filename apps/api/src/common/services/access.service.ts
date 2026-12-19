@@ -19,11 +19,28 @@ export class AccessService {
       throw new ForbiddenException({ code: 'KYC_REQUIRED', message: 'Please complete identity verification (KYC) first.' });
     }
     await this.realMoney.assertOpen();
+    const pending = await this.legalPending(userId);
+    if (pending.length) {
+      throw new ForbiddenException({ code: 'LEGAL_REACCEPT', message: 'Our legal documents were updated. Please read and accept the new versions before making a request.', documents: pending });
+    }
     return user.investor;
   }
 
   /** Viewing needs no KYC. */
   async investorOf(userId: string) {
     return this.prisma.investor.findUniqueOrThrow({ where: { userId } });
+  }
+
+  /** Documents the user accepted before, where a newer published version now exists (PDF 7.1). */
+  async legalPending(userId: string) {
+    const out: { id: string; type: string; version: number; title: string }[] = [];
+    for (const type of ['TERMS', 'PRIVACY', 'RISK_DISCLOSURE'] as const) {
+      const latest = await this.prisma.legalDocument.findFirst({ where: { type, status: 'PUBLISHED' }, orderBy: { version: 'desc' } });
+      if (!latest) continue;
+      const mine = await this.prisma.consent.findMany({ where: { userId, document: { type } }, include: { document: { select: { version: true } } } });
+      if (mine.length === 0) continue; // never accepted this type (legacy account)
+      if (!mine.some((c) => c.document.version >= latest.version)) out.push({ id: latest.id, type, version: latest.version, title: latest.title });
+    }
+    return out;
   }
 }

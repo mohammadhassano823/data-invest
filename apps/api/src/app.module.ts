@@ -23,6 +23,8 @@ import { KycModule } from './kyc/kyc.module';
 import { WithdrawalsModule } from './withdrawals/withdrawals.module';
 import { SharesModule } from './shares/shares.module';
 import { PortfolioModule } from './portfolio/portfolio.module';
+import { ContentModule } from './content/content.module';
+import { JobsModule } from './jobs/jobs.module';
 import { HealthController } from './health/health.controller';
 import { PrismaModule } from './prisma/prisma.module';
 
@@ -43,6 +45,8 @@ import { PrismaModule } from './prisma/prisma.module';
     AgentModule,
     SecurityModule,
     SupportModule,
+    ContentModule,
+    JobsModule,
     JwtModule.register({}),
     ScheduleModule.forRoot(),
     ThrottlerModule.forRoot({
