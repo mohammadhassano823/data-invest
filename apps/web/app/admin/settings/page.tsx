@@ -10,6 +10,7 @@ type S = { editable: string[]; values: Record<string, string | number> };
 type Rc = { id: string; ranAt: string; ok: boolean; details: { cash: string; owedToInvestors: string; problems: string[] } };
 const NAME: Record<string, string> = {
   'company.name': 'Company name', 'company.address': 'Address', 'company.phone': 'Phone', 'company.email': 'Email (enquiries are sent here)', 'company.officeHours': 'Office hours', 'company.mapLink': 'Map link', 'company.registrationNumber': 'Company registration number', 'company.licenceDetails': 'Licence details (only what the client supplied)', 'company.mission': 'Mission',
+  'business.activity': 'What the business does', 'business.type': 'Business type (ONLINE, OFFLINE or BOTH)', 'business.website': 'Business website', 'business.location': 'Where the business is', 'business.useOfFunds': 'How investors\' money is used', 'business.howProfitIsMade': 'How profit is made', 'business.risks': 'Main risks',
   'money.withdrawalMin': 'Smallest withdrawal (RM)', 'money.withdrawalMax': 'Largest withdrawal (RM, 0 = no limit)', 'money.withdrawalFee': 'Withdrawal fee (RM)', 'money.withdrawalProcessingText': 'Processing time shown to investors', 'money.unpaidExpiryHours': 'Hours before an unpaid request expires',
   'investments.coolingOffDays': 'Days an investor can cancel after activation (0 = never)', 'support.complaintDays': 'Days to answer a complaint',
   'security.otpMinutes': 'Minutes a code stays valid', 'security.otpMaxTries': 'Tries allowed for a code', 'security.sessionDays': 'Days a login lasts', 'security.loginMaxTries': 'Wrong passwords before lock', 'security.lockMinutes': 'Minutes an account stays locked',
@@ -18,6 +19,7 @@ const NAME: Record<string, string> = {
 };
 const GROUPS: [string, string[]][] = [
   ['Company', ['company.name', 'company.address', 'company.phone', 'company.email', 'company.officeHours', 'company.mapLink', 'company.registrationNumber', 'company.licenceDetails', 'company.mission']],
+  ['Business shown to investors', ['business.activity', 'business.type', 'business.website', 'business.location', 'business.useOfFunds', 'business.howProfitIsMade', 'business.risks']],
   ['Money', ['money.withdrawalMin', 'money.withdrawalMax', 'money.withdrawalFee', 'money.withdrawalProcessingText', 'money.unpaidExpiryHours', 'investments.coolingOffDays', 'support.complaintDays']],
   ['Security', ['security.otpMinutes', 'security.otpMaxTries', 'security.loginMaxTries', 'security.lockMinutes', 'security.sessionDays']],
   ['Messages', ['messages.otpSubject', 'messages.emailFooter']],

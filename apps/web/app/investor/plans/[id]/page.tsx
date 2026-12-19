@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import DashboardShell from '@/components/DashboardShell';
+import BusinessInfo from '@/components/site/BusinessInfo';
 import { Err, KycBanner, Spinner } from '@/components/dash/ui';
 import { post, niceDate, rm } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -56,6 +57,7 @@ export default function PlanDetail() {
         <section className="panel page-stack" style={{ maxWidth: 760 }}>
           <ol className="steps" aria-label="Steps">{STEPS.map((n, i) => <li key={n} className={step === i + 1 ? 'on' : step > i + 1 ? 'done' : ''}><span>{step > i + 1 ? '✓' : i + 1}</span>{n}</li>)}</ol>
 
+          {step === 2 ? <BusinessInfo /> : null}
           {step === 1 ? (
             <form className="dform" onSubmit={preview}>
               <h2>Step 1. Choose your amount</h2>

@@ -309,3 +309,13 @@ export type MonthlyReport = Prisma.MonthlyReportModel
  * 
  */
 export type ReconciliationRun = Prisma.ReconciliationRunModel
+/**
+ * Model BusinessUnit
+ * 
+ */
+export type BusinessUnit = Prisma.BusinessUnitModel
+/**
+ * Model BusinessEntry
+ * 
+ */
+export type BusinessEntry = Prisma.BusinessEntryModel

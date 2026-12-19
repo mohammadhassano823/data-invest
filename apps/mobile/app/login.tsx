@@ -22,6 +22,7 @@ export default function Login() {
       <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="password" />
       <ErrorText>{error}</ErrorText>
       <Button title="Log in" onPress={submit} busy={busy} disabled={!email || !password} />
+      <Button title="Forgot password?" kind="ghost" onPress={() => router.push('/forgot')} />
       <Button title="Create an account" kind="ghost" onPress={() => router.replace('/register')} />
     </Screen>
   );

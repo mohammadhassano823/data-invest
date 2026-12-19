@@ -28,6 +28,7 @@ export const adminNav = [
   { group: 'Investments', icon: 'chart', label: 'Investments', href: '/admin/investments', badge: 'investments' },
   { group: 'Investments', icon: 'coin', label: 'Profit & Returns', href: '/admin/profit' },
   { group: 'Investments', icon: 'coin', label: 'Business Capital', href: '/admin/capital' },
+  { group: 'Investments', icon: 'chart', label: 'Business Accounts', href: '/admin/business' },
   { group: 'Investments', icon: 'plans', label: 'Shares', href: '/admin/shares', badge: 'shares' },
   { group: 'Payments', icon: 'deposit', label: 'Deposits', href: '/admin/deposits', badge: 'deposits' },
   { group: 'Payments', icon: 'coin', label: 'Withdrawals', href: '/admin/withdrawals', badge: 'withdrawals' },

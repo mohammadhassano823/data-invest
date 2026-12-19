@@ -1,4 +1,6 @@
 'use client';
+import BusinessInfo from '@/components/site/BusinessInfo';
+import BusinessResults from '@/components/site/BusinessResults';
 import DashboardShell from '@/components/DashboardShell';
 import { Empty, Err, Spinner } from '@/components/dash/ui';
 import { niceDate, rm } from '@/lib/api';
@@ -13,6 +15,8 @@ export default function Reports() {
   const l = useLoad<R[]>('/reports');
   return (
     <DashboardShell title="Business Reports" role="INVESTOR" nav={investorNav}>
+      <BusinessInfo />
+      <BusinessResults />
       <Err>{l.error}</Err>{l.busy && !l.data ? <Spinner /> : null}
       {l.data?.length === 0 ? <Empty>No report has been published yet.</Empty> : l.data?.map((r) => (
         <section className="panel" key={r.id} style={{ marginBottom: 16 }}>

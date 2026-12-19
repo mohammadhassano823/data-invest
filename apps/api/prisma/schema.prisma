@@ -1197,3 +1197,40 @@ model ReconciliationRun {
   details   Json
   @@index([ranAt])
 }
+
+
+// ───────────────────────────── Business accounts ─────────────────────────────
+// Every real income, cost and loss of each business unit (online or offline), with proof.
+// Rows are never changed or deleted. A mistake is fixed by a reversal row (reversesId) and a new entry.
+model BusinessUnit {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  mode        String // ONLINE | OFFLINE
+  description String   @default("")
+  location    String   @default("")
+  website     String   @default("")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  entries     BusinessEntry[]
+}
+
+model BusinessEntry {
+  id           String       @id @default(uuid())
+  reference    String       @unique
+  unitId       String
+  unit         BusinessUnit @relation(fields: [unitId], references: [id])
+  kind         String // INCOME | EXPENSE | LOSS
+  category     String
+  description  String
+  amount       Decimal      @db.Decimal(18, 2)
+  entryDate    DateTime     @db.Date
+  proofKey     String
+  reversesId   String?      @unique
+  reason       String?
+  recordedById String
+  createdAt    DateTime     @default(now())
+
+  @@index([unitId, entryDate])
+}

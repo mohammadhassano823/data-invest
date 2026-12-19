@@ -36,11 +36,20 @@ export class ContentService {
     const banners = await this.prisma.banner.findMany({ where: { status: 'PUBLISHED' }, orderBy: { position: 'asc' } });
     return {
       company: { name, address, phone, email, officeHours: hours, mapLink: map, registrationNumber: regNo, licenceDetails: licence, mission },
+      business: await this.businessInfo(),
       logoUrl: logoKey ? this.storage.signedUrl(logoKey, 3600) : null,
       maintenanceNotice: notice || null,
       banners: banners.map((b) => ({ id: b.id, title: b.title, link: b.link, imageUrl: b.imageKey ? this.storage.signedUrl(b.imageKey, 3600) : null })),
       realMoneyOpen: rm.open, testMode: env.testMode, sharesEnabled: sharesOn,
     };
+  }
+
+  /** Where the money is used. Only what the admin has written; nothing is filled in by the system. */
+  async businessInfo() {
+    const [activity, type, website, location, useOfFunds, howProfitIsMade, risks] = await Promise.all(
+      ['business.activity', 'business.type', 'business.website', 'business.location', 'business.useOfFunds', 'business.howProfitIsMade', 'business.risks'].map((k) => this.settings.get(k as never)),
+    ) as string[];
+    return { activity, type, website, location, useOfFunds, howProfitIsMade, risks, filledIn: !!(activity || useOfFunds || howProfitIsMade) };
   }
 
   /** The oldest app version that may still be used. The app asks for an update when it is older. */

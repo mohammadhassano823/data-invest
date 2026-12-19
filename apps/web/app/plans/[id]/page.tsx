@@ -4,6 +4,7 @@ import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import PageHero from '@/components/PageHero';
 import SiteFooter from '@/components/SiteFooter';
+import BusinessInfo from '@/components/site/BusinessInfo';
 import { METHOD, PAYOUT, type PlanCard } from '@/components/PlanCards';
 import { hasSession, niceDate, post, rm } from '@/lib/api';
 
@@ -61,6 +62,7 @@ export default function PublicPlan() {
           </>
         ) : null}
       </section>
+      <div className="container" style={{ maxWidth: 900, margin: '0 auto', padding: '0 16px 24px' }}><BusinessInfo /></div>
       <SiteFooter />
     </>
   );

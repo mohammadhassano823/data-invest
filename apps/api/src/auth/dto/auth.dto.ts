@@ -66,6 +66,8 @@ export class ResetPasswordDto {
   @IsString() @Matches(/^\d{6}$/) code!: string;
   @IsString() @MaxLength(128) newPassword!: string;
   @IsString() confirmPassword!: string;
+  /** Only for staff accounts that use an authenticator app: they need it as well as the email code. */
+  @IsOptional() @IsString() @MaxLength(20) totp?: string;
 }
 
 export class ChangePasswordDto {

@@ -450,7 +450,9 @@ export const ModelName = {
   IdempotencyKey: 'IdempotencyKey',
   ReferenceCounter: 'ReferenceCounter',
   MonthlyReport: 'MonthlyReport',
-  ReconciliationRun: 'ReconciliationRun'
+  ReconciliationRun: 'ReconciliationRun',
+  BusinessUnit: 'BusinessUnit',
+  BusinessEntry: 'BusinessEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -466,7 +468,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "otpCode" | "legalDocument" | "consent" | "investor" | "agent" | "agentChange" | "privateNote" | "kycSubmission" | "kycDocument" | "bankAccount" | "paymentMethod" | "plan" | "planVersion" | "investment" | "statusHistory" | "returnSchedule" | "investmentLoss" | "profitReceipt" | "profitAllocation" | "deposit" | "withdrawal" | "ledgerAccount" | "journalEntry" | "ledgerLine" | "businessCapitalMovement" | "commissionRule" | "commission" | "shareCategory" | "sharePriceHistory" | "shareOrder" | "shareRegisterEntry" | "shareholding" | "dividend" | "dividendPayout" | "notification" | "notificationDelivery" | "deviceToken" | "announcement" | "supportTicket" | "ticketMessage" | "enquiry" | "websitePage" | "faq" | "banner" | "complianceDocument" | "setting" | "balanceCheck" | "auditLog" | "idempotencyKey" | "referenceCounter" | "monthlyReport" | "reconciliationRun"
+    modelProps: "user" | "session" | "otpCode" | "legalDocument" | "consent" | "investor" | "agent" | "agentChange" | "privateNote" | "kycSubmission" | "kycDocument" | "bankAccount" | "paymentMethod" | "plan" | "planVersion" | "investment" | "statusHistory" | "returnSchedule" | "investmentLoss" | "profitReceipt" | "profitAllocation" | "deposit" | "withdrawal" | "ledgerAccount" | "journalEntry" | "ledgerLine" | "businessCapitalMovement" | "commissionRule" | "commission" | "shareCategory" | "sharePriceHistory" | "shareOrder" | "shareRegisterEntry" | "shareholding" | "dividend" | "dividendPayout" | "notification" | "notificationDelivery" | "deviceToken" | "announcement" | "supportTicket" | "ticketMessage" | "enquiry" | "websitePage" | "faq" | "banner" | "complianceDocument" | "setting" | "balanceCheck" | "auditLog" | "idempotencyKey" | "referenceCounter" | "monthlyReport" | "reconciliationRun" | "businessUnit" | "businessEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4466,6 +4468,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BusinessUnit: {
+      payload: Prisma.$BusinessUnitPayload<ExtArgs>
+      fields: Prisma.BusinessUnitFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BusinessUnitFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BusinessUnitFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload>
+        }
+        findFirst: {
+          args: Prisma.BusinessUnitFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BusinessUnitFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload>
+        }
+        findMany: {
+          args: Prisma.BusinessUnitFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload>[]
+        }
+        create: {
+          args: Prisma.BusinessUnitCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload>
+        }
+        createMany: {
+          args: Prisma.BusinessUnitCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BusinessUnitCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload>[]
+        }
+        delete: {
+          args: Prisma.BusinessUnitDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload>
+        }
+        update: {
+          args: Prisma.BusinessUnitUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload>
+        }
+        deleteMany: {
+          args: Prisma.BusinessUnitDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BusinessUnitUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BusinessUnitUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload>[]
+        }
+        upsert: {
+          args: Prisma.BusinessUnitUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessUnitPayload>
+        }
+        aggregate: {
+          args: Prisma.BusinessUnitAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBusinessUnit>
+        }
+        groupBy: {
+          args: Prisma.BusinessUnitGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BusinessUnitGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BusinessUnitCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BusinessUnitCountAggregateOutputType> | number
+        }
+      }
+    }
+    BusinessEntry: {
+      payload: Prisma.$BusinessEntryPayload<ExtArgs>
+      fields: Prisma.BusinessEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BusinessEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BusinessEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.BusinessEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BusinessEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload>
+        }
+        findMany: {
+          args: Prisma.BusinessEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload>[]
+        }
+        create: {
+          args: Prisma.BusinessEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload>
+        }
+        createMany: {
+          args: Prisma.BusinessEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BusinessEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.BusinessEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload>
+        }
+        update: {
+          args: Prisma.BusinessEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.BusinessEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BusinessEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BusinessEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.BusinessEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BusinessEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.BusinessEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBusinessEntry>
+        }
+        groupBy: {
+          args: Prisma.BusinessEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BusinessEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BusinessEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BusinessEntryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5341,6 +5491,40 @@ export const ReconciliationRunScalarFieldEnum = {
 export type ReconciliationRunScalarFieldEnum = (typeof ReconciliationRunScalarFieldEnum)[keyof typeof ReconciliationRunScalarFieldEnum]
 
 
+export const BusinessUnitScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  mode: 'mode',
+  description: 'description',
+  location: 'location',
+  website: 'website',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BusinessUnitScalarFieldEnum = (typeof BusinessUnitScalarFieldEnum)[keyof typeof BusinessUnitScalarFieldEnum]
+
+
+export const BusinessEntryScalarFieldEnum = {
+  id: 'id',
+  reference: 'reference',
+  unitId: 'unitId',
+  kind: 'kind',
+  category: 'category',
+  description: 'description',
+  amount: 'amount',
+  entryDate: 'entryDate',
+  proofKey: 'proofKey',
+  reversesId: 'reversesId',
+  reason: 'reason',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type BusinessEntryScalarFieldEnum = (typeof BusinessEntryScalarFieldEnum)[keyof typeof BusinessEntryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -6166,6 +6350,8 @@ export type GlobalOmitConfig = {
   referenceCounter?: Prisma.ReferenceCounterOmit
   monthlyReport?: Prisma.MonthlyReportOmit
   reconciliationRun?: Prisma.ReconciliationRunOmit
+  businessUnit?: Prisma.BusinessUnitOmit
+  businessEntry?: Prisma.BusinessEntryOmit
 }
 
 /* Types for Logging */

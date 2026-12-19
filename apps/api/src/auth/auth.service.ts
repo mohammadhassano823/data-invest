@@ -312,6 +312,16 @@ export class AuthService {
 
   async resetPassword(dto: ResetPasswordDto, ctx: Ctx) {
     this.checkPasswords(dto.newPassword, dto.confirmPassword, dto.email);
+    // A staff account that uses an authenticator app needs it here too, so an email break-in alone cannot take the account.
+    const target = await this.prisma.user.findUnique({ where: { email: dto.email } });
+    if (target && isStaff(target.role) && target.totpEnabledAt) {
+      if (!dto.totp) return { totpRequired: true };
+      if (!(await this.totp.verifyLogin(target, dto.totp))) throw new BadRequestException({ code: 'TOTP_INVALID', field: 'totp', message: 'The authenticator code is not correct.' });
+    }
+    // Refused before the email code is used up, so the person can simply type a different password.
+    if (target && (await verifyPassword(target.passwordHash, dto.newPassword))) {
+      throw new BadRequestException({ code: 'VALIDATION', field: 'newPassword', message: 'Please choose a password you have not used on this account before.' });
+    }
     const { userId } = await this.otp.verify({ purpose: 'PASSWORD_RESET', email: dto.email, code: dto.code });
     const user = await this.prisma.user.findFirst({ where: { id: userId ?? undefined, email: dto.email } });
     if (!user) throw new BadRequestException({ code: 'OTP_INVALID', message: 'That code is wrong or has expired. Please ask for a new code.' });

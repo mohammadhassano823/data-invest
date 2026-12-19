@@ -3,7 +3,7 @@ import { todayMY } from '@datainvest/shared';
 import { Prisma } from '../../generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 
-export type RefPrefix = 'DEP' | 'WDR' | 'INV' | 'RET' | 'PRF' | 'JRN' | 'COM' | 'SHO' | 'TKT' | 'CAP';
+export type RefPrefix = 'DEP' | 'WDR' | 'INV' | 'RET' | 'PRF' | 'JRN' | 'COM' | 'SHO' | 'TKT' | 'CAP' | 'BIZ';
 
 /** Unique, readable reference showing type and date, e.g. DEP-20261215-000123. */
 @Injectable()

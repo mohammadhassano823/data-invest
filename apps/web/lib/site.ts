@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 export interface Site {
   company: { name: string; address: string; phone: string; email: string; officeHours: string; mapLink: string; registrationNumber: string; licenceDetails: string; mission: string };
+  business: { activity: string; type: string; website: string; location: string; useOfFunds: string; howProfitIsMade: string; risks: string; filledIn: boolean };
   logoUrl: string | null; maintenanceNotice: string | null; banners: { id: string; title: string; link: string | null; imageUrl: string | null }[];
   realMoneyOpen: boolean; testMode: boolean; sharesEnabled: boolean;
 }

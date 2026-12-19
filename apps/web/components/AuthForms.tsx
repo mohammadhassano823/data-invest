@@ -34,6 +34,8 @@ export function LoginForm() {
   const [totp, setTotp] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [justReset, setJustReset] = useState(false);
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('reset') === '1') setJustReset(true); }, []);
 
   async function go(t: Parameters<typeof finishLogin>[0] | null) {
     const m = t ? await finishLogin(t) : null;
@@ -64,7 +66,8 @@ export function LoginForm() {
           <>
             <label className="field"><Icon name="mail" size={18} /><input type="email" placeholder="Email Address" aria-label="Email address" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required /></label>
             <label className="field"><Icon name="lock" size={18} /><input type="password" placeholder="Password" aria-label="Password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required /></label>
-            <div className="row-between"><span /><Link href="/forgot-password">Forgot Password?</Link></div>
+            {justReset ? <div className="form-note" role="status">Your password was changed. Please log in with the new password.</div> : null}
+        <div className="row-between"><span /><Link href="/forgot-password">Forgot Password?</Link></div>
           </>
         ) : (
           <label className="field"><Icon name="lock" size={18} /><input inputMode="numeric" maxLength={6} placeholder="6-digit code" aria-label="Code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} required /></label>
@@ -150,6 +153,8 @@ export function ForgotForm() {
   const [code, setCode] = useState('');
   const [pw, setPw] = useState('');
   const [pw2, setPw2] = useState('');
+  const [totp, setTotp] = useState('');
+  const [needTotp, setNeedTotp] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const e = email.trim().toLowerCase();
@@ -160,7 +165,7 @@ export function ForgotForm() {
   }
   async function reset(ev: React.FormEvent) {
     ev.preventDefault(); setBusy(true); setError(null);
-    try { await post('/auth/reset-password', { email: e, code, newPassword: pw, confirmPassword: pw2 }); router.replace('/login'); } catch (x) { setError(msg(x)); } finally { setBusy(false); }
+    try { const r = await post<{ totpRequired?: boolean }>('/auth/reset-password', { email: e, code, newPassword: pw, confirmPassword: pw2, ...(totp ? { totp } : {}) }); if (r?.totpRequired) { setNeedTotp(true); setError('Enter the code from your authenticator app as well.'); } else router.replace('/login?reset=1'); } catch (x) { setError(msg(x)); } finally { setBusy(false); }
   }
 
   return step === 'email' ? (

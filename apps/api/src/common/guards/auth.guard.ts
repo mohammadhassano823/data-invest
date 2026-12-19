@@ -43,7 +43,7 @@ export class AuthGuard implements CanActivate {
 
     let payload: { sub: string; sid: string };
     try {
-      payload = await this.jwt.verifyAsync(token, { secret: env.jwtAccessSecret });
+      payload = await this.jwt.verifyAsync(token, { secret: env.jwtAccessSecret, algorithms: ['HS256'] });
     } catch {
       throw new UnauthorizedException({ code: 'TOKEN_EXPIRED', message: 'Your session has ended. Please log in again.' });
     }

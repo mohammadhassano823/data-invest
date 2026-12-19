@@ -104,7 +104,9 @@ export const ModelName = {
   IdempotencyKey: 'IdempotencyKey',
   ReferenceCounter: 'ReferenceCounter',
   MonthlyReport: 'MonthlyReport',
-  ReconciliationRun: 'ReconciliationRun'
+  ReconciliationRun: 'ReconciliationRun',
+  BusinessUnit: 'BusinessUnit',
+  BusinessEntry: 'BusinessEntry'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -957,6 +959,40 @@ export const ReconciliationRunScalarFieldEnum = {
 } as const
 
 export type ReconciliationRunScalarFieldEnum = (typeof ReconciliationRunScalarFieldEnum)[keyof typeof ReconciliationRunScalarFieldEnum]
+
+
+export const BusinessUnitScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  mode: 'mode',
+  description: 'description',
+  location: 'location',
+  website: 'website',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BusinessUnitScalarFieldEnum = (typeof BusinessUnitScalarFieldEnum)[keyof typeof BusinessUnitScalarFieldEnum]
+
+
+export const BusinessEntryScalarFieldEnum = {
+  id: 'id',
+  reference: 'reference',
+  unitId: 'unitId',
+  kind: 'kind',
+  category: 'category',
+  description: 'description',
+  amount: 'amount',
+  entryDate: 'entryDate',
+  proofKey: 'proofKey',
+  reversesId: 'reversesId',
+  reason: 'reason',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+} as const
+
+export type BusinessEntryScalarFieldEnum = (typeof BusinessEntryScalarFieldEnum)[keyof typeof BusinessEntryScalarFieldEnum]
 
 
 export const SortOrder = {
