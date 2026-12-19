@@ -11,7 +11,7 @@ type Unit = { id: string; name: string; mode: string; description: string; locat
 type Sum = { units: Unit[]; total: Tot; monthKeys: string[]; note: string };
 type Entry = { id: string; reference: string; unit: string; mode: string; kind: string; category: string; description: string; amount: string; entryDate: string; isReversal: boolean; reversed: boolean; reason: string | null };
 const Net = ({ t }: { t: Tot }) => <b className={t.netIsLoss ? 'lossc' : 'gain'}>{t.netIsLoss ? '−' : ''}{rm(t.net.replace('-', ''))}</b>;
-const CATS: Record<string, string[]> = { INCOME: ['Rent', 'Hosting fees', 'Power and internet charges', 'Other income'], EXPENSE: ['Electricity', 'Internet lines', 'Staff', 'Repairs', 'Equipment', 'Building rent', 'Insurance', 'Other cost'], LOSS: ['Equipment written off', 'Customer did not pay', 'Outage compensation', 'Other loss'] };
+const CATS: Record<string, string[]> = { INCOME: ['Server rack rent', 'Pay-per-bandwidth (extra traffic)', 'Backend support (monitoring, recovery)', 'Other income'], EXPENSE: ['Power / electricity', 'Maintenance', 'Internet lines', 'Staff', 'Equipment', 'Building rent', 'Insurance', 'Other cost'], LOSS: ['Equipment written off', 'Customer did not pay', 'Outage compensation', 'Other loss'] };
 
 export default function BusinessAccounts() {
   const sum = useLoad<Sum>('/admin/business/summary');
@@ -19,7 +19,7 @@ export default function BusinessAccounts() {
   const ent = useLoad<Entry[]>(`/admin/business/entries?unitId=${q.unitId}&month=${q.month}&kind=${q.kind}`);
   const pg = usePaged(ent.data ?? []);
   const [u, setU] = useState({ name: '', mode: 'OFFLINE', description: '', location: '', website: '' });
-  const [e, setE] = useState({ unitId: '', kind: 'INCOME', category: 'Rent', description: '', amount: '', entryDate: new Date().toISOString().slice(0, 10), file: null as File | null });
+  const [e, setE] = useState({ unitId: '', kind: 'INCOME', category: 'Server rack rent', description: '', amount: '', entryDate: new Date().toISOString().slice(0, 10), file: null as File | null });
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
   const run = async (fn: () => Promise<unknown>, done: string) => { setError(null); setOk(null); try { await fn(); setOk(done); await Promise.all([sum.reload(), ent.reload()]); } catch (x) { setError(x instanceof Error ? x.message : 'Could not save.'); } };
