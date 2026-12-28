@@ -50,3 +50,14 @@ Backend: enum migration, holdings module, allocation service, mandatory invite c
 
 ## 8. Recommendation
 Do not implement Model B financial logic yet. Next: Paul's answers and a lawyer's opinion. Safe work under any model after approval: mandatory agent invitation code, daily-plan clone and KL-time tests, replacement of the fixed-return sample text with "sample only, not a promise". Then, once the model is confirmed, additive migrations for holdings, trades and allocation.
+
+---
+## Addendum (28 Dec 2026): client clarification, no trading, no portfolio
+The client says the platform does NOT buy, trade or manage shares. The company only tells customers it is invested in other share companies. Therefore: **no holdings register, trades, valuation, broker or portfolio module will be built.** Section 2 to 4 of this document (portfolio, trades, pro-rata distribution of share gains) are withdrawn. What stays in scope: investment plans, customer investments, returns, admin management, agent code registration with OTP, daily plans, agents and commissions, reports, audit trail.
+
+What this means for the existing system:
+1. The current platform already covers this scope. Returns are paid only after the admin records a real **profit receipt with proof** and allocates it to a due return (rule 8). If no real profit is recorded, returns cannot be paid. This protects the company and investors, and it stays.
+2. The statement "we are invested in other companies" is a factual claim shown to the public. It must be true and provable (written by the company in Admin Settings, "Business shown to investors", with documents on file). We will not invent company names or performance.
+3. Open issue the client must answer: **where does the money for returns come from?** If the company really holds shares, the source is dividends or sale gains it actually receives, which are recorded as profit receipts with bank/broker proof. A fixed promise such as RM100 becoming RM180 in 28 days is not backed by that source. Paying returns from new investors' deposits would be a Ponzi structure; the system blocks it (`RETURN_POOL` can only be funded by profit receipts or owner contributions) and we will not weaken that.
+4. Legal blockers in section 5 still apply (public fund raising, investment scheme, possible deposit-taking). Real-money mode stays OFF.
+5. Remaining safe work (after approval): mandatory agent invitation code, daily-plan clone and KL-time tests, replace the fixed-return sample text with "sample only, not a promise", make plan screens say "projected, not guaranteed".
