@@ -35,6 +35,7 @@ export type AgentMinAggregateOutputType = {
   businessAddress: string | null
   rejectionReason: string | null
   referralCode: string | null
+  recruitedByAgentId: string | null
   status: $Enums.AgentStatus | null
   approvedAt: Date | null
   createdAt: Date | null
@@ -52,6 +53,7 @@ export type AgentMaxAggregateOutputType = {
   businessAddress: string | null
   rejectionReason: string | null
   referralCode: string | null
+  recruitedByAgentId: string | null
   status: $Enums.AgentStatus | null
   approvedAt: Date | null
   createdAt: Date | null
@@ -69,6 +71,7 @@ export type AgentCountAggregateOutputType = {
   businessAddress: number
   rejectionReason: number
   referralCode: number
+  recruitedByAgentId: number
   status: number
   approvedAt: number
   createdAt: number
@@ -88,6 +91,7 @@ export type AgentMinAggregateInputType = {
   businessAddress?: true
   rejectionReason?: true
   referralCode?: true
+  recruitedByAgentId?: true
   status?: true
   approvedAt?: true
   createdAt?: true
@@ -105,6 +109,7 @@ export type AgentMaxAggregateInputType = {
   businessAddress?: true
   rejectionReason?: true
   referralCode?: true
+  recruitedByAgentId?: true
   status?: true
   approvedAt?: true
   createdAt?: true
@@ -122,6 +127,7 @@ export type AgentCountAggregateInputType = {
   businessAddress?: true
   rejectionReason?: true
   referralCode?: true
+  recruitedByAgentId?: true
   status?: true
   approvedAt?: true
   createdAt?: true
@@ -212,6 +218,7 @@ export type AgentGroupByOutputType = {
   businessAddress: string | null
   rejectionReason: string | null
   referralCode: string | null
+  recruitedByAgentId: string | null
   status: $Enums.AgentStatus
   approvedAt: Date | null
   createdAt: Date
@@ -250,14 +257,18 @@ export type AgentWhereInput = {
   businessAddress?: Prisma.StringNullableFilter<"Agent"> | string | null
   rejectionReason?: Prisma.StringNullableFilter<"Agent"> | string | null
   referralCode?: Prisma.StringNullableFilter<"Agent"> | string | null
+  recruitedByAgentId?: Prisma.StringNullableFilter<"Agent"> | string | null
   status?: Prisma.EnumAgentStatusFilter<"Agent"> | $Enums.AgentStatus
   approvedAt?: Prisma.DateTimeNullableFilter<"Agent"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Agent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Agent"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  recruitedBy?: Prisma.XOR<Prisma.AgentNullableScalarRelationFilter, Prisma.AgentWhereInput> | null
+  recruits?: Prisma.AgentListRelationFilter
   investors?: Prisma.InvestorListRelationFilter
   bankAccounts?: Prisma.BankAccountListRelationFilter
   commissions?: Prisma.CommissionListRelationFilter
+  sourcedCommissions?: Prisma.CommissionListRelationFilter
   fromChanges?: Prisma.AgentChangeListRelationFilter
   toChanges?: Prisma.AgentChangeListRelationFilter
 }
@@ -273,14 +284,18 @@ export type AgentOrderByWithRelationInput = {
   businessAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   referralCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  recruitedByAgentId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  recruitedBy?: Prisma.AgentOrderByWithRelationInput
+  recruits?: Prisma.AgentOrderByRelationAggregateInput
   investors?: Prisma.InvestorOrderByRelationAggregateInput
   bankAccounts?: Prisma.BankAccountOrderByRelationAggregateInput
   commissions?: Prisma.CommissionOrderByRelationAggregateInput
+  sourcedCommissions?: Prisma.CommissionOrderByRelationAggregateInput
   fromChanges?: Prisma.AgentChangeOrderByRelationAggregateInput
   toChanges?: Prisma.AgentChangeOrderByRelationAggregateInput
 }
@@ -299,14 +314,18 @@ export type AgentWhereUniqueInput = Prisma.AtLeast<{
   ssmNumber?: Prisma.StringNullableFilter<"Agent"> | string | null
   businessAddress?: Prisma.StringNullableFilter<"Agent"> | string | null
   rejectionReason?: Prisma.StringNullableFilter<"Agent"> | string | null
+  recruitedByAgentId?: Prisma.StringNullableFilter<"Agent"> | string | null
   status?: Prisma.EnumAgentStatusFilter<"Agent"> | $Enums.AgentStatus
   approvedAt?: Prisma.DateTimeNullableFilter<"Agent"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Agent"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Agent"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  recruitedBy?: Prisma.XOR<Prisma.AgentNullableScalarRelationFilter, Prisma.AgentWhereInput> | null
+  recruits?: Prisma.AgentListRelationFilter
   investors?: Prisma.InvestorListRelationFilter
   bankAccounts?: Prisma.BankAccountListRelationFilter
   commissions?: Prisma.CommissionListRelationFilter
+  sourcedCommissions?: Prisma.CommissionListRelationFilter
   fromChanges?: Prisma.AgentChangeListRelationFilter
   toChanges?: Prisma.AgentChangeListRelationFilter
 }, "id" | "userId" | "referralCode">
@@ -322,6 +341,7 @@ export type AgentOrderByWithAggregationInput = {
   businessAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   referralCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  recruitedByAgentId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -345,6 +365,7 @@ export type AgentScalarWhereWithAggregatesInput = {
   businessAddress?: Prisma.StringNullableWithAggregatesFilter<"Agent"> | string | null
   rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"Agent"> | string | null
   referralCode?: Prisma.StringNullableWithAggregatesFilter<"Agent"> | string | null
+  recruitedByAgentId?: Prisma.StringNullableWithAggregatesFilter<"Agent"> | string | null
   status?: Prisma.EnumAgentStatusWithAggregatesFilter<"Agent"> | $Enums.AgentStatus
   approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Agent"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Agent"> | Date | string
@@ -366,9 +387,12 @@ export type AgentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAgentInput
+  recruitedBy?: Prisma.AgentCreateNestedOneWithoutRecruitsInput
+  recruits?: Prisma.AgentCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -384,13 +408,16 @@ export type AgentUncheckedCreateInput = {
   businessAddress?: string | null
   rejectionReason?: string | null
   referralCode?: string | null
+  recruitedByAgentId?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  recruits?: Prisma.AgentUncheckedCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -410,9 +437,12 @@ export type AgentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAgentNestedInput
+  recruitedBy?: Prisma.AgentUpdateOneWithoutRecruitsNestedInput
+  recruits?: Prisma.AgentUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -428,13 +458,16 @@ export type AgentUncheckedUpdateInput = {
   businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
@@ -450,6 +483,7 @@ export type AgentCreateManyInput = {
   businessAddress?: string | null
   rejectionReason?: string | null
   referralCode?: string | null
+  recruitedByAgentId?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
   createdAt?: Date | string
@@ -483,6 +517,7 @@ export type AgentUncheckedUpdateManyInput = {
   businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -492,6 +527,16 @@ export type AgentUncheckedUpdateManyInput = {
 export type AgentNullableScalarRelationFilter = {
   is?: Prisma.AgentWhereInput | null
   isNot?: Prisma.AgentWhereInput | null
+}
+
+export type AgentListRelationFilter = {
+  every?: Prisma.AgentWhereInput
+  some?: Prisma.AgentWhereInput
+  none?: Prisma.AgentWhereInput
+}
+
+export type AgentOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type AgentCountOrderByAggregateInput = {
@@ -505,6 +550,7 @@ export type AgentCountOrderByAggregateInput = {
   businessAddress?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
   referralCode?: Prisma.SortOrder
+  recruitedByAgentId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -522,6 +568,7 @@ export type AgentMaxOrderByAggregateInput = {
   businessAddress?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
   referralCode?: Prisma.SortOrder
+  recruitedByAgentId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -539,6 +586,7 @@ export type AgentMinOrderByAggregateInput = {
   businessAddress?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
   referralCode?: Prisma.SortOrder
+  recruitedByAgentId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   approvedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -598,8 +646,66 @@ export type AgentUpdateOneWithoutInvestorsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AgentUpdateToOneWithWhereWithoutInvestorsInput, Prisma.AgentUpdateWithoutInvestorsInput>, Prisma.AgentUncheckedUpdateWithoutInvestorsInput>
 }
 
+export type AgentCreateNestedOneWithoutRecruitsInput = {
+  create?: Prisma.XOR<Prisma.AgentCreateWithoutRecruitsInput, Prisma.AgentUncheckedCreateWithoutRecruitsInput>
+  connectOrCreate?: Prisma.AgentCreateOrConnectWithoutRecruitsInput
+  connect?: Prisma.AgentWhereUniqueInput
+}
+
+export type AgentCreateNestedManyWithoutRecruitedByInput = {
+  create?: Prisma.XOR<Prisma.AgentCreateWithoutRecruitedByInput, Prisma.AgentUncheckedCreateWithoutRecruitedByInput> | Prisma.AgentCreateWithoutRecruitedByInput[] | Prisma.AgentUncheckedCreateWithoutRecruitedByInput[]
+  connectOrCreate?: Prisma.AgentCreateOrConnectWithoutRecruitedByInput | Prisma.AgentCreateOrConnectWithoutRecruitedByInput[]
+  createMany?: Prisma.AgentCreateManyRecruitedByInputEnvelope
+  connect?: Prisma.AgentWhereUniqueInput | Prisma.AgentWhereUniqueInput[]
+}
+
+export type AgentUncheckedCreateNestedManyWithoutRecruitedByInput = {
+  create?: Prisma.XOR<Prisma.AgentCreateWithoutRecruitedByInput, Prisma.AgentUncheckedCreateWithoutRecruitedByInput> | Prisma.AgentCreateWithoutRecruitedByInput[] | Prisma.AgentUncheckedCreateWithoutRecruitedByInput[]
+  connectOrCreate?: Prisma.AgentCreateOrConnectWithoutRecruitedByInput | Prisma.AgentCreateOrConnectWithoutRecruitedByInput[]
+  createMany?: Prisma.AgentCreateManyRecruitedByInputEnvelope
+  connect?: Prisma.AgentWhereUniqueInput | Prisma.AgentWhereUniqueInput[]
+}
+
 export type EnumAgentStatusFieldUpdateOperationsInput = {
   set?: $Enums.AgentStatus
+}
+
+export type AgentUpdateOneWithoutRecruitsNestedInput = {
+  create?: Prisma.XOR<Prisma.AgentCreateWithoutRecruitsInput, Prisma.AgentUncheckedCreateWithoutRecruitsInput>
+  connectOrCreate?: Prisma.AgentCreateOrConnectWithoutRecruitsInput
+  upsert?: Prisma.AgentUpsertWithoutRecruitsInput
+  disconnect?: Prisma.AgentWhereInput | boolean
+  delete?: Prisma.AgentWhereInput | boolean
+  connect?: Prisma.AgentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AgentUpdateToOneWithWhereWithoutRecruitsInput, Prisma.AgentUpdateWithoutRecruitsInput>, Prisma.AgentUncheckedUpdateWithoutRecruitsInput>
+}
+
+export type AgentUpdateManyWithoutRecruitedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AgentCreateWithoutRecruitedByInput, Prisma.AgentUncheckedCreateWithoutRecruitedByInput> | Prisma.AgentCreateWithoutRecruitedByInput[] | Prisma.AgentUncheckedCreateWithoutRecruitedByInput[]
+  connectOrCreate?: Prisma.AgentCreateOrConnectWithoutRecruitedByInput | Prisma.AgentCreateOrConnectWithoutRecruitedByInput[]
+  upsert?: Prisma.AgentUpsertWithWhereUniqueWithoutRecruitedByInput | Prisma.AgentUpsertWithWhereUniqueWithoutRecruitedByInput[]
+  createMany?: Prisma.AgentCreateManyRecruitedByInputEnvelope
+  set?: Prisma.AgentWhereUniqueInput | Prisma.AgentWhereUniqueInput[]
+  disconnect?: Prisma.AgentWhereUniqueInput | Prisma.AgentWhereUniqueInput[]
+  delete?: Prisma.AgentWhereUniqueInput | Prisma.AgentWhereUniqueInput[]
+  connect?: Prisma.AgentWhereUniqueInput | Prisma.AgentWhereUniqueInput[]
+  update?: Prisma.AgentUpdateWithWhereUniqueWithoutRecruitedByInput | Prisma.AgentUpdateWithWhereUniqueWithoutRecruitedByInput[]
+  updateMany?: Prisma.AgentUpdateManyWithWhereWithoutRecruitedByInput | Prisma.AgentUpdateManyWithWhereWithoutRecruitedByInput[]
+  deleteMany?: Prisma.AgentScalarWhereInput | Prisma.AgentScalarWhereInput[]
+}
+
+export type AgentUncheckedUpdateManyWithoutRecruitedByNestedInput = {
+  create?: Prisma.XOR<Prisma.AgentCreateWithoutRecruitedByInput, Prisma.AgentUncheckedCreateWithoutRecruitedByInput> | Prisma.AgentCreateWithoutRecruitedByInput[] | Prisma.AgentUncheckedCreateWithoutRecruitedByInput[]
+  connectOrCreate?: Prisma.AgentCreateOrConnectWithoutRecruitedByInput | Prisma.AgentCreateOrConnectWithoutRecruitedByInput[]
+  upsert?: Prisma.AgentUpsertWithWhereUniqueWithoutRecruitedByInput | Prisma.AgentUpsertWithWhereUniqueWithoutRecruitedByInput[]
+  createMany?: Prisma.AgentCreateManyRecruitedByInputEnvelope
+  set?: Prisma.AgentWhereUniqueInput | Prisma.AgentWhereUniqueInput[]
+  disconnect?: Prisma.AgentWhereUniqueInput | Prisma.AgentWhereUniqueInput[]
+  delete?: Prisma.AgentWhereUniqueInput | Prisma.AgentWhereUniqueInput[]
+  connect?: Prisma.AgentWhereUniqueInput | Prisma.AgentWhereUniqueInput[]
+  update?: Prisma.AgentUpdateWithWhereUniqueWithoutRecruitedByInput | Prisma.AgentUpdateWithWhereUniqueWithoutRecruitedByInput[]
+  updateMany?: Prisma.AgentUpdateManyWithWhereWithoutRecruitedByInput | Prisma.AgentUpdateManyWithWhereWithoutRecruitedByInput[]
+  deleteMany?: Prisma.AgentScalarWhereInput | Prisma.AgentScalarWhereInput[]
 }
 
 export type AgentCreateNestedOneWithoutFromChangesInput = {
@@ -656,12 +762,28 @@ export type AgentCreateNestedOneWithoutCommissionsInput = {
   connect?: Prisma.AgentWhereUniqueInput
 }
 
+export type AgentCreateNestedOneWithoutSourcedCommissionsInput = {
+  create?: Prisma.XOR<Prisma.AgentCreateWithoutSourcedCommissionsInput, Prisma.AgentUncheckedCreateWithoutSourcedCommissionsInput>
+  connectOrCreate?: Prisma.AgentCreateOrConnectWithoutSourcedCommissionsInput
+  connect?: Prisma.AgentWhereUniqueInput
+}
+
 export type AgentUpdateOneRequiredWithoutCommissionsNestedInput = {
   create?: Prisma.XOR<Prisma.AgentCreateWithoutCommissionsInput, Prisma.AgentUncheckedCreateWithoutCommissionsInput>
   connectOrCreate?: Prisma.AgentCreateOrConnectWithoutCommissionsInput
   upsert?: Prisma.AgentUpsertWithoutCommissionsInput
   connect?: Prisma.AgentWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.AgentUpdateToOneWithWhereWithoutCommissionsInput, Prisma.AgentUpdateWithoutCommissionsInput>, Prisma.AgentUncheckedUpdateWithoutCommissionsInput>
+}
+
+export type AgentUpdateOneWithoutSourcedCommissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.AgentCreateWithoutSourcedCommissionsInput, Prisma.AgentUncheckedCreateWithoutSourcedCommissionsInput>
+  connectOrCreate?: Prisma.AgentCreateOrConnectWithoutSourcedCommissionsInput
+  upsert?: Prisma.AgentUpsertWithoutSourcedCommissionsInput
+  disconnect?: Prisma.AgentWhereInput | boolean
+  delete?: Prisma.AgentWhereInput | boolean
+  connect?: Prisma.AgentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AgentUpdateToOneWithWhereWithoutSourcedCommissionsInput, Prisma.AgentUpdateWithoutSourcedCommissionsInput>, Prisma.AgentUncheckedUpdateWithoutSourcedCommissionsInput>
 }
 
 export type AgentCreateWithoutUserInput = {
@@ -678,9 +800,12 @@ export type AgentCreateWithoutUserInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  recruitedBy?: Prisma.AgentCreateNestedOneWithoutRecruitsInput
+  recruits?: Prisma.AgentCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -695,13 +820,16 @@ export type AgentUncheckedCreateWithoutUserInput = {
   businessAddress?: string | null
   rejectionReason?: string | null
   referralCode?: string | null
+  recruitedByAgentId?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  recruits?: Prisma.AgentUncheckedCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -736,9 +864,12 @@ export type AgentUpdateWithoutUserInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruitedBy?: Prisma.AgentUpdateOneWithoutRecruitsNestedInput
+  recruits?: Prisma.AgentUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -753,13 +884,16 @@ export type AgentUncheckedUpdateWithoutUserInput = {
   businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
@@ -779,8 +913,11 @@ export type AgentCreateWithoutInvestorsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAgentInput
+  recruitedBy?: Prisma.AgentCreateNestedOneWithoutRecruitsInput
+  recruits?: Prisma.AgentCreateNestedManyWithoutRecruitedByInput
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -796,12 +933,15 @@ export type AgentUncheckedCreateWithoutInvestorsInput = {
   businessAddress?: string | null
   rejectionReason?: string | null
   referralCode?: string | null
+  recruitedByAgentId?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  recruits?: Prisma.AgentUncheckedCreateNestedManyWithoutRecruitedByInput
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -837,8 +977,11 @@ export type AgentUpdateWithoutInvestorsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAgentNestedInput
+  recruitedBy?: Prisma.AgentUpdateOneWithoutRecruitsNestedInput
+  recruits?: Prisma.AgentUpdateManyWithoutRecruitedByNestedInput
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -854,14 +997,224 @@ export type AgentUncheckedUpdateWithoutInvestorsInput = {
   businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
+}
+
+export type AgentCreateWithoutRecruitsInput = {
+  id?: string
+  fullName: string
+  country: string
+  experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
+  referralCode?: string | null
+  status?: $Enums.AgentStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutAgentInput
+  recruitedBy?: Prisma.AgentCreateNestedOneWithoutRecruitsInput
+  investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
+  commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
+  toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
+}
+
+export type AgentUncheckedCreateWithoutRecruitsInput = {
+  id?: string
+  userId: string
+  fullName: string
+  country: string
+  experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
+  referralCode?: string | null
+  recruitedByAgentId?: string | null
+  status?: $Enums.AgentStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
+  commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
+  toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
+}
+
+export type AgentCreateOrConnectWithoutRecruitsInput = {
+  where: Prisma.AgentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AgentCreateWithoutRecruitsInput, Prisma.AgentUncheckedCreateWithoutRecruitsInput>
+}
+
+export type AgentCreateWithoutRecruitedByInput = {
+  id?: string
+  fullName: string
+  country: string
+  experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
+  referralCode?: string | null
+  status?: $Enums.AgentStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutAgentInput
+  recruits?: Prisma.AgentCreateNestedManyWithoutRecruitedByInput
+  investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
+  commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
+  toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
+}
+
+export type AgentUncheckedCreateWithoutRecruitedByInput = {
+  id?: string
+  userId: string
+  fullName: string
+  country: string
+  experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
+  referralCode?: string | null
+  status?: $Enums.AgentStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  recruits?: Prisma.AgentUncheckedCreateNestedManyWithoutRecruitedByInput
+  investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
+  commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
+  toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
+}
+
+export type AgentCreateOrConnectWithoutRecruitedByInput = {
+  where: Prisma.AgentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AgentCreateWithoutRecruitedByInput, Prisma.AgentUncheckedCreateWithoutRecruitedByInput>
+}
+
+export type AgentCreateManyRecruitedByInputEnvelope = {
+  data: Prisma.AgentCreateManyRecruitedByInput | Prisma.AgentCreateManyRecruitedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type AgentUpsertWithoutRecruitsInput = {
+  update: Prisma.XOR<Prisma.AgentUpdateWithoutRecruitsInput, Prisma.AgentUncheckedUpdateWithoutRecruitsInput>
+  create: Prisma.XOR<Prisma.AgentCreateWithoutRecruitsInput, Prisma.AgentUncheckedCreateWithoutRecruitsInput>
+  where?: Prisma.AgentWhereInput
+}
+
+export type AgentUpdateToOneWithWhereWithoutRecruitsInput = {
+  where?: Prisma.AgentWhereInput
+  data: Prisma.XOR<Prisma.AgentUpdateWithoutRecruitsInput, Prisma.AgentUncheckedUpdateWithoutRecruitsInput>
+}
+
+export type AgentUpdateWithoutRecruitsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutAgentNestedInput
+  recruitedBy?: Prisma.AgentUpdateOneWithoutRecruitsNestedInput
+  investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
+  commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
+  toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
+}
+
+export type AgentUncheckedUpdateWithoutRecruitsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
+  commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
+  toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
+}
+
+export type AgentUpsertWithWhereUniqueWithoutRecruitedByInput = {
+  where: Prisma.AgentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AgentUpdateWithoutRecruitedByInput, Prisma.AgentUncheckedUpdateWithoutRecruitedByInput>
+  create: Prisma.XOR<Prisma.AgentCreateWithoutRecruitedByInput, Prisma.AgentUncheckedCreateWithoutRecruitedByInput>
+}
+
+export type AgentUpdateWithWhereUniqueWithoutRecruitedByInput = {
+  where: Prisma.AgentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AgentUpdateWithoutRecruitedByInput, Prisma.AgentUncheckedUpdateWithoutRecruitedByInput>
+}
+
+export type AgentUpdateManyWithWhereWithoutRecruitedByInput = {
+  where: Prisma.AgentScalarWhereInput
+  data: Prisma.XOR<Prisma.AgentUpdateManyMutationInput, Prisma.AgentUncheckedUpdateManyWithoutRecruitedByInput>
+}
+
+export type AgentScalarWhereInput = {
+  AND?: Prisma.AgentScalarWhereInput | Prisma.AgentScalarWhereInput[]
+  OR?: Prisma.AgentScalarWhereInput[]
+  NOT?: Prisma.AgentScalarWhereInput | Prisma.AgentScalarWhereInput[]
+  id?: Prisma.StringFilter<"Agent"> | string
+  userId?: Prisma.StringFilter<"Agent"> | string
+  fullName?: Prisma.StringFilter<"Agent"> | string
+  country?: Prisma.StringFilter<"Agent"> | string
+  experienceNote?: Prisma.StringNullableFilter<"Agent"> | string | null
+  businessName?: Prisma.StringNullableFilter<"Agent"> | string | null
+  ssmNumber?: Prisma.StringNullableFilter<"Agent"> | string | null
+  businessAddress?: Prisma.StringNullableFilter<"Agent"> | string | null
+  rejectionReason?: Prisma.StringNullableFilter<"Agent"> | string | null
+  referralCode?: Prisma.StringNullableFilter<"Agent"> | string | null
+  recruitedByAgentId?: Prisma.StringNullableFilter<"Agent"> | string | null
+  status?: Prisma.EnumAgentStatusFilter<"Agent"> | $Enums.AgentStatus
+  approvedAt?: Prisma.DateTimeNullableFilter<"Agent"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"Agent"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Agent"> | Date | string
 }
 
 export type AgentCreateWithoutFromChangesInput = {
@@ -879,9 +1232,12 @@ export type AgentCreateWithoutFromChangesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAgentInput
+  recruitedBy?: Prisma.AgentCreateNestedOneWithoutRecruitsInput
+  recruits?: Prisma.AgentCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
 
@@ -896,13 +1252,16 @@ export type AgentUncheckedCreateWithoutFromChangesInput = {
   businessAddress?: string | null
   rejectionReason?: string | null
   referralCode?: string | null
+  recruitedByAgentId?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  recruits?: Prisma.AgentUncheckedCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
 
@@ -926,9 +1285,12 @@ export type AgentCreateWithoutToChangesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAgentInput
+  recruitedBy?: Prisma.AgentCreateNestedOneWithoutRecruitsInput
+  recruits?: Prisma.AgentCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
 }
 
@@ -943,13 +1305,16 @@ export type AgentUncheckedCreateWithoutToChangesInput = {
   businessAddress?: string | null
   rejectionReason?: string | null
   referralCode?: string | null
+  recruitedByAgentId?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  recruits?: Prisma.AgentUncheckedCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
 }
 
@@ -984,9 +1349,12 @@ export type AgentUpdateWithoutFromChangesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAgentNestedInput
+  recruitedBy?: Prisma.AgentUpdateOneWithoutRecruitsNestedInput
+  recruits?: Prisma.AgentUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
 
@@ -1001,13 +1369,16 @@ export type AgentUncheckedUpdateWithoutFromChangesInput = {
   businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
 
@@ -1037,9 +1408,12 @@ export type AgentUpdateWithoutToChangesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAgentNestedInput
+  recruitedBy?: Prisma.AgentUpdateOneWithoutRecruitsNestedInput
+  recruits?: Prisma.AgentUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
 }
 
@@ -1054,13 +1428,16 @@ export type AgentUncheckedUpdateWithoutToChangesInput = {
   businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
 }
 
@@ -1079,8 +1456,11 @@ export type AgentCreateWithoutBankAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAgentInput
+  recruitedBy?: Prisma.AgentCreateNestedOneWithoutRecruitsInput
+  recruits?: Prisma.AgentCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -1096,12 +1476,15 @@ export type AgentUncheckedCreateWithoutBankAccountsInput = {
   businessAddress?: string | null
   rejectionReason?: string | null
   referralCode?: string | null
+  recruitedByAgentId?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  recruits?: Prisma.AgentUncheckedCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -1137,8 +1520,11 @@ export type AgentUpdateWithoutBankAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAgentNestedInput
+  recruitedBy?: Prisma.AgentUpdateOneWithoutRecruitsNestedInput
+  recruits?: Prisma.AgentUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -1154,12 +1540,15 @@ export type AgentUncheckedUpdateWithoutBankAccountsInput = {
   businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
@@ -1179,8 +1568,11 @@ export type AgentCreateWithoutCommissionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAgentInput
+  recruitedBy?: Prisma.AgentCreateNestedOneWithoutRecruitsInput
+  recruits?: Prisma.AgentCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -1196,12 +1588,15 @@ export type AgentUncheckedCreateWithoutCommissionsInput = {
   businessAddress?: string | null
   rejectionReason?: string | null
   referralCode?: string | null
+  recruitedByAgentId?: string | null
   status?: $Enums.AgentStatus
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  recruits?: Prisma.AgentUncheckedCreateNestedManyWithoutRecruitedByInput
   investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -1209,6 +1604,59 @@ export type AgentUncheckedCreateWithoutCommissionsInput = {
 export type AgentCreateOrConnectWithoutCommissionsInput = {
   where: Prisma.AgentWhereUniqueInput
   create: Prisma.XOR<Prisma.AgentCreateWithoutCommissionsInput, Prisma.AgentUncheckedCreateWithoutCommissionsInput>
+}
+
+export type AgentCreateWithoutSourcedCommissionsInput = {
+  id?: string
+  fullName: string
+  country: string
+  experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
+  referralCode?: string | null
+  status?: $Enums.AgentStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutAgentInput
+  recruitedBy?: Prisma.AgentCreateNestedOneWithoutRecruitsInput
+  recruits?: Prisma.AgentCreateNestedManyWithoutRecruitedByInput
+  investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
+  commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
+  toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
+}
+
+export type AgentUncheckedCreateWithoutSourcedCommissionsInput = {
+  id?: string
+  userId: string
+  fullName: string
+  country: string
+  experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
+  referralCode?: string | null
+  recruitedByAgentId?: string | null
+  status?: $Enums.AgentStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  recruits?: Prisma.AgentUncheckedCreateNestedManyWithoutRecruitedByInput
+  investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
+  commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
+  toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
+}
+
+export type AgentCreateOrConnectWithoutSourcedCommissionsInput = {
+  where: Prisma.AgentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AgentCreateWithoutSourcedCommissionsInput, Prisma.AgentUncheckedCreateWithoutSourcedCommissionsInput>
 }
 
 export type AgentUpsertWithoutCommissionsInput = {
@@ -1237,8 +1685,11 @@ export type AgentUpdateWithoutCommissionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAgentNestedInput
+  recruitedBy?: Prisma.AgentUpdateOneWithoutRecruitsNestedInput
+  recruits?: Prisma.AgentUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -1254,14 +1705,158 @@ export type AgentUncheckedUpdateWithoutCommissionsInput = {
   businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
+}
+
+export type AgentUpsertWithoutSourcedCommissionsInput = {
+  update: Prisma.XOR<Prisma.AgentUpdateWithoutSourcedCommissionsInput, Prisma.AgentUncheckedUpdateWithoutSourcedCommissionsInput>
+  create: Prisma.XOR<Prisma.AgentCreateWithoutSourcedCommissionsInput, Prisma.AgentUncheckedCreateWithoutSourcedCommissionsInput>
+  where?: Prisma.AgentWhereInput
+}
+
+export type AgentUpdateToOneWithWhereWithoutSourcedCommissionsInput = {
+  where?: Prisma.AgentWhereInput
+  data: Prisma.XOR<Prisma.AgentUpdateWithoutSourcedCommissionsInput, Prisma.AgentUncheckedUpdateWithoutSourcedCommissionsInput>
+}
+
+export type AgentUpdateWithoutSourcedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutAgentNestedInput
+  recruitedBy?: Prisma.AgentUpdateOneWithoutRecruitsNestedInput
+  recruits?: Prisma.AgentUpdateManyWithoutRecruitedByNestedInput
+  investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
+  commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
+  toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
+}
+
+export type AgentUncheckedUpdateWithoutSourcedCommissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
+  investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
+  commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
+  toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
+}
+
+export type AgentCreateManyRecruitedByInput = {
+  id?: string
+  userId: string
+  fullName: string
+  country: string
+  experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
+  referralCode?: string | null
+  status?: $Enums.AgentStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AgentUpdateWithoutRecruitedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutAgentNestedInput
+  recruits?: Prisma.AgentUpdateManyWithoutRecruitedByNestedInput
+  investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
+  commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
+  toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
+}
+
+export type AgentUncheckedUpdateWithoutRecruitedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
+  investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
+  commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
+  toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
+}
+
+export type AgentUncheckedUpdateManyWithoutRecruitedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -1270,17 +1865,21 @@ export type AgentUncheckedUpdateWithoutCommissionsInput = {
  */
 
 export type AgentCountOutputType = {
+  recruits: number
   investors: number
   bankAccounts: number
   commissions: number
+  sourcedCommissions: number
   fromChanges: number
   toChanges: number
 }
 
 export type AgentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  recruits?: boolean | AgentCountOutputTypeCountRecruitsArgs
   investors?: boolean | AgentCountOutputTypeCountInvestorsArgs
   bankAccounts?: boolean | AgentCountOutputTypeCountBankAccountsArgs
   commissions?: boolean | AgentCountOutputTypeCountCommissionsArgs
+  sourcedCommissions?: boolean | AgentCountOutputTypeCountSourcedCommissionsArgs
   fromChanges?: boolean | AgentCountOutputTypeCountFromChangesArgs
   toChanges?: boolean | AgentCountOutputTypeCountToChangesArgs
 }
@@ -1293,6 +1892,13 @@ export type AgentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
    * Select specific fields to fetch from the AgentCountOutputType
    */
   select?: Prisma.AgentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * AgentCountOutputType without action
+ */
+export type AgentCountOutputTypeCountRecruitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AgentWhereInput
 }
 
 /**
@@ -1313,6 +1919,13 @@ export type AgentCountOutputTypeCountBankAccountsArgs<ExtArgs extends runtime.Ty
  * AgentCountOutputType without action
  */
 export type AgentCountOutputTypeCountCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionWhereInput
+}
+
+/**
+ * AgentCountOutputType without action
+ */
+export type AgentCountOutputTypeCountSourcedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CommissionWhereInput
 }
 
@@ -1342,14 +1955,18 @@ export type AgentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   businessAddress?: boolean
   rejectionReason?: boolean
   referralCode?: boolean
+  recruitedByAgentId?: boolean
   status?: boolean
   approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  recruitedBy?: boolean | Prisma.Agent$recruitedByArgs<ExtArgs>
+  recruits?: boolean | Prisma.Agent$recruitsArgs<ExtArgs>
   investors?: boolean | Prisma.Agent$investorsArgs<ExtArgs>
   bankAccounts?: boolean | Prisma.Agent$bankAccountsArgs<ExtArgs>
   commissions?: boolean | Prisma.Agent$commissionsArgs<ExtArgs>
+  sourcedCommissions?: boolean | Prisma.Agent$sourcedCommissionsArgs<ExtArgs>
   fromChanges?: boolean | Prisma.Agent$fromChangesArgs<ExtArgs>
   toChanges?: boolean | Prisma.Agent$toChangesArgs<ExtArgs>
   _count?: boolean | Prisma.AgentCountOutputTypeDefaultArgs<ExtArgs>
@@ -1366,11 +1983,13 @@ export type AgentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   businessAddress?: boolean
   rejectionReason?: boolean
   referralCode?: boolean
+  recruitedByAgentId?: boolean
   status?: boolean
   approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  recruitedBy?: boolean | Prisma.Agent$recruitedByArgs<ExtArgs>
 }, ExtArgs["result"]["agent"]>
 
 export type AgentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1384,11 +2003,13 @@ export type AgentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   businessAddress?: boolean
   rejectionReason?: boolean
   referralCode?: boolean
+  recruitedByAgentId?: boolean
   status?: boolean
   approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  recruitedBy?: boolean | Prisma.Agent$recruitedByArgs<ExtArgs>
 }, ExtArgs["result"]["agent"]>
 
 export type AgentSelectScalar = {
@@ -1402,36 +2023,45 @@ export type AgentSelectScalar = {
   businessAddress?: boolean
   rejectionReason?: boolean
   referralCode?: boolean
+  recruitedByAgentId?: boolean
   status?: boolean
   approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AgentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "fullName" | "country" | "experienceNote" | "businessName" | "ssmNumber" | "businessAddress" | "rejectionReason" | "referralCode" | "status" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["agent"]>
+export type AgentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "fullName" | "country" | "experienceNote" | "businessName" | "ssmNumber" | "businessAddress" | "rejectionReason" | "referralCode" | "recruitedByAgentId" | "status" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["agent"]>
 export type AgentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  recruitedBy?: boolean | Prisma.Agent$recruitedByArgs<ExtArgs>
+  recruits?: boolean | Prisma.Agent$recruitsArgs<ExtArgs>
   investors?: boolean | Prisma.Agent$investorsArgs<ExtArgs>
   bankAccounts?: boolean | Prisma.Agent$bankAccountsArgs<ExtArgs>
   commissions?: boolean | Prisma.Agent$commissionsArgs<ExtArgs>
+  sourcedCommissions?: boolean | Prisma.Agent$sourcedCommissionsArgs<ExtArgs>
   fromChanges?: boolean | Prisma.Agent$fromChangesArgs<ExtArgs>
   toChanges?: boolean | Prisma.Agent$toChangesArgs<ExtArgs>
   _count?: boolean | Prisma.AgentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AgentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  recruitedBy?: boolean | Prisma.Agent$recruitedByArgs<ExtArgs>
 }
 export type AgentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  recruitedBy?: boolean | Prisma.Agent$recruitedByArgs<ExtArgs>
 }
 
 export type $AgentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Agent"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    recruitedBy: Prisma.$AgentPayload<ExtArgs> | null
+    recruits: Prisma.$AgentPayload<ExtArgs>[]
     investors: Prisma.$InvestorPayload<ExtArgs>[]
     bankAccounts: Prisma.$BankAccountPayload<ExtArgs>[]
     commissions: Prisma.$CommissionPayload<ExtArgs>[]
+    sourcedCommissions: Prisma.$CommissionPayload<ExtArgs>[]
     fromChanges: Prisma.$AgentChangePayload<ExtArgs>[]
     toChanges: Prisma.$AgentChangePayload<ExtArgs>[]
   }
@@ -1446,6 +2076,7 @@ export type $AgentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     businessAddress: string | null
     rejectionReason: string | null
     referralCode: string | null
+    recruitedByAgentId: string | null
     status: $Enums.AgentStatus
     approvedAt: Date | null
     createdAt: Date
@@ -1845,9 +2476,12 @@ readonly fields: AgentFieldRefs;
 export interface Prisma__AgentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  recruitedBy<T extends Prisma.Agent$recruitedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$recruitedByArgs<ExtArgs>>): Prisma.Prisma__AgentClient<runtime.Types.Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  recruits<T extends Prisma.Agent$recruitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$recruitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   investors<T extends Prisma.Agent$investorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$investorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bankAccounts<T extends Prisma.Agent$bankAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$bankAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   commissions<T extends Prisma.Agent$commissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$commissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sourcedCommissions<T extends Prisma.Agent$sourcedCommissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$sourcedCommissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fromChanges<T extends Prisma.Agent$fromChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$fromChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgentChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   toChanges<T extends Prisma.Agent$toChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$toChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgentChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1889,6 +2523,7 @@ export interface AgentFieldRefs {
   readonly businessAddress: Prisma.FieldRef<"Agent", 'String'>
   readonly rejectionReason: Prisma.FieldRef<"Agent", 'String'>
   readonly referralCode: Prisma.FieldRef<"Agent", 'String'>
+  readonly recruitedByAgentId: Prisma.FieldRef<"Agent", 'String'>
   readonly status: Prisma.FieldRef<"Agent", 'AgentStatus'>
   readonly approvedAt: Prisma.FieldRef<"Agent", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Agent", 'DateTime'>
@@ -2294,6 +2929,49 @@ export type AgentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Agent.recruitedBy
+ */
+export type Agent$recruitedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Agent
+   */
+  select?: Prisma.AgentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Agent
+   */
+  omit?: Prisma.AgentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AgentInclude<ExtArgs> | null
+  where?: Prisma.AgentWhereInput
+}
+
+/**
+ * Agent.recruits
+ */
+export type Agent$recruitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Agent
+   */
+  select?: Prisma.AgentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Agent
+   */
+  omit?: Prisma.AgentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AgentInclude<ExtArgs> | null
+  where?: Prisma.AgentWhereInput
+  orderBy?: Prisma.AgentOrderByWithRelationInput | Prisma.AgentOrderByWithRelationInput[]
+  cursor?: Prisma.AgentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AgentScalarFieldEnum | Prisma.AgentScalarFieldEnum[]
+}
+
+/**
  * Agent.investors
  */
 export type Agent$investorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2345,6 +3023,30 @@ export type Agent$bankAccountsArgs<ExtArgs extends runtime.Types.Extensions.Inte
  * Agent.commissions
  */
 export type Agent$commissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Commission
+   */
+  select?: Prisma.CommissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Commission
+   */
+  omit?: Prisma.CommissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionInclude<ExtArgs> | null
+  where?: Prisma.CommissionWhereInput
+  orderBy?: Prisma.CommissionOrderByWithRelationInput | Prisma.CommissionOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionScalarFieldEnum | Prisma.CommissionScalarFieldEnum[]
+}
+
+/**
+ * Agent.sourcedCommissions
+ */
+export type Agent$sourcedCommissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Commission
    */

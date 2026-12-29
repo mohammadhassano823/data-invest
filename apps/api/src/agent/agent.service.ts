@@ -1,6 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
-import { fromSen, toSen } from '@datainvest/shared';
+import { fromSen, toSen, todayMY } from '@datainvest/shared';
 import type { Role } from '../generated/prisma/enums';
 import { rm } from '../common/money';
 import { AuditService } from '../common/services/audit.service';
@@ -9,6 +9,7 @@ import { SettingsService } from '../common/services/settings.service';
 import { LedgerService } from '../ledger/ledger.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { PortfolioService } from '../portfolio/portfolio.service';
+import { CommissionService } from './commission.service';
 import { PrismaService } from '../prisma/prisma.service';
 
 type Actor = { id: string; role: Role };
@@ -20,7 +21,7 @@ export class AgentService {
   constructor(
     private readonly prisma: PrismaService, private readonly audit: AuditService, private readonly notes: NotificationsService,
     private readonly ledger: LedgerService, private readonly settings: SettingsService, private readonly crypto: CryptoService,
-    private readonly portfolio: PortfolioService,
+    private readonly portfolio: PortfolioService, private readonly commission: CommissionService,
   ) {}
 
   private view(a: { id: string; fullName: string; country: string; status: string; referralCode: string | null; businessName: string | null; ssmNumber: string | null; businessAddress: string | null; experienceNote: string | null; rejectionReason: string | null; createdAt: Date; user: { email: string; phone: string; status: string } }) {
@@ -32,22 +33,22 @@ export class AgentService {
 
   // ───────── admin ─────────
   async list() {
-    const rows = await this.prisma.agent.findMany({ orderBy: { createdAt: 'desc' }, include: { user: { select: { email: true, phone: true, status: true } }, _count: { select: { investors: true } } } });
+    const rows = await this.prisma.agent.findMany({ orderBy: { createdAt: 'desc' }, include: { user: { select: { email: true, phone: true, status: true } }, recruitedBy: { select: { id: true, fullName: true } }, _count: { select: { investors: true, recruits: true } } } });
     const out = [];
     for (const a of rows) {
       const inv = await this.portfolio.directory(undefined, a.id);
       const invested = inv.reduce((s, r) => s + toSen(r.invested), 0n);
-      out.push({ ...this.view(a), investors: a._count.investors, invested: fromSen(invested) });
+      out.push({ ...this.view(a), recruitedBy: a.recruitedBy ? { id: a.recruitedBy.id, name: a.recruitedBy.fullName } : null, recruits: a._count.recruits, investors: a._count.investors, invested: fromSen(invested) });
     }
     return out;
   }
 
   async detail(id: string) {
-    const a = await this.prisma.agent.findUnique({ where: { id }, include: { user: { select: { email: true, phone: true, status: true } }, bankAccounts: true } });
+    const a = await this.prisma.agent.findUnique({ where: { id }, include: { user: { select: { email: true, phone: true, status: true } }, bankAccounts: true, recruitedBy: { select: { id: true, fullName: true } } } });
     if (!a) throw new NotFoundException();
     const investors = await this.portfolio.directory(undefined, id);
     const commissions = await this.commissionsFor(id);
-    return { ...this.view(a), payoutAccounts: a.bankAccounts.map((b) => ({ id: b.id, bankName: b.bankName, holderName: b.holderName, accountNumber: `•••• ${b.accountLast4}`, status: b.status })), investors, commissions };
+    return { ...this.view(a), recruitedBy: a.recruitedBy ? { id: a.recruitedBy.id, name: a.recruitedBy.fullName } : null, payoutAccounts: a.bankAccounts.map((b) => ({ id: b.id, bankName: b.bankName, holderName: b.holderName, accountNumber: `•••• ${b.accountLast4}`, status: b.status })), investors, commissions };
   }
 
   private async decide(id: string, a: Actor, ip: string | undefined, to: 'APPROVED' | 'REJECTED' | 'SUSPENDED', from: string[], reason?: string) {
@@ -94,25 +95,93 @@ export class AgentService {
     return { enabled };
   }
   async commissionStatus() {
-    const rules = await this.prisma.commissionRule.findMany({ orderBy: { createdAt: 'desc' }, include: { plan: { select: { id: true } } } });
-    return { enabled: await this.settings.get('commission.enabled'), rules: rules.map((r) => ({ id: r.id, planId: r.planId, ratePercent: r.ratePercent.toString(), startsOn: r.startsOn.toISOString().slice(0, 10), endsOn: r.endsOn?.toISOString().slice(0, 10) ?? null })) };
+    const rules = await this.prisma.commissionRule.findMany({ orderBy: [{ createdAt: 'desc' }], include: { plan: { select: { id: true, currentVersion: { select: { name: true } } } } } });
+    return {
+      enabled: await this.settings.get('commission.enabled'),
+      rules: rules.map((r) => ({
+        id: r.id, type: r.type, planId: r.planId, planName: r.plan?.currentVersion?.name ?? null, ratePercent: r.ratePercent.toString(), fixedAmount: r.fixedAmount?.toString() ?? null,
+        minInvestment: r.minInvestment?.toString() ?? null, startsOn: r.startsOn.toISOString().slice(0, 10), endsOn: r.endsOn?.toISOString().slice(0, 10) ?? null,
+      })),
+    };
   }
-  async createRule(d: { planId?: string; ratePercent: string; startsOn: string; endsOn?: string; reason: string }, a: Actor, ip?: string) {
+  async createRule(d: { type?: 'DIRECT' | 'REFERRAL'; planId?: string; ratePercent?: string; fixedAmount?: string; minInvestment?: string; startsOn: string; endsOn?: string; reason: string }, a: Actor, ip?: string) {
     if (!d.reason || d.reason.trim().length < 5) throw new BadRequestException({ code: 'REASON_REQUIRED', field: 'reason', message: 'Please write why.' });
-    const rate = Number(d.ratePercent);
-    if (!(rate > 0 && rate <= 25)) throw new BadRequestException({ code: 'VALIDATION', field: 'ratePercent', message: 'The commission rate must be more than 0 and not more than 25 percent.' });
+    const type = d.type ?? 'DIRECT';
+    if (!!d.ratePercent === !!d.fixedAmount) throw new BadRequestException({ code: 'VALIDATION', field: 'ratePercent', message: 'Enter either a percentage or a fixed amount, not both and not neither.' });
+    if (d.ratePercent) {
+      const rate = Number(d.ratePercent);
+      if (!(rate > 0 && rate <= 25)) throw new BadRequestException({ code: 'VALIDATION', field: 'ratePercent', message: 'The commission rate must be more than 0 and not more than 25 percent.' });
+    }
+    if (d.fixedAmount && !(Number(d.fixedAmount) > 0)) throw new BadRequestException({ code: 'VALIDATION', field: 'fixedAmount', message: 'The fixed amount must be more than 0.' });
     if (d.endsOn && d.endsOn < d.startsOn) throw new BadRequestException({ code: 'VALIDATION', field: 'endsOn', message: 'The end date must be after the start date.' });
-    const r = await this.prisma.commissionRule.create({ data: { planId: d.planId ?? null, ratePercent: d.ratePercent, earningEvent: 'INVESTMENT_ACTIVATED', startsOn: new Date(d.startsOn), endsOn: d.endsOn ? new Date(d.endsOn) : null, createdById: a.id } });
-    await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_RULE_CREATED', recordType: 'CommissionRule', recordId: r.id, newValue: { ...d }, reason: d.reason, ipAddress: ip });
+    if (d.planId && !(await this.prisma.plan.findUnique({ where: { id: d.planId } }))) throw new BadRequestException({ code: 'VALIDATION', field: 'planId', message: 'That plan does not exist.' });
+    const r = await this.prisma.commissionRule.create({ data: {
+      type, planId: d.planId ?? null, ratePercent: d.ratePercent ?? '0', fixedAmount: d.fixedAmount ?? null, minInvestment: d.minInvestment ?? null,
+      earningEvent: 'INVESTMENT_ACTIVATED', startsOn: new Date(d.startsOn), endsOn: d.endsOn ? new Date(d.endsOn) : null, createdById: a.id } });
+    await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_RULE_CREATED', recordType: 'CommissionRule', recordId: r.id, newValue: { ...d, type }, reason: d.reason, ipAddress: ip });
     return { id: r.id };
   }
+  /** Ends a rule today. Commissions already earned keep the rate they were calculated with. */
+  async endRule(id: string, reason: string, a: Actor, ip?: string) {
+    if (!reason || reason.trim().length < 5) throw new BadRequestException({ code: 'REASON_REQUIRED', field: 'reason', message: 'Please write why.' });
+    const r = await this.prisma.commissionRule.findUnique({ where: { id } });
+    if (!r) throw new NotFoundException();
+    const today = new Date(todayMY());
+    const endsOn = r.startsOn > today ? r.startsOn : today;
+    await this.prisma.commissionRule.update({ where: { id }, data: { endsOn } });
+    await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_RULE_ENDED', recordType: 'CommissionRule', recordId: id, oldValue: { endsOn: r.endsOn }, newValue: { endsOn }, reason, ipAddress: ip });
+    return { ok: true };
+  }
 
-  async commissionsFor(agentId?: string, status?: string) {
+  /** The agent who recruited another agent. Set once by the Super Admin (or from a recruiter code when the agent applies); changes are audited. */
+  async setRecruiter(agentId: string, recruiterId: string | null, reason: string, a: Actor, ip?: string) {
+    if (!reason || reason.trim().length < 5) throw new BadRequestException({ code: 'REASON_REQUIRED', field: 'reason', message: 'Please write why.' });
+    const ag = await this.prisma.agent.findUnique({ where: { id: agentId } });
+    if (!ag) throw new NotFoundException();
+    if (recruiterId) {
+      if (recruiterId === agentId) throw new BadRequestException({ code: 'VALIDATION', field: 'recruiterId', message: 'An agent cannot recruit themselves.' });
+      const rec = await this.prisma.agent.findUnique({ where: { id: recruiterId } });
+      if (!rec || rec.status !== 'APPROVED') throw new BadRequestException({ code: 'VALIDATION', field: 'recruiterId', message: 'The recruiting agent must be an approved agent.' });
+      if (rec.recruitedByAgentId === agentId) throw new BadRequestException({ code: 'VALIDATION', field: 'recruiterId', message: 'That agent was recruited by this agent, so this would be a loop.' });
+    }
+    await this.prisma.agent.update({ where: { id: agentId }, data: { recruitedByAgentId: recruiterId } });
+    await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'AGENT_RECRUITER_CHANGED', recordType: 'Agent', recordId: agentId, oldValue: { recruiter: ag.recruitedByAgentId }, newValue: { recruiter: recruiterId }, reason, ipAddress: ip });
+    return { ok: true };
+  }
+
+  async commissionsFor(agentId?: string, status?: string, f: { type?: string; from?: string; to?: string; planId?: string; search?: string } = {}, forAgent = false) {
+    const where: Record<string, unknown> = { ...(agentId ? { agentId } : {}), ...(status ? { status } : {}), ...(f.type ? { type: f.type } : {}) };
+    if (f.from || f.to) where.createdAt = { gte: f.from ? new Date(f.from) : undefined, lt: f.to ? new Date(new Date(f.to).getTime() + 86_400_000) : undefined };
+    if (f.planId) where.investment = { planVersion: { planId: f.planId } };
     const rows = await this.prisma.commission.findMany({
-      where: { ...(agentId ? { agentId } : {}), ...(status ? { status: status as never } : {}) }, orderBy: { createdAt: 'desc' }, take: 500,
-      include: { agent: { select: { fullName: true } }, investment: { select: { reference: true, amount: true, investor: { select: { fullName: true } } } } },
+      where, orderBy: { createdAt: 'desc' }, take: 1000,
+      include: {
+        agent: { select: { fullName: true, referralCode: true, recruitedBy: { select: { fullName: true } } } }, sourceAgent: { select: { fullName: true } },
+        investment: { select: { id: true, reference: true, amount: true, investor: { select: { fullName: true } }, planVersion: { select: { name: true } } } },
+      },
     });
-    return rows.map((c) => ({ id: c.id, agent: c.agent.fullName, investment: c.investment.reference, investor: c.investment.investor.fullName, invested: rm(c.investment.amount), ratePercent: c.ratePercent.toString(), amount: rm(c.amount), status: c.status, paymentReference: c.paymentReference, createdAt: c.createdAt.toISOString() }));
+    const q = f.search?.trim().toLowerCase();
+    return rows.filter((c) => !q || [c.agent.fullName, c.investment.reference, c.investment.investor.fullName, c.paymentReference ?? ''].some((x) => x.toLowerCase().includes(q))).map((c) => ({
+      id: c.id, type: c.type, agent: c.agent.fullName, agentCode: c.agent.referralCode, referredBy: c.agent.recruitedBy?.fullName ?? null, sourceAgent: c.sourceAgent?.fullName ?? null,
+      // A recruiting agent sees the amounts and the recruited agent, but not the name of that agent's customer.
+      investor: forAgent && c.type === 'REFERRAL' ? `Customer of ${c.sourceAgent?.fullName ?? 'a recruited agent'}` : c.investment.investor.fullName,
+      investment: c.investment.reference, investmentId: c.investment.id, plan: c.investment.planVersion.name, invested: rm(c.investment.amount),
+      ratePercent: c.ratePercent.toString(), fixedAmount: c.fixedAmount ? rm(c.fixedAmount) : null, amount: rm(c.amount), status: c.status,
+      paymentReference: c.paymentReference, paidAt: c.paidAt?.toISOString() ?? null, reversalReason: c.reversalReason, createdAt: c.createdAt.toISOString(),
+    }));
+  }
+
+  /** Totals per agent and type, for the statement. */
+  async commissionStatement(f: { agentId?: string; from?: string; to?: string }) {
+    const rows = await this.commissionsFor(f.agentId, undefined, { from: f.from, to: f.to });
+    const out = new Map<string, { agent: string; type: string; count: number; pending: bigint; approved: bigint; paid: bigint; reversed: bigint }>();
+    for (const r of rows) {
+      const k = `${r.agent}|${r.type}`;
+      const e = out.get(k) ?? { agent: r.agent, type: r.type, count: 0, pending: 0n, approved: 0n, paid: 0n, reversed: 0n };
+      e.count++; const key = r.status.toLowerCase() as 'pending' | 'approved' | 'paid' | 'reversed'; e[key] += toSen(r.amount);
+      out.set(k, e);
+    }
+    return [...out.values()].map((e) => ({ ...e, pending: fromSen(e.pending), approved: fromSen(e.approved), paid: fromSen(e.paid), reversed: fromSen(e.reversed) }));
   }
 
   /** Approval accrues the cost and the amount owed to the agent. Paying it sends real money out of the company's own bank. */
@@ -125,7 +194,7 @@ export class AgentService {
       const amount = toSen(c.amount.toString());
       await this.ledger.post({ type: 'COMMISSION_APPROVED', idempotencyKey: `commission-approve:${id}`, description: 'Commission approved', linkedType: 'COMMISSION', linkedId: id, createdById: a.id, moves: [
         { from: { type: 'EXTERNAL' }, to: { type: 'COMMISSION_COST' }, amount }, { from: { type: 'EXTERNAL' }, to: { type: 'AGENT_PAYABLE', userId: c.agent.userId }, amount }] }, tx);
-      await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_APPROVED', recordType: 'Commission', recordId: id, newValue: { amount: fromSen(amount) }, ipAddress: ip }, tx);
+      await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_APPROVED', recordType: 'Commission', recordId: id, newValue: { amount: fromSen(amount), type: c.type }, ipAddress: ip }, tx);
       return { ok: true };
     }, { timeout: 30_000 });
   }
@@ -149,19 +218,25 @@ export class AgentService {
   async reverseCommission(id: string, reason: string, a: Actor, ip?: string) {
     if (!reason || reason.trim().length < 5) throw new BadRequestException({ code: 'REASON_REQUIRED', field: 'reason', message: 'Please give a reason.' });
     return this.prisma.$transaction(async (tx) => {
-      const c = await tx.commission.findUnique({ where: { id }, include: { agent: true } });
-      if (!c) throw new NotFoundException();
-      const was = c.status;
-      const r = await tx.commission.updateMany({ where: { id, status: { in: ['PENDING', 'APPROVED'] } }, data: { status: 'REVERSED', reversalReason: reason } });
-      if (r.count === 0) throw new ConflictException({ code: 'WRONG_STATE', message: 'A paid commission cannot be reversed here.' });
-      if (was === 'APPROVED') {
-        const amount = toSen(c.amount.toString());
-        await this.ledger.post({ type: 'REVERSAL', idempotencyKey: `commission-reverse:${id}`, description: 'Commission reversed', reason, linkedType: 'COMMISSION', linkedId: id, createdById: a.id, moves: [
-          { from: { type: 'COMMISSION_COST' }, to: { type: 'EXTERNAL' }, amount }, { from: { type: 'AGENT_PAYABLE', userId: c.agent.userId }, to: { type: 'EXTERNAL' }, amount }] }, tx);
-      }
-      await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_REVERSED', recordType: 'Commission', recordId: id, reason, ipAddress: ip }, tx);
+      const r = await this.commission.reverse(tx, id, reason, a, ip);
+      if (r === 'MISSING') throw new NotFoundException();
+      if (r === 'LOCKED') throw new ConflictException({ code: 'WRONG_STATE', message: 'A paid commission cannot be reversed here.' });
       return { ok: true };
     }, { timeout: 30_000 });
+  }
+
+  /** Reverses both the direct and the referral commission of one investment. */
+  async reverseInvestmentCommissions(investmentId: string, reason: string, a: Actor, ip?: string) {
+    if (!reason || reason.trim().length < 5) throw new BadRequestException({ code: 'REASON_REQUIRED', field: 'reason', message: 'Please give a reason.' });
+    return this.prisma.$transaction((tx) => this.commission.reverseForInvestment(tx, investmentId, reason, a, ip), { timeout: 30_000 });
+  }
+
+  /** The agents this agent recruited, and what they earned the agent. */
+  async myRecruits(agentId: string) {
+    const rec = await this.prisma.agent.findMany({ where: { recruitedByAgentId: agentId }, orderBy: { createdAt: 'desc' }, select: { id: true, fullName: true, status: true, createdAt: true, _count: { select: { investors: true } } } });
+    const earned = await this.prisma.commission.groupBy({ by: ['sourceAgentId', 'status'], where: { agentId, type: 'REFERRAL' }, _sum: { amount: true } });
+    return rec.map((r) => ({ name: r.fullName, status: r.status, joined: r.createdAt.toISOString().slice(0, 10), customers: r._count.investors,
+      referralCommission: Object.fromEntries(['PENDING', 'APPROVED', 'PAID', 'REVERSED'].map((st) => [st.toLowerCase(), rm(earned.find((e) => e.sourceAgentId === r.id && e.status === st)?._sum.amount ?? 0)])) }));
   }
 
   // ───────── the agent's own view (never ID numbers, addresses or bank details of investors) ─────────
@@ -170,9 +245,10 @@ export class AgentService {
   async summary(agentId: string) {
     const rows = await this.portfolio.directory(undefined, agentId);
     const sum = (k: 'invested' | 'profitReceived' | 'loss') => fromSen(rows.reduce((s, r) => s + toSen(r[k]), 0n));
-    const byStatus = await this.prisma.commission.groupBy({ by: ['status'], where: { agentId }, _sum: { amount: true } });
-    const c = (s: string) => rm(byStatus.find((x) => x.status === s)?._sum.amount ?? 0);
-    const base = { investors: rows.length, invested: sum('invested'), profitReceived: sum('profitReceived'), loss: sum('loss'), commission: { pending: c('PENDING'), approved: c('APPROVED'), paid: c('PAID'), reversed: c('REVERSED') } };
+    const byStatus = await this.prisma.commission.groupBy({ by: ['type', 'status'], where: { agentId }, _sum: { amount: true } });
+    const c = (s: string, type?: string) => fromSen(byStatus.filter((x) => x.status === s && (!type || x.type === type)).reduce((t, x) => t + toSen((x._sum.amount ?? 0).toString()), 0n));
+    const split = (type: string) => ({ pending: c('PENDING', type), approved: c('APPROVED', type), paid: c('PAID', type), reversed: c('REVERSED', type) });
+    const base = { investors: rows.length, invested: sum('invested'), profitReceived: sum('profitReceived'), loss: sum('loss'), commission: { pending: c('PENDING'), approved: c('APPROVED'), paid: c('PAID'), reversed: c('REVERSED') }, directCommission: split('DIRECT'), referralCommission: split('REFERRAL') };
     const [kycApproved, active, newest, upcoming, registrations] = await Promise.all([
       this.prisma.investor.count({ where: { agentId, kycStatus: 'APPROVED' } }),
       this.prisma.investment.count({ where: { agentId, status: 'ACTIVE' } }),

@@ -8,6 +8,7 @@ import { ReferenceService } from '../common/services/reference.service';
 import { SETTING_DEFAULTS, SettingsService, type SettingKey } from '../common/services/settings.service';
 import { LedgerService } from '../ledger/ledger.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { CommissionService } from '../agent/commission.service';
 import { PortfolioService } from '../portfolio/portfolio.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { Logger } from '@nestjs/common';
@@ -29,7 +30,7 @@ export class SupportService {
   private readonly log = new Logger('Support');
   constructor(
     private readonly prisma: PrismaService, private readonly refs: ReferenceService, private readonly audit: AuditService, private readonly notes: NotificationsService,
-    private readonly settings: SettingsService, private readonly ledger: LedgerService, private readonly portfolio: PortfolioService,
+    private readonly settings: SettingsService, private readonly ledger: LedgerService, private readonly portfolio: PortfolioService, private readonly commissions: CommissionService,
   ) {}
 
   // ───────── tickets and complaints ─────────
@@ -151,7 +152,7 @@ export class SupportService {
       await tx.statusHistory.create({ data: { entityType: 'INVESTMENT', entityId: i.id, fromStatus: 'ACTIVE', toStatus: 'CANCELLED', actorId: userId, reason: 'Cancelled in the cooling-off period' } });
       await this.ledger.post({ type: 'RELEASE', idempotencyKey: `cooling-off:${i.id}`, description: `Cooling-off cancel ${i.reference}`, linkedType: 'INVESTMENT', linkedId: i.id, createdById: userId, moves: [{ from: { type: 'INVESTOR_INVESTED', userId }, to: { type: 'INVESTOR_AVAILABLE', userId }, amount }] }, tx);
       // An agent's commission on a cancelled investment is cancelled with it.
-      await tx.commission.updateMany({ where: { investmentId: i.id, status: 'PENDING' }, data: { status: 'REVERSED', reversalReason: 'Investment cancelled in cooling-off' } });
+      await this.commissions.reverseForInvestment(tx, i.id, 'Investment cancelled in cooling-off', { id: userId, role: 'INVESTOR' });
       await this.audit.log({ actorId: userId, actorRole: 'INVESTOR', action: 'INVESTMENT_COOLING_OFF', recordType: 'Investment', recordId: i.id }, tx);
       await this.notes.notify({ userId, type: 'INVESTMENT', title: 'Investment cancelled', message: `${i.reference} was cancelled. RM ${fromSen(amount)} is back in your wallet.`, link: '/investor/wallet' }, tx);
       return { ok: true };

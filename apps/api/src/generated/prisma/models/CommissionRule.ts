@@ -28,16 +28,23 @@ export type AggregateCommissionRule = {
 
 export type CommissionRuleAvgAggregateOutputType = {
   ratePercent: runtime.Decimal | null
+  fixedAmount: runtime.Decimal | null
+  minInvestment: runtime.Decimal | null
 }
 
 export type CommissionRuleSumAggregateOutputType = {
   ratePercent: runtime.Decimal | null
+  fixedAmount: runtime.Decimal | null
+  minInvestment: runtime.Decimal | null
 }
 
 export type CommissionRuleMinAggregateOutputType = {
   id: string | null
   planId: string | null
+  type: $Enums.CommissionType | null
   ratePercent: runtime.Decimal | null
+  fixedAmount: runtime.Decimal | null
+  minInvestment: runtime.Decimal | null
   earningEvent: string | null
   startsOn: Date | null
   endsOn: Date | null
@@ -48,7 +55,10 @@ export type CommissionRuleMinAggregateOutputType = {
 export type CommissionRuleMaxAggregateOutputType = {
   id: string | null
   planId: string | null
+  type: $Enums.CommissionType | null
   ratePercent: runtime.Decimal | null
+  fixedAmount: runtime.Decimal | null
+  minInvestment: runtime.Decimal | null
   earningEvent: string | null
   startsOn: Date | null
   endsOn: Date | null
@@ -59,7 +69,10 @@ export type CommissionRuleMaxAggregateOutputType = {
 export type CommissionRuleCountAggregateOutputType = {
   id: number
   planId: number
+  type: number
   ratePercent: number
+  fixedAmount: number
+  minInvestment: number
   earningEvent: number
   startsOn: number
   endsOn: number
@@ -71,16 +84,23 @@ export type CommissionRuleCountAggregateOutputType = {
 
 export type CommissionRuleAvgAggregateInputType = {
   ratePercent?: true
+  fixedAmount?: true
+  minInvestment?: true
 }
 
 export type CommissionRuleSumAggregateInputType = {
   ratePercent?: true
+  fixedAmount?: true
+  minInvestment?: true
 }
 
 export type CommissionRuleMinAggregateInputType = {
   id?: true
   planId?: true
+  type?: true
   ratePercent?: true
+  fixedAmount?: true
+  minInvestment?: true
   earningEvent?: true
   startsOn?: true
   endsOn?: true
@@ -91,7 +111,10 @@ export type CommissionRuleMinAggregateInputType = {
 export type CommissionRuleMaxAggregateInputType = {
   id?: true
   planId?: true
+  type?: true
   ratePercent?: true
+  fixedAmount?: true
+  minInvestment?: true
   earningEvent?: true
   startsOn?: true
   endsOn?: true
@@ -102,7 +125,10 @@ export type CommissionRuleMaxAggregateInputType = {
 export type CommissionRuleCountAggregateInputType = {
   id?: true
   planId?: true
+  type?: true
   ratePercent?: true
+  fixedAmount?: true
+  minInvestment?: true
   earningEvent?: true
   startsOn?: true
   endsOn?: true
@@ -200,7 +226,10 @@ export type CommissionRuleGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type CommissionRuleGroupByOutputType = {
   id: string
   planId: string | null
+  type: $Enums.CommissionType
   ratePercent: runtime.Decimal
+  fixedAmount: runtime.Decimal | null
+  minInvestment: runtime.Decimal | null
   earningEvent: string
   startsOn: Date
   endsOn: Date | null
@@ -234,7 +263,10 @@ export type CommissionRuleWhereInput = {
   NOT?: Prisma.CommissionRuleWhereInput | Prisma.CommissionRuleWhereInput[]
   id?: Prisma.StringFilter<"CommissionRule"> | string
   planId?: Prisma.StringNullableFilter<"CommissionRule"> | string | null
+  type?: Prisma.EnumCommissionTypeFilter<"CommissionRule"> | $Enums.CommissionType
   ratePercent?: Prisma.DecimalFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.DecimalNullableFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.DecimalNullableFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringFilter<"CommissionRule"> | string
   startsOn?: Prisma.DateTimeFilter<"CommissionRule"> | Date | string
   endsOn?: Prisma.DateTimeNullableFilter<"CommissionRule"> | Date | string | null
@@ -246,7 +278,10 @@ export type CommissionRuleWhereInput = {
 export type CommissionRuleOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   planId?: Prisma.SortOrderInput | Prisma.SortOrder
+  type?: Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  minInvestment?: Prisma.SortOrderInput | Prisma.SortOrder
   earningEvent?: Prisma.SortOrder
   startsOn?: Prisma.SortOrder
   endsOn?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -261,7 +296,10 @@ export type CommissionRuleWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CommissionRuleWhereInput[]
   NOT?: Prisma.CommissionRuleWhereInput | Prisma.CommissionRuleWhereInput[]
   planId?: Prisma.StringNullableFilter<"CommissionRule"> | string | null
+  type?: Prisma.EnumCommissionTypeFilter<"CommissionRule"> | $Enums.CommissionType
   ratePercent?: Prisma.DecimalFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.DecimalNullableFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.DecimalNullableFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringFilter<"CommissionRule"> | string
   startsOn?: Prisma.DateTimeFilter<"CommissionRule"> | Date | string
   endsOn?: Prisma.DateTimeNullableFilter<"CommissionRule"> | Date | string | null
@@ -273,7 +311,10 @@ export type CommissionRuleWhereUniqueInput = Prisma.AtLeast<{
 export type CommissionRuleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   planId?: Prisma.SortOrderInput | Prisma.SortOrder
+  type?: Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  minInvestment?: Prisma.SortOrderInput | Prisma.SortOrder
   earningEvent?: Prisma.SortOrder
   startsOn?: Prisma.SortOrder
   endsOn?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -292,7 +333,10 @@ export type CommissionRuleScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CommissionRuleScalarWhereWithAggregatesInput | Prisma.CommissionRuleScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"CommissionRule"> | string
   planId?: Prisma.StringNullableWithAggregatesFilter<"CommissionRule"> | string | null
+  type?: Prisma.EnumCommissionTypeWithAggregatesFilter<"CommissionRule"> | $Enums.CommissionType
   ratePercent?: Prisma.DecimalWithAggregatesFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.DecimalNullableWithAggregatesFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.DecimalNullableWithAggregatesFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringWithAggregatesFilter<"CommissionRule"> | string
   startsOn?: Prisma.DateTimeWithAggregatesFilter<"CommissionRule"> | Date | string
   endsOn?: Prisma.DateTimeNullableWithAggregatesFilter<"CommissionRule"> | Date | string | null
@@ -302,7 +346,10 @@ export type CommissionRuleScalarWhereWithAggregatesInput = {
 
 export type CommissionRuleCreateInput = {
   id?: string
+  type?: $Enums.CommissionType
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent: string
   startsOn: Date | string
   endsOn?: Date | string | null
@@ -314,7 +361,10 @@ export type CommissionRuleCreateInput = {
 export type CommissionRuleUncheckedCreateInput = {
   id?: string
   planId?: string | null
+  type?: $Enums.CommissionType
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent: string
   startsOn: Date | string
   endsOn?: Date | string | null
@@ -324,7 +374,10 @@ export type CommissionRuleUncheckedCreateInput = {
 
 export type CommissionRuleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringFieldUpdateOperationsInput | string
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -336,7 +389,10 @@ export type CommissionRuleUpdateInput = {
 export type CommissionRuleUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringFieldUpdateOperationsInput | string
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -347,7 +403,10 @@ export type CommissionRuleUncheckedUpdateInput = {
 export type CommissionRuleCreateManyInput = {
   id?: string
   planId?: string | null
+  type?: $Enums.CommissionType
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent: string
   startsOn: Date | string
   endsOn?: Date | string | null
@@ -357,7 +416,10 @@ export type CommissionRuleCreateManyInput = {
 
 export type CommissionRuleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringFieldUpdateOperationsInput | string
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -368,7 +430,10 @@ export type CommissionRuleUpdateManyMutationInput = {
 export type CommissionRuleUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   planId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringFieldUpdateOperationsInput | string
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -389,7 +454,10 @@ export type CommissionRuleOrderByRelationAggregateInput = {
 export type CommissionRuleCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   planId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrder
+  minInvestment?: Prisma.SortOrder
   earningEvent?: Prisma.SortOrder
   startsOn?: Prisma.SortOrder
   endsOn?: Prisma.SortOrder
@@ -399,12 +467,17 @@ export type CommissionRuleCountOrderByAggregateInput = {
 
 export type CommissionRuleAvgOrderByAggregateInput = {
   ratePercent?: Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrder
+  minInvestment?: Prisma.SortOrder
 }
 
 export type CommissionRuleMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   planId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrder
+  minInvestment?: Prisma.SortOrder
   earningEvent?: Prisma.SortOrder
   startsOn?: Prisma.SortOrder
   endsOn?: Prisma.SortOrder
@@ -415,7 +488,10 @@ export type CommissionRuleMaxOrderByAggregateInput = {
 export type CommissionRuleMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   planId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrder
+  minInvestment?: Prisma.SortOrder
   earningEvent?: Prisma.SortOrder
   startsOn?: Prisma.SortOrder
   endsOn?: Prisma.SortOrder
@@ -425,6 +501,8 @@ export type CommissionRuleMinOrderByAggregateInput = {
 
 export type CommissionRuleSumOrderByAggregateInput = {
   ratePercent?: Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrder
+  minInvestment?: Prisma.SortOrder
 }
 
 export type CommissionRuleCreateNestedManyWithoutPlanInput = {
@@ -469,9 +547,16 @@ export type CommissionRuleUncheckedUpdateManyWithoutPlanNestedInput = {
   deleteMany?: Prisma.CommissionRuleScalarWhereInput | Prisma.CommissionRuleScalarWhereInput[]
 }
 
+export type EnumCommissionTypeFieldUpdateOperationsInput = {
+  set?: $Enums.CommissionType
+}
+
 export type CommissionRuleCreateWithoutPlanInput = {
   id?: string
+  type?: $Enums.CommissionType
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent: string
   startsOn: Date | string
   endsOn?: Date | string | null
@@ -481,7 +566,10 @@ export type CommissionRuleCreateWithoutPlanInput = {
 
 export type CommissionRuleUncheckedCreateWithoutPlanInput = {
   id?: string
+  type?: $Enums.CommissionType
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent: string
   startsOn: Date | string
   endsOn?: Date | string | null
@@ -521,7 +609,10 @@ export type CommissionRuleScalarWhereInput = {
   NOT?: Prisma.CommissionRuleScalarWhereInput | Prisma.CommissionRuleScalarWhereInput[]
   id?: Prisma.StringFilter<"CommissionRule"> | string
   planId?: Prisma.StringNullableFilter<"CommissionRule"> | string | null
+  type?: Prisma.EnumCommissionTypeFilter<"CommissionRule"> | $Enums.CommissionType
   ratePercent?: Prisma.DecimalFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.DecimalNullableFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.DecimalNullableFilter<"CommissionRule"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringFilter<"CommissionRule"> | string
   startsOn?: Prisma.DateTimeFilter<"CommissionRule"> | Date | string
   endsOn?: Prisma.DateTimeNullableFilter<"CommissionRule"> | Date | string | null
@@ -531,7 +622,10 @@ export type CommissionRuleScalarWhereInput = {
 
 export type CommissionRuleCreateManyPlanInput = {
   id?: string
+  type?: $Enums.CommissionType
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent: string
   startsOn: Date | string
   endsOn?: Date | string | null
@@ -541,7 +635,10 @@ export type CommissionRuleCreateManyPlanInput = {
 
 export type CommissionRuleUpdateWithoutPlanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringFieldUpdateOperationsInput | string
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -551,7 +648,10 @@ export type CommissionRuleUpdateWithoutPlanInput = {
 
 export type CommissionRuleUncheckedUpdateWithoutPlanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringFieldUpdateOperationsInput | string
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -561,7 +661,10 @@ export type CommissionRuleUncheckedUpdateWithoutPlanInput = {
 
 export type CommissionRuleUncheckedUpdateManyWithoutPlanInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  minInvestment?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   earningEvent?: Prisma.StringFieldUpdateOperationsInput | string
   startsOn?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endsOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -574,7 +677,10 @@ export type CommissionRuleUncheckedUpdateManyWithoutPlanInput = {
 export type CommissionRuleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   planId?: boolean
+  type?: boolean
   ratePercent?: boolean
+  fixedAmount?: boolean
+  minInvestment?: boolean
   earningEvent?: boolean
   startsOn?: boolean
   endsOn?: boolean
@@ -586,7 +692,10 @@ export type CommissionRuleSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type CommissionRuleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   planId?: boolean
+  type?: boolean
   ratePercent?: boolean
+  fixedAmount?: boolean
+  minInvestment?: boolean
   earningEvent?: boolean
   startsOn?: boolean
   endsOn?: boolean
@@ -598,7 +707,10 @@ export type CommissionRuleSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 export type CommissionRuleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   planId?: boolean
+  type?: boolean
   ratePercent?: boolean
+  fixedAmount?: boolean
+  minInvestment?: boolean
   earningEvent?: boolean
   startsOn?: boolean
   endsOn?: boolean
@@ -610,7 +722,10 @@ export type CommissionRuleSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type CommissionRuleSelectScalar = {
   id?: boolean
   planId?: boolean
+  type?: boolean
   ratePercent?: boolean
+  fixedAmount?: boolean
+  minInvestment?: boolean
   earningEvent?: boolean
   startsOn?: boolean
   endsOn?: boolean
@@ -618,7 +733,7 @@ export type CommissionRuleSelectScalar = {
   createdAt?: boolean
 }
 
-export type CommissionRuleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "planId" | "ratePercent" | "earningEvent" | "startsOn" | "endsOn" | "createdById" | "createdAt", ExtArgs["result"]["commissionRule"]>
+export type CommissionRuleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "planId" | "type" | "ratePercent" | "fixedAmount" | "minInvestment" | "earningEvent" | "startsOn" | "endsOn" | "createdById" | "createdAt", ExtArgs["result"]["commissionRule"]>
 export type CommissionRuleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plan?: boolean | Prisma.CommissionRule$planArgs<ExtArgs>
 }
@@ -637,7 +752,10 @@ export type $CommissionRulePayload<ExtArgs extends runtime.Types.Extensions.Inte
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     planId: string | null
+    type: $Enums.CommissionType
     ratePercent: runtime.Decimal
+    fixedAmount: runtime.Decimal | null
+    minInvestment: runtime.Decimal | null
     earningEvent: string
     startsOn: Date
     endsOn: Date | null
@@ -1069,7 +1187,10 @@ export interface Prisma__CommissionRuleClient<T, Null = never, ExtArgs extends r
 export interface CommissionRuleFieldRefs {
   readonly id: Prisma.FieldRef<"CommissionRule", 'String'>
   readonly planId: Prisma.FieldRef<"CommissionRule", 'String'>
+  readonly type: Prisma.FieldRef<"CommissionRule", 'CommissionType'>
   readonly ratePercent: Prisma.FieldRef<"CommissionRule", 'Decimal'>
+  readonly fixedAmount: Prisma.FieldRef<"CommissionRule", 'Decimal'>
+  readonly minInvestment: Prisma.FieldRef<"CommissionRule", 'Decimal'>
   readonly earningEvent: Prisma.FieldRef<"CommissionRule", 'String'>
   readonly startsOn: Prisma.FieldRef<"CommissionRule", 'DateTime'>
   readonly endsOn: Prisma.FieldRef<"CommissionRule", 'DateTime'>

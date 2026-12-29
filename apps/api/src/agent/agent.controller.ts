@@ -1,5 +1,5 @@
 import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Query, Res } from '@nestjs/common';
-import { IsBoolean, IsDateString, IsOptional, IsString, IsUUID, Matches, MaxLength, MinLength } from 'class-validator';
+import { IsBoolean, IsDateString, IsIn, IsOptional, IsString, IsUUID, Matches, MaxLength, MinLength } from 'class-validator';
 import type { Response } from 'express';
 import { ClientIp, CurrentUser, Roles, type AuthUser } from '../common/decorators';
 import { AuditService } from '../common/services/audit.service';
@@ -12,12 +12,16 @@ import { AgentService } from './agent.service';
 class ReasonDto { @IsString() @MinLength(5) @MaxLength(500) reason!: string; }
 class SwitchDto { @IsBoolean() enabled!: boolean; @IsString() @MinLength(5) @MaxLength(500) reason!: string; }
 class RuleDto {
+  @IsOptional() @IsIn(['DIRECT', 'REFERRAL']) type?: 'DIRECT' | 'REFERRAL';
   @IsOptional() @IsUUID() planId?: string;
-  @Matches(/^\d{1,2}(\.\d{1,4})?$/, { message: 'Enter a percentage such as 2 or 1.5.' }) ratePercent!: string;
+  @IsOptional() @Matches(/^\d{1,2}(\.\d{1,4})?$/, { message: 'Enter a percentage such as 2 or 1.5.' }) ratePercent?: string;
+  @IsOptional() @Matches(/^\d{1,9}(\.\d{1,2})?$/, { message: 'Enter an amount such as 50 or 50.00.' }) fixedAmount?: string;
+  @IsOptional() @Matches(/^\d{1,9}(\.\d{1,2})?$/, { message: 'Enter an amount such as 500 or 500.00.' }) minInvestment?: string;
   @IsDateString({ strict: true }) startsOn!: string;
   @IsOptional() @IsDateString({ strict: true }) endsOn?: string;
   @IsString() @MinLength(5) @MaxLength(500) reason!: string;
 }
+class RecruiterDto { @IsOptional() @IsUUID() recruiterId?: string; @IsString() @MinLength(5) @MaxLength(500) reason!: string; }
 class PayDto { @IsString() @MaxLength(200) proofKey!: string; @IsString() @MinLength(3) @MaxLength(100) paymentReference!: string; }
 class AssignDto { @IsOptional() @IsUUID() agentId?: string; @IsString() @MinLength(5) @MaxLength(500) reason!: string; }
 class PayoutDto {
@@ -41,7 +45,23 @@ export class AdminAgentController {
   @Get('commission') status() { return this.s.commissionStatus(); }
   @Post('commission/switch') @HttpCode(200) sw(@Body() d: SwitchDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.setCommissionEnabled(d.enabled, d.reason, u, ip); }
   @Post('commission/rules') @HttpCode(200) rule(@Body() d: RuleDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.createRule(d, u, ip); }
-  @Get('commissions') commissions(@Query('status') status?: string) { return this.s.commissionsFor(undefined, status); }
+  @Post('commission/rules/:id/end') @HttpCode(200) endRule(@Param('id', ParseUUIDPipe) id: string, @Body() d: ReasonDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.endRule(id, d.reason, u, ip); }
+  @Post('agents/:id/recruiter') @HttpCode(200) recruiter(@Param('id', ParseUUIDPipe) id: string, @Body() d: RecruiterDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.setRecruiter(id, d.recruiterId ?? null, d.reason, u, ip); }
+  @Get('commissions') commissions(@Query('status') status?: string, @Query('type') type?: string, @Query('agentId') agentId?: string, @Query('from') from?: string, @Query('to') to?: string, @Query('planId') planId?: string, @Query('search') search?: string) {
+    return this.s.commissionsFor(agentId, status, { type, from, to, planId, search });
+  }
+  @Get('commissions/statement') statement(@Query('agentId') agentId?: string, @Query('from') from?: string, @Query('to') to?: string) { return this.s.commissionStatement({ agentId, from, to }); }
+  /** Every commission with its full detail. Opens in Excel. */
+  @Get('commissions/export.csv')
+  async exportCsv(@Res() res: Response, @CurrentUser() u: AuthUser, @ClientIp() ip: string, @Query('status') status?: string, @Query('type') type?: string, @Query('agentId') agentId?: string, @Query('from') from?: string, @Query('to') to?: string, @Query('planId') planId?: string) {
+    const rows = await this.s.commissionsFor(agentId, status, { type, from, to, planId });
+    await this.audit.log({ actorId: u.id, actorRole: u.role, action: 'COMMISSION_REPORT_EXPORTED', recordType: 'Report', recordId: 'commissions', ipAddress: ip });
+    const q = (v: unknown) => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`; return `"${t.replace(/"/g, '""')}"`; };
+    const head = ['Date earned', 'Type', 'Agent', 'Referred by', 'Customer source agent', 'Customer', 'Investment', 'Plan', 'Invested (RM)', 'Rate %', 'Fixed (RM)', 'Commission (RM)', 'Status', 'Paid on', 'Payment reference'];
+    const body = rows.map((r) => [r.createdAt.slice(0, 10), r.type, r.agent, r.referredBy, r.sourceAgent, r.investor, r.investment, r.plan, r.invested, r.ratePercent, r.fixedAmount, r.amount, r.status, r.paidAt?.slice(0, 10), r.paymentReference]);
+    res.set({ 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="commissions.csv"', 'Cache-Control': 'no-store' }).send('\uFEFF' + [head, ...body].map((r) => r.map(q).join(',')).join('\r\n'));
+  }
+  @Post('commissions/by-investment/:investmentId/reverse') @HttpCode(200) cReverseInv(@Param('investmentId', ParseUUIDPipe) id: string, @Body() d: ReasonDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.reverseInvestmentCommissions(id, d.reason, u, ip); }
   @Post('commissions/:id/approve') @HttpCode(200) cApprove(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.approveCommission(id, u, ip); }
   @Post('commissions/:id/pay') @HttpCode(200) cPay(@Param('id', ParseUUIDPipe) id: string, @Body() d: PayDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.payCommission(id, d, u, ip); }
   @Post('commissions/:id/reverse') @HttpCode(200) cReverse(@Param('id', ParseUUIDPipe) id: string, @Body() d: ReasonDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.reverseCommission(id, d.reason, u, ip); }
@@ -80,7 +100,8 @@ export class AgentController {
   @Get('summary') async summary(@CurrentUser() u: AuthUser) { return this.s.summary((await this.s.me(u.id)).id); }
   @Get('investors') async investors(@CurrentUser() u: AuthUser, @Query('search') search?: string) { return this.s.myInvestors((await this.s.me(u.id)).id, search); }
   @Get('investors/:id') async investor(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.s.myInvestor((await this.s.me(u.id)).id, id); }
-  @Get('commissions') async commissions(@CurrentUser() u: AuthUser) { return this.s.commissionsFor((await this.s.me(u.id)).id); }
+  @Get('commissions') async commissions(@CurrentUser() u: AuthUser, @Query('type') type?: string) { return this.s.commissionsFor((await this.s.me(u.id)).id, undefined, { type }, true); }
+  @Get('recruits') async recruits(@CurrentUser() u: AuthUser) { return this.s.myRecruits((await this.s.me(u.id)).id); }
   @Get('performance') async performance(@CurrentUser() u: AuthUser, @Query('from') from?: string, @Query('to') to?: string) { return this.s.performance((await this.s.me(u.id)).id, from, to); }
   @Get('investments') async investments(@CurrentUser() u: AuthUser, @Query('customerId') customerId?: string, @Query('planId') planId?: string, @Query('status') status?: string, @Query('from') from?: string, @Query('to') to?: string) {
     return this.s.customerInvestments((await this.s.me(u.id)).id, { customerId, planId, status, from, to });

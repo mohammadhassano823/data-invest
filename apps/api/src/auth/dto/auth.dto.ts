@@ -32,6 +32,7 @@ export class AgentApplyDto {
   @IsOptional() @trim() @IsString() @MaxLength(160) businessName?: string;
   @IsOptional() @trim() @IsString() @MaxLength(40) ssmNumber?: string;
   @IsOptional() @trim() @IsString() @MaxLength(400) businessAddress?: string;
+  @IsOptional() @trim() @IsString() @MaxLength(20) recruiterCode?: string;
   @IsBoolean() acceptTerms!: boolean;
 }
 

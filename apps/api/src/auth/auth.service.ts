@@ -126,6 +126,13 @@ export class AuthService {
     if (!dto.acceptTerms) throw new BadRequestException({ code: 'CONSENT_REQUIRED', message: 'You must accept the terms to apply.' });
     this.checkPasswords(dto.password, dto.confirmPassword, dto.email);
     await this.assertNewIdentity(dto.email, dto.phone);
+    // An agent can be recruited by another approved agent, using that agent's code.
+    let recruiterId: string | undefined;
+    if (dto.recruiterCode?.trim()) {
+      const rec = await this.prisma.agent.findFirst({ where: { referralCode: dto.recruiterCode.trim().toUpperCase(), status: 'APPROVED', user: { status: 'ACTIVE' } }, select: { id: true } });
+      if (!rec) throw new BadRequestException({ code: 'RECRUITER_CODE_INVALID', field: 'recruiterCode', message: 'This recruiter code is not valid. Please check it with the agent who invited you.' });
+      recruiterId = rec.id;
+    }
     const docs = await this.legalVersions(['TERMS']);
     const passwordHash = await hashPassword(dto.password);
 
@@ -133,13 +140,13 @@ export class AuthService {
       const u = await tx.user.create({
         data: {
           email: dto.email, phone: dto.phone, passwordHash, role: 'AGENT',
-          agent: { create: { fullName: dto.fullName, country: dto.country.toUpperCase(), experienceNote: dto.experienceNote, businessName: dto.businessName, ssmNumber: dto.ssmNumber, businessAddress: dto.businessAddress } },
+          agent: { create: { fullName: dto.fullName, country: dto.country.toUpperCase(), experienceNote: dto.experienceNote, businessName: dto.businessName, ssmNumber: dto.ssmNumber, businessAddress: dto.businessAddress, recruitedByAgentId: recruiterId } },
         },
       });
       await tx.consent.createMany({ data: docs.map((d) => ({ userId: u.id, documentId: d.id, ipAddress: ctx.ip })) });
       return u;
     });
-    await this.audit.log({ actorId: user.id, actorRole: 'AGENT', action: 'AGENT_APPLIED', recordType: 'User', recordId: user.id, ipAddress: ctx.ip });
+    await this.audit.log({ actorId: user.id, actorRole: 'AGENT', action: 'AGENT_APPLIED', recordType: 'User', recordId: user.id, newValue: recruiterId ? { recruiter: recruiterId } : undefined, ipAddress: ctx.ip });
     const otp = await this.otp.issue({ purpose: 'EMAIL_VERIFY', email: user.email, userId: user.id });
     return { message: 'Application received. Verify your email, then wait for admin approval.', ...otp };
   }

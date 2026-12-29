@@ -267,6 +267,14 @@ export const JournalType = {
 export type JournalType = (typeof JournalType)[keyof typeof JournalType]
 
 
+export const CommissionType = {
+  DIRECT: 'DIRECT',
+  REFERRAL: 'REFERRAL'
+} as const
+
+export type CommissionType = (typeof CommissionType)[keyof typeof CommissionType]
+
+
 export const CommissionStatus = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',

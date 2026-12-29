@@ -207,6 +207,11 @@ enum JournalType {
   REVERSAL
 }
 
+enum CommissionType {
+  DIRECT
+  REFERRAL
+}
+
 enum CommissionStatus {
   PENDING
   APPROVED
@@ -419,6 +424,9 @@ model Agent {
   businessAddress String?
   rejectionReason String?
   referralCode  String?     @unique
+  recruitedByAgentId String?
+  recruitedBy   Agent?      @relation("recruits", fields: [recruitedByAgentId], references: [id])
+  recruits      Agent[]     @relation("recruits")
   status        AgentStatus @default(APPLIED)
   approvedAt    DateTime?
   createdAt     DateTime    @default(now())
@@ -427,6 +435,7 @@ model Agent {
   investors     Investor[]
   bankAccounts  BankAccount[]
   commissions   Commission[]
+  sourcedCommissions Commission[] @relation("commissionSource")
   fromChanges   AgentChange[] @relation("fromAgent")
   toChanges     AgentChange[] @relation("toAgent")
 }
@@ -618,7 +627,7 @@ model Investment {
   deposit           Deposit?
   returns           ReturnSchedule[]
   losses            InvestmentLoss[]
-  commission        Commission?
+  commissions       Commission[]
 
   @@index([investorId, status])
   @@index([planVersionId])
@@ -836,7 +845,10 @@ model CommissionRule {
   id          String   @id @default(uuid())
   planId      String?
   plan        Plan?    @relation(fields: [planId], references: [id])
-  ratePercent Decimal  @db.Decimal(9, 4)
+  type        CommissionType @default(DIRECT)
+  ratePercent Decimal  @db.Decimal(9, 4)   // 0 when the rule is a fixed amount
+  fixedAmount Decimal? @db.Decimal(18, 2)
+  minInvestment Decimal? @db.Decimal(18, 2)
   earningEvent String  // e.g. INVESTMENT_ACTIVATED
   startsOn    DateTime @db.Date
   endsOn      DateTime? @db.Date
@@ -848,8 +860,13 @@ model Commission {
   id           String           @id @default(uuid())
   agentId      String
   agent        Agent            @relation(fields: [agentId], references: [id])
-  investmentId String           @unique
+  investmentId String
   investment   Investment       @relation(fields: [investmentId], references: [id])
+  type         CommissionType   @default(DIRECT)
+  sourceAgentId String?         // the agent whose investor made the investment (for a REFERRAL commission: the recruited agent)
+  sourceAgent  Agent?           @relation("commissionSource", fields: [sourceAgentId], references: [id])
+  ruleId       String?
+  fixedAmount  Decimal?         @db.Decimal(18, 2)
   ratePercent  Decimal          @db.Decimal(9, 4)
   amount       Decimal          @db.Decimal(18, 2)
   status       CommissionStatus @default(PENDING)
@@ -861,6 +878,9 @@ model Commission {
   reversalReason String?
   createdAt    DateTime         @default(now())
   updatedAt    DateTime         @updatedAt
+
+  @@unique([investmentId, type])
+  @@index([agentId])
 }
 
 // ───────────────────────────── Shares (conditional) ─────────────────────────────

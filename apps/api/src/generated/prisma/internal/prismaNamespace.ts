@@ -4765,6 +4765,7 @@ export const AgentScalarFieldEnum = {
   businessAddress: 'businessAddress',
   rejectionReason: 'rejectionReason',
   referralCode: 'referralCode',
+  recruitedByAgentId: 'recruitedByAgentId',
   status: 'status',
   approvedAt: 'approvedAt',
   createdAt: 'createdAt',
@@ -5122,7 +5123,10 @@ export type BusinessCapitalMovementScalarFieldEnum = (typeof BusinessCapitalMove
 export const CommissionRuleScalarFieldEnum = {
   id: 'id',
   planId: 'planId',
+  type: 'type',
   ratePercent: 'ratePercent',
+  fixedAmount: 'fixedAmount',
+  minInvestment: 'minInvestment',
   earningEvent: 'earningEvent',
   startsOn: 'startsOn',
   endsOn: 'endsOn',
@@ -5137,6 +5141,10 @@ export const CommissionScalarFieldEnum = {
   id: 'id',
   agentId: 'agentId',
   investmentId: 'investmentId',
+  type: 'type',
+  sourceAgentId: 'sourceAgentId',
+  ruleId: 'ruleId',
+  fixedAmount: 'fixedAmount',
   ratePercent: 'ratePercent',
   amount: 'amount',
   status: 'status',
@@ -6017,6 +6025,20 @@ export type EnumCapitalDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<
  * Reference to a field of type 'CapitalDirection[]'
  */
 export type ListEnumCapitalDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CapitalDirection[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionType'
+ */
+export type EnumCommissionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionType'>
+    
+
+
+/**
+ * Reference to a field of type 'CommissionType[]'
+ */
+export type ListEnumCommissionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionType[]'>
     
 
 

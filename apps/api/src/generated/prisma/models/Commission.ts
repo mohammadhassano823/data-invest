@@ -27,11 +27,13 @@ export type AggregateCommission = {
 }
 
 export type CommissionAvgAggregateOutputType = {
+  fixedAmount: runtime.Decimal | null
   ratePercent: runtime.Decimal | null
   amount: runtime.Decimal | null
 }
 
 export type CommissionSumAggregateOutputType = {
+  fixedAmount: runtime.Decimal | null
   ratePercent: runtime.Decimal | null
   amount: runtime.Decimal | null
 }
@@ -40,6 +42,10 @@ export type CommissionMinAggregateOutputType = {
   id: string | null
   agentId: string | null
   investmentId: string | null
+  type: $Enums.CommissionType | null
+  sourceAgentId: string | null
+  ruleId: string | null
+  fixedAmount: runtime.Decimal | null
   ratePercent: runtime.Decimal | null
   amount: runtime.Decimal | null
   status: $Enums.CommissionStatus | null
@@ -57,6 +63,10 @@ export type CommissionMaxAggregateOutputType = {
   id: string | null
   agentId: string | null
   investmentId: string | null
+  type: $Enums.CommissionType | null
+  sourceAgentId: string | null
+  ruleId: string | null
+  fixedAmount: runtime.Decimal | null
   ratePercent: runtime.Decimal | null
   amount: runtime.Decimal | null
   status: $Enums.CommissionStatus | null
@@ -74,6 +84,10 @@ export type CommissionCountAggregateOutputType = {
   id: number
   agentId: number
   investmentId: number
+  type: number
+  sourceAgentId: number
+  ruleId: number
+  fixedAmount: number
   ratePercent: number
   amount: number
   status: number
@@ -90,11 +104,13 @@ export type CommissionCountAggregateOutputType = {
 
 
 export type CommissionAvgAggregateInputType = {
+  fixedAmount?: true
   ratePercent?: true
   amount?: true
 }
 
 export type CommissionSumAggregateInputType = {
+  fixedAmount?: true
   ratePercent?: true
   amount?: true
 }
@@ -103,6 +119,10 @@ export type CommissionMinAggregateInputType = {
   id?: true
   agentId?: true
   investmentId?: true
+  type?: true
+  sourceAgentId?: true
+  ruleId?: true
+  fixedAmount?: true
   ratePercent?: true
   amount?: true
   status?: true
@@ -120,6 +140,10 @@ export type CommissionMaxAggregateInputType = {
   id?: true
   agentId?: true
   investmentId?: true
+  type?: true
+  sourceAgentId?: true
+  ruleId?: true
+  fixedAmount?: true
   ratePercent?: true
   amount?: true
   status?: true
@@ -137,6 +161,10 @@ export type CommissionCountAggregateInputType = {
   id?: true
   agentId?: true
   investmentId?: true
+  type?: true
+  sourceAgentId?: true
+  ruleId?: true
+  fixedAmount?: true
   ratePercent?: true
   amount?: true
   status?: true
@@ -241,6 +269,10 @@ export type CommissionGroupByOutputType = {
   id: string
   agentId: string
   investmentId: string
+  type: $Enums.CommissionType
+  sourceAgentId: string | null
+  ruleId: string | null
+  fixedAmount: runtime.Decimal | null
   ratePercent: runtime.Decimal
   amount: runtime.Decimal
   status: $Enums.CommissionStatus
@@ -281,6 +313,10 @@ export type CommissionWhereInput = {
   id?: Prisma.StringFilter<"Commission"> | string
   agentId?: Prisma.StringFilter<"Commission"> | string
   investmentId?: Prisma.StringFilter<"Commission"> | string
+  type?: Prisma.EnumCommissionTypeFilter<"Commission"> | $Enums.CommissionType
+  sourceAgentId?: Prisma.StringNullableFilter<"Commission"> | string | null
+  ruleId?: Prisma.StringNullableFilter<"Commission"> | string | null
+  fixedAmount?: Prisma.DecimalNullableFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFilter<"Commission"> | $Enums.CommissionStatus
@@ -294,12 +330,17 @@ export type CommissionWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Commission"> | Date | string
   agent?: Prisma.XOR<Prisma.AgentScalarRelationFilter, Prisma.AgentWhereInput>
   investment?: Prisma.XOR<Prisma.InvestmentScalarRelationFilter, Prisma.InvestmentWhereInput>
+  sourceAgent?: Prisma.XOR<Prisma.AgentNullableScalarRelationFilter, Prisma.AgentWhereInput> | null
 }
 
 export type CommissionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   agentId?: Prisma.SortOrder
   investmentId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  sourceAgentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  ruleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -313,15 +354,21 @@ export type CommissionOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   agent?: Prisma.AgentOrderByWithRelationInput
   investment?: Prisma.InvestmentOrderByWithRelationInput
+  sourceAgent?: Prisma.AgentOrderByWithRelationInput
 }
 
 export type CommissionWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  investmentId?: string
+  investmentId_type?: Prisma.CommissionInvestmentIdTypeCompoundUniqueInput
   AND?: Prisma.CommissionWhereInput | Prisma.CommissionWhereInput[]
   OR?: Prisma.CommissionWhereInput[]
   NOT?: Prisma.CommissionWhereInput | Prisma.CommissionWhereInput[]
   agentId?: Prisma.StringFilter<"Commission"> | string
+  investmentId?: Prisma.StringFilter<"Commission"> | string
+  type?: Prisma.EnumCommissionTypeFilter<"Commission"> | $Enums.CommissionType
+  sourceAgentId?: Prisma.StringNullableFilter<"Commission"> | string | null
+  ruleId?: Prisma.StringNullableFilter<"Commission"> | string | null
+  fixedAmount?: Prisma.DecimalNullableFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFilter<"Commission"> | $Enums.CommissionStatus
@@ -335,12 +382,17 @@ export type CommissionWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Commission"> | Date | string
   agent?: Prisma.XOR<Prisma.AgentScalarRelationFilter, Prisma.AgentWhereInput>
   investment?: Prisma.XOR<Prisma.InvestmentScalarRelationFilter, Prisma.InvestmentWhereInput>
-}, "id" | "investmentId">
+  sourceAgent?: Prisma.XOR<Prisma.AgentNullableScalarRelationFilter, Prisma.AgentWhereInput> | null
+}, "id" | "investmentId_type">
 
 export type CommissionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   agentId?: Prisma.SortOrder
   investmentId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  sourceAgentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  ruleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -366,6 +418,10 @@ export type CommissionScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Commission"> | string
   agentId?: Prisma.StringWithAggregatesFilter<"Commission"> | string
   investmentId?: Prisma.StringWithAggregatesFilter<"Commission"> | string
+  type?: Prisma.EnumCommissionTypeWithAggregatesFilter<"Commission"> | $Enums.CommissionType
+  sourceAgentId?: Prisma.StringNullableWithAggregatesFilter<"Commission"> | string | null
+  ruleId?: Prisma.StringNullableWithAggregatesFilter<"Commission"> | string | null
+  fixedAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalWithAggregatesFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalWithAggregatesFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusWithAggregatesFilter<"Commission"> | $Enums.CommissionStatus
@@ -381,6 +437,9 @@ export type CommissionScalarWhereWithAggregatesInput = {
 
 export type CommissionCreateInput = {
   id?: string
+  type?: $Enums.CommissionType
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
@@ -393,13 +452,18 @@ export type CommissionCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   agent: Prisma.AgentCreateNestedOneWithoutCommissionsInput
-  investment: Prisma.InvestmentCreateNestedOneWithoutCommissionInput
+  investment: Prisma.InvestmentCreateNestedOneWithoutCommissionsInput
+  sourceAgent?: Prisma.AgentCreateNestedOneWithoutSourcedCommissionsInput
 }
 
 export type CommissionUncheckedCreateInput = {
   id?: string
   agentId: string
   investmentId: string
+  type?: $Enums.CommissionType
+  sourceAgentId?: string | null
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
@@ -415,6 +479,9 @@ export type CommissionUncheckedCreateInput = {
 
 export type CommissionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
@@ -427,13 +494,18 @@ export type CommissionUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   agent?: Prisma.AgentUpdateOneRequiredWithoutCommissionsNestedInput
-  investment?: Prisma.InvestmentUpdateOneRequiredWithoutCommissionNestedInput
+  investment?: Prisma.InvestmentUpdateOneRequiredWithoutCommissionsNestedInput
+  sourceAgent?: Prisma.AgentUpdateOneWithoutSourcedCommissionsNestedInput
 }
 
 export type CommissionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   agentId?: Prisma.StringFieldUpdateOperationsInput | string
   investmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  sourceAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
@@ -451,6 +523,10 @@ export type CommissionCreateManyInput = {
   id?: string
   agentId: string
   investmentId: string
+  type?: $Enums.CommissionType
+  sourceAgentId?: string | null
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
@@ -466,6 +542,9 @@ export type CommissionCreateManyInput = {
 
 export type CommissionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
@@ -483,6 +562,10 @@ export type CommissionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   agentId?: Prisma.StringFieldUpdateOperationsInput | string
   investmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  sourceAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
@@ -506,15 +589,19 @@ export type CommissionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type CommissionNullableScalarRelationFilter = {
-  is?: Prisma.CommissionWhereInput | null
-  isNot?: Prisma.CommissionWhereInput | null
+export type CommissionInvestmentIdTypeCompoundUniqueInput = {
+  investmentId: string
+  type: $Enums.CommissionType
 }
 
 export type CommissionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   agentId?: Prisma.SortOrder
   investmentId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  sourceAgentId?: Prisma.SortOrder
+  ruleId?: Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -529,6 +616,7 @@ export type CommissionCountOrderByAggregateInput = {
 }
 
 export type CommissionAvgOrderByAggregateInput = {
+  fixedAmount?: Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
   amount?: Prisma.SortOrder
 }
@@ -537,6 +625,10 @@ export type CommissionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   agentId?: Prisma.SortOrder
   investmentId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  sourceAgentId?: Prisma.SortOrder
+  ruleId?: Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -554,6 +646,10 @@ export type CommissionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   agentId?: Prisma.SortOrder
   investmentId?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  sourceAgentId?: Prisma.SortOrder
+  ruleId?: Prisma.SortOrder
+  fixedAmount?: Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -568,6 +664,7 @@ export type CommissionMinOrderByAggregateInput = {
 }
 
 export type CommissionSumOrderByAggregateInput = {
+  fixedAmount?: Prisma.SortOrder
   ratePercent?: Prisma.SortOrder
   amount?: Prisma.SortOrder
 }
@@ -579,10 +676,24 @@ export type CommissionCreateNestedManyWithoutAgentInput = {
   connect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
 }
 
+export type CommissionCreateNestedManyWithoutSourceAgentInput = {
+  create?: Prisma.XOR<Prisma.CommissionCreateWithoutSourceAgentInput, Prisma.CommissionUncheckedCreateWithoutSourceAgentInput> | Prisma.CommissionCreateWithoutSourceAgentInput[] | Prisma.CommissionUncheckedCreateWithoutSourceAgentInput[]
+  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutSourceAgentInput | Prisma.CommissionCreateOrConnectWithoutSourceAgentInput[]
+  createMany?: Prisma.CommissionCreateManySourceAgentInputEnvelope
+  connect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+}
+
 export type CommissionUncheckedCreateNestedManyWithoutAgentInput = {
   create?: Prisma.XOR<Prisma.CommissionCreateWithoutAgentInput, Prisma.CommissionUncheckedCreateWithoutAgentInput> | Prisma.CommissionCreateWithoutAgentInput[] | Prisma.CommissionUncheckedCreateWithoutAgentInput[]
   connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutAgentInput | Prisma.CommissionCreateOrConnectWithoutAgentInput[]
   createMany?: Prisma.CommissionCreateManyAgentInputEnvelope
+  connect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+}
+
+export type CommissionUncheckedCreateNestedManyWithoutSourceAgentInput = {
+  create?: Prisma.XOR<Prisma.CommissionCreateWithoutSourceAgentInput, Prisma.CommissionUncheckedCreateWithoutSourceAgentInput> | Prisma.CommissionCreateWithoutSourceAgentInput[] | Prisma.CommissionUncheckedCreateWithoutSourceAgentInput[]
+  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutSourceAgentInput | Prisma.CommissionCreateOrConnectWithoutSourceAgentInput[]
+  createMany?: Prisma.CommissionCreateManySourceAgentInputEnvelope
   connect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
 }
 
@@ -600,6 +711,20 @@ export type CommissionUpdateManyWithoutAgentNestedInput = {
   deleteMany?: Prisma.CommissionScalarWhereInput | Prisma.CommissionScalarWhereInput[]
 }
 
+export type CommissionUpdateManyWithoutSourceAgentNestedInput = {
+  create?: Prisma.XOR<Prisma.CommissionCreateWithoutSourceAgentInput, Prisma.CommissionUncheckedCreateWithoutSourceAgentInput> | Prisma.CommissionCreateWithoutSourceAgentInput[] | Prisma.CommissionUncheckedCreateWithoutSourceAgentInput[]
+  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutSourceAgentInput | Prisma.CommissionCreateOrConnectWithoutSourceAgentInput[]
+  upsert?: Prisma.CommissionUpsertWithWhereUniqueWithoutSourceAgentInput | Prisma.CommissionUpsertWithWhereUniqueWithoutSourceAgentInput[]
+  createMany?: Prisma.CommissionCreateManySourceAgentInputEnvelope
+  set?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  disconnect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  delete?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  connect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  update?: Prisma.CommissionUpdateWithWhereUniqueWithoutSourceAgentInput | Prisma.CommissionUpdateWithWhereUniqueWithoutSourceAgentInput[]
+  updateMany?: Prisma.CommissionUpdateManyWithWhereWithoutSourceAgentInput | Prisma.CommissionUpdateManyWithWhereWithoutSourceAgentInput[]
+  deleteMany?: Prisma.CommissionScalarWhereInput | Prisma.CommissionScalarWhereInput[]
+}
+
 export type CommissionUncheckedUpdateManyWithoutAgentNestedInput = {
   create?: Prisma.XOR<Prisma.CommissionCreateWithoutAgentInput, Prisma.CommissionUncheckedCreateWithoutAgentInput> | Prisma.CommissionCreateWithoutAgentInput[] | Prisma.CommissionUncheckedCreateWithoutAgentInput[]
   connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutAgentInput | Prisma.CommissionCreateOrConnectWithoutAgentInput[]
@@ -614,36 +739,60 @@ export type CommissionUncheckedUpdateManyWithoutAgentNestedInput = {
   deleteMany?: Prisma.CommissionScalarWhereInput | Prisma.CommissionScalarWhereInput[]
 }
 
-export type CommissionCreateNestedOneWithoutInvestmentInput = {
-  create?: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput>
-  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutInvestmentInput
-  connect?: Prisma.CommissionWhereUniqueInput
+export type CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput = {
+  create?: Prisma.XOR<Prisma.CommissionCreateWithoutSourceAgentInput, Prisma.CommissionUncheckedCreateWithoutSourceAgentInput> | Prisma.CommissionCreateWithoutSourceAgentInput[] | Prisma.CommissionUncheckedCreateWithoutSourceAgentInput[]
+  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutSourceAgentInput | Prisma.CommissionCreateOrConnectWithoutSourceAgentInput[]
+  upsert?: Prisma.CommissionUpsertWithWhereUniqueWithoutSourceAgentInput | Prisma.CommissionUpsertWithWhereUniqueWithoutSourceAgentInput[]
+  createMany?: Prisma.CommissionCreateManySourceAgentInputEnvelope
+  set?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  disconnect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  delete?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  connect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  update?: Prisma.CommissionUpdateWithWhereUniqueWithoutSourceAgentInput | Prisma.CommissionUpdateWithWhereUniqueWithoutSourceAgentInput[]
+  updateMany?: Prisma.CommissionUpdateManyWithWhereWithoutSourceAgentInput | Prisma.CommissionUpdateManyWithWhereWithoutSourceAgentInput[]
+  deleteMany?: Prisma.CommissionScalarWhereInput | Prisma.CommissionScalarWhereInput[]
 }
 
-export type CommissionUncheckedCreateNestedOneWithoutInvestmentInput = {
-  create?: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput>
-  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutInvestmentInput
-  connect?: Prisma.CommissionWhereUniqueInput
+export type CommissionCreateNestedManyWithoutInvestmentInput = {
+  create?: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput> | Prisma.CommissionCreateWithoutInvestmentInput[] | Prisma.CommissionUncheckedCreateWithoutInvestmentInput[]
+  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutInvestmentInput | Prisma.CommissionCreateOrConnectWithoutInvestmentInput[]
+  createMany?: Prisma.CommissionCreateManyInvestmentInputEnvelope
+  connect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
 }
 
-export type CommissionUpdateOneWithoutInvestmentNestedInput = {
-  create?: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput>
-  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutInvestmentInput
-  upsert?: Prisma.CommissionUpsertWithoutInvestmentInput
-  disconnect?: Prisma.CommissionWhereInput | boolean
-  delete?: Prisma.CommissionWhereInput | boolean
-  connect?: Prisma.CommissionWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CommissionUpdateToOneWithWhereWithoutInvestmentInput, Prisma.CommissionUpdateWithoutInvestmentInput>, Prisma.CommissionUncheckedUpdateWithoutInvestmentInput>
+export type CommissionUncheckedCreateNestedManyWithoutInvestmentInput = {
+  create?: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput> | Prisma.CommissionCreateWithoutInvestmentInput[] | Prisma.CommissionUncheckedCreateWithoutInvestmentInput[]
+  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutInvestmentInput | Prisma.CommissionCreateOrConnectWithoutInvestmentInput[]
+  createMany?: Prisma.CommissionCreateManyInvestmentInputEnvelope
+  connect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
 }
 
-export type CommissionUncheckedUpdateOneWithoutInvestmentNestedInput = {
-  create?: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput>
-  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutInvestmentInput
-  upsert?: Prisma.CommissionUpsertWithoutInvestmentInput
-  disconnect?: Prisma.CommissionWhereInput | boolean
-  delete?: Prisma.CommissionWhereInput | boolean
-  connect?: Prisma.CommissionWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CommissionUpdateToOneWithWhereWithoutInvestmentInput, Prisma.CommissionUpdateWithoutInvestmentInput>, Prisma.CommissionUncheckedUpdateWithoutInvestmentInput>
+export type CommissionUpdateManyWithoutInvestmentNestedInput = {
+  create?: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput> | Prisma.CommissionCreateWithoutInvestmentInput[] | Prisma.CommissionUncheckedCreateWithoutInvestmentInput[]
+  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutInvestmentInput | Prisma.CommissionCreateOrConnectWithoutInvestmentInput[]
+  upsert?: Prisma.CommissionUpsertWithWhereUniqueWithoutInvestmentInput | Prisma.CommissionUpsertWithWhereUniqueWithoutInvestmentInput[]
+  createMany?: Prisma.CommissionCreateManyInvestmentInputEnvelope
+  set?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  disconnect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  delete?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  connect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  update?: Prisma.CommissionUpdateWithWhereUniqueWithoutInvestmentInput | Prisma.CommissionUpdateWithWhereUniqueWithoutInvestmentInput[]
+  updateMany?: Prisma.CommissionUpdateManyWithWhereWithoutInvestmentInput | Prisma.CommissionUpdateManyWithWhereWithoutInvestmentInput[]
+  deleteMany?: Prisma.CommissionScalarWhereInput | Prisma.CommissionScalarWhereInput[]
+}
+
+export type CommissionUncheckedUpdateManyWithoutInvestmentNestedInput = {
+  create?: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput> | Prisma.CommissionCreateWithoutInvestmentInput[] | Prisma.CommissionUncheckedCreateWithoutInvestmentInput[]
+  connectOrCreate?: Prisma.CommissionCreateOrConnectWithoutInvestmentInput | Prisma.CommissionCreateOrConnectWithoutInvestmentInput[]
+  upsert?: Prisma.CommissionUpsertWithWhereUniqueWithoutInvestmentInput | Prisma.CommissionUpsertWithWhereUniqueWithoutInvestmentInput[]
+  createMany?: Prisma.CommissionCreateManyInvestmentInputEnvelope
+  set?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  disconnect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  delete?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  connect?: Prisma.CommissionWhereUniqueInput | Prisma.CommissionWhereUniqueInput[]
+  update?: Prisma.CommissionUpdateWithWhereUniqueWithoutInvestmentInput | Prisma.CommissionUpdateWithWhereUniqueWithoutInvestmentInput[]
+  updateMany?: Prisma.CommissionUpdateManyWithWhereWithoutInvestmentInput | Prisma.CommissionUpdateManyWithWhereWithoutInvestmentInput[]
+  deleteMany?: Prisma.CommissionScalarWhereInput | Prisma.CommissionScalarWhereInput[]
 }
 
 export type EnumCommissionStatusFieldUpdateOperationsInput = {
@@ -652,6 +801,9 @@ export type EnumCommissionStatusFieldUpdateOperationsInput = {
 
 export type CommissionCreateWithoutAgentInput = {
   id?: string
+  type?: $Enums.CommissionType
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
@@ -663,12 +815,17 @@ export type CommissionCreateWithoutAgentInput = {
   reversalReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  investment: Prisma.InvestmentCreateNestedOneWithoutCommissionInput
+  investment: Prisma.InvestmentCreateNestedOneWithoutCommissionsInput
+  sourceAgent?: Prisma.AgentCreateNestedOneWithoutSourcedCommissionsInput
 }
 
 export type CommissionUncheckedCreateWithoutAgentInput = {
   id?: string
   investmentId: string
+  type?: $Enums.CommissionType
+  sourceAgentId?: string | null
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
@@ -689,6 +846,56 @@ export type CommissionCreateOrConnectWithoutAgentInput = {
 
 export type CommissionCreateManyAgentInputEnvelope = {
   data: Prisma.CommissionCreateManyAgentInput | Prisma.CommissionCreateManyAgentInput[]
+  skipDuplicates?: boolean
+}
+
+export type CommissionCreateWithoutSourceAgentInput = {
+  id?: string
+  type?: $Enums.CommissionType
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.CommissionStatus
+  paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  agent: Prisma.AgentCreateNestedOneWithoutCommissionsInput
+  investment: Prisma.InvestmentCreateNestedOneWithoutCommissionsInput
+}
+
+export type CommissionUncheckedCreateWithoutSourceAgentInput = {
+  id?: string
+  agentId: string
+  investmentId: string
+  type?: $Enums.CommissionType
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.CommissionStatus
+  paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CommissionCreateOrConnectWithoutSourceAgentInput = {
+  where: Prisma.CommissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.CommissionCreateWithoutSourceAgentInput, Prisma.CommissionUncheckedCreateWithoutSourceAgentInput>
+}
+
+export type CommissionCreateManySourceAgentInputEnvelope = {
+  data: Prisma.CommissionCreateManySourceAgentInput | Prisma.CommissionCreateManySourceAgentInput[]
   skipDuplicates?: boolean
 }
 
@@ -715,6 +922,10 @@ export type CommissionScalarWhereInput = {
   id?: Prisma.StringFilter<"Commission"> | string
   agentId?: Prisma.StringFilter<"Commission"> | string
   investmentId?: Prisma.StringFilter<"Commission"> | string
+  type?: Prisma.EnumCommissionTypeFilter<"Commission"> | $Enums.CommissionType
+  sourceAgentId?: Prisma.StringNullableFilter<"Commission"> | string | null
+  ruleId?: Prisma.StringNullableFilter<"Commission"> | string | null
+  fixedAmount?: Prisma.DecimalNullableFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalFilter<"Commission"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFilter<"Commission"> | $Enums.CommissionStatus
@@ -728,8 +939,27 @@ export type CommissionScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Commission"> | Date | string
 }
 
+export type CommissionUpsertWithWhereUniqueWithoutSourceAgentInput = {
+  where: Prisma.CommissionWhereUniqueInput
+  update: Prisma.XOR<Prisma.CommissionUpdateWithoutSourceAgentInput, Prisma.CommissionUncheckedUpdateWithoutSourceAgentInput>
+  create: Prisma.XOR<Prisma.CommissionCreateWithoutSourceAgentInput, Prisma.CommissionUncheckedCreateWithoutSourceAgentInput>
+}
+
+export type CommissionUpdateWithWhereUniqueWithoutSourceAgentInput = {
+  where: Prisma.CommissionWhereUniqueInput
+  data: Prisma.XOR<Prisma.CommissionUpdateWithoutSourceAgentInput, Prisma.CommissionUncheckedUpdateWithoutSourceAgentInput>
+}
+
+export type CommissionUpdateManyWithWhereWithoutSourceAgentInput = {
+  where: Prisma.CommissionScalarWhereInput
+  data: Prisma.XOR<Prisma.CommissionUpdateManyMutationInput, Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentInput>
+}
+
 export type CommissionCreateWithoutInvestmentInput = {
   id?: string
+  type?: $Enums.CommissionType
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
@@ -742,11 +972,16 @@ export type CommissionCreateWithoutInvestmentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   agent: Prisma.AgentCreateNestedOneWithoutCommissionsInput
+  sourceAgent?: Prisma.AgentCreateNestedOneWithoutSourcedCommissionsInput
 }
 
 export type CommissionUncheckedCreateWithoutInvestmentInput = {
   id?: string
   agentId: string
+  type?: $Enums.CommissionType
+  sourceAgentId?: string | null
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
@@ -765,52 +1000,54 @@ export type CommissionCreateOrConnectWithoutInvestmentInput = {
   create: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput>
 }
 
-export type CommissionUpsertWithoutInvestmentInput = {
-  update: Prisma.XOR<Prisma.CommissionUpdateWithoutInvestmentInput, Prisma.CommissionUncheckedUpdateWithoutInvestmentInput>
-  create: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput>
-  where?: Prisma.CommissionWhereInput
+export type CommissionCreateManyInvestmentInputEnvelope = {
+  data: Prisma.CommissionCreateManyInvestmentInput | Prisma.CommissionCreateManyInvestmentInput[]
+  skipDuplicates?: boolean
 }
 
-export type CommissionUpdateToOneWithWhereWithoutInvestmentInput = {
-  where?: Prisma.CommissionWhereInput
+export type CommissionUpsertWithWhereUniqueWithoutInvestmentInput = {
+  where: Prisma.CommissionWhereUniqueInput
+  update: Prisma.XOR<Prisma.CommissionUpdateWithoutInvestmentInput, Prisma.CommissionUncheckedUpdateWithoutInvestmentInput>
+  create: Prisma.XOR<Prisma.CommissionCreateWithoutInvestmentInput, Prisma.CommissionUncheckedCreateWithoutInvestmentInput>
+}
+
+export type CommissionUpdateWithWhereUniqueWithoutInvestmentInput = {
+  where: Prisma.CommissionWhereUniqueInput
   data: Prisma.XOR<Prisma.CommissionUpdateWithoutInvestmentInput, Prisma.CommissionUncheckedUpdateWithoutInvestmentInput>
 }
 
-export type CommissionUpdateWithoutInvestmentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
-  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  agent?: Prisma.AgentUpdateOneRequiredWithoutCommissionsNestedInput
-}
-
-export type CommissionUncheckedUpdateWithoutInvestmentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  agentId?: Prisma.StringFieldUpdateOperationsInput | string
-  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
-  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+export type CommissionUpdateManyWithWhereWithoutInvestmentInput = {
+  where: Prisma.CommissionScalarWhereInput
+  data: Prisma.XOR<Prisma.CommissionUpdateManyMutationInput, Prisma.CommissionUncheckedUpdateManyWithoutInvestmentInput>
 }
 
 export type CommissionCreateManyAgentInput = {
   id?: string
   investmentId: string
+  type?: $Enums.CommissionType
+  sourceAgentId?: string | null
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.CommissionStatus
+  paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CommissionCreateManySourceAgentInput = {
+  id?: string
+  agentId: string
+  investmentId: string
+  type?: $Enums.CommissionType
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: $Enums.CommissionStatus
@@ -826,6 +1063,9 @@ export type CommissionCreateManyAgentInput = {
 
 export type CommissionUpdateWithoutAgentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
@@ -837,12 +1077,17 @@ export type CommissionUpdateWithoutAgentInput = {
   reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  investment?: Prisma.InvestmentUpdateOneRequiredWithoutCommissionNestedInput
+  investment?: Prisma.InvestmentUpdateOneRequiredWithoutCommissionsNestedInput
+  sourceAgent?: Prisma.AgentUpdateOneWithoutSourcedCommissionsNestedInput
 }
 
 export type CommissionUncheckedUpdateWithoutAgentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   investmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  sourceAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
@@ -859,6 +1104,150 @@ export type CommissionUncheckedUpdateWithoutAgentInput = {
 export type CommissionUncheckedUpdateManyWithoutAgentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   investmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  sourceAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CommissionUpdateWithoutSourceAgentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agent?: Prisma.AgentUpdateOneRequiredWithoutCommissionsNestedInput
+  investment?: Prisma.InvestmentUpdateOneRequiredWithoutCommissionsNestedInput
+}
+
+export type CommissionUncheckedUpdateWithoutSourceAgentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  agentId?: Prisma.StringFieldUpdateOperationsInput | string
+  investmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CommissionUncheckedUpdateManyWithoutSourceAgentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  agentId?: Prisma.StringFieldUpdateOperationsInput | string
+  investmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CommissionCreateManyInvestmentInput = {
+  id?: string
+  agentId: string
+  type?: $Enums.CommissionType
+  sourceAgentId?: string | null
+  ruleId?: string | null
+  fixedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratePercent: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.CommissionStatus
+  paymentReference?: string | null
+  proofKey?: string | null
+  approvedById?: string | null
+  paidById?: string | null
+  paidAt?: Date | string | null
+  reversalReason?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CommissionUpdateWithoutInvestmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  agent?: Prisma.AgentUpdateOneRequiredWithoutCommissionsNestedInput
+  sourceAgent?: Prisma.AgentUpdateOneWithoutSourcedCommissionsNestedInput
+}
+
+export type CommissionUncheckedUpdateWithoutInvestmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  agentId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  sourceAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
+  paymentReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reversalReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CommissionUncheckedUpdateManyWithoutInvestmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  agentId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumCommissionTypeFieldUpdateOperationsInput | $Enums.CommissionType
+  sourceAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ruleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fixedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ratePercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.EnumCommissionStatusFieldUpdateOperationsInput | $Enums.CommissionStatus
@@ -878,6 +1267,10 @@ export type CommissionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   id?: boolean
   agentId?: boolean
   investmentId?: boolean
+  type?: boolean
+  sourceAgentId?: boolean
+  ruleId?: boolean
+  fixedAmount?: boolean
   ratePercent?: boolean
   amount?: boolean
   status?: boolean
@@ -891,12 +1284,17 @@ export type CommissionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
   agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
   investment?: boolean | Prisma.InvestmentDefaultArgs<ExtArgs>
+  sourceAgent?: boolean | Prisma.Commission$sourceAgentArgs<ExtArgs>
 }, ExtArgs["result"]["commission"]>
 
 export type CommissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   agentId?: boolean
   investmentId?: boolean
+  type?: boolean
+  sourceAgentId?: boolean
+  ruleId?: boolean
+  fixedAmount?: boolean
   ratePercent?: boolean
   amount?: boolean
   status?: boolean
@@ -910,12 +1308,17 @@ export type CommissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   updatedAt?: boolean
   agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
   investment?: boolean | Prisma.InvestmentDefaultArgs<ExtArgs>
+  sourceAgent?: boolean | Prisma.Commission$sourceAgentArgs<ExtArgs>
 }, ExtArgs["result"]["commission"]>
 
 export type CommissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   agentId?: boolean
   investmentId?: boolean
+  type?: boolean
+  sourceAgentId?: boolean
+  ruleId?: boolean
+  fixedAmount?: boolean
   ratePercent?: boolean
   amount?: boolean
   status?: boolean
@@ -929,12 +1332,17 @@ export type CommissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   updatedAt?: boolean
   agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
   investment?: boolean | Prisma.InvestmentDefaultArgs<ExtArgs>
+  sourceAgent?: boolean | Prisma.Commission$sourceAgentArgs<ExtArgs>
 }, ExtArgs["result"]["commission"]>
 
 export type CommissionSelectScalar = {
   id?: boolean
   agentId?: boolean
   investmentId?: boolean
+  type?: boolean
+  sourceAgentId?: boolean
+  ruleId?: boolean
+  fixedAmount?: boolean
   ratePercent?: boolean
   amount?: boolean
   status?: boolean
@@ -948,18 +1356,21 @@ export type CommissionSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CommissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "agentId" | "investmentId" | "ratePercent" | "amount" | "status" | "paymentReference" | "proofKey" | "approvedById" | "paidById" | "paidAt" | "reversalReason" | "createdAt" | "updatedAt", ExtArgs["result"]["commission"]>
+export type CommissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "agentId" | "investmentId" | "type" | "sourceAgentId" | "ruleId" | "fixedAmount" | "ratePercent" | "amount" | "status" | "paymentReference" | "proofKey" | "approvedById" | "paidById" | "paidAt" | "reversalReason" | "createdAt" | "updatedAt", ExtArgs["result"]["commission"]>
 export type CommissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
   investment?: boolean | Prisma.InvestmentDefaultArgs<ExtArgs>
+  sourceAgent?: boolean | Prisma.Commission$sourceAgentArgs<ExtArgs>
 }
 export type CommissionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
   investment?: boolean | Prisma.InvestmentDefaultArgs<ExtArgs>
+  sourceAgent?: boolean | Prisma.Commission$sourceAgentArgs<ExtArgs>
 }
 export type CommissionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   agent?: boolean | Prisma.AgentDefaultArgs<ExtArgs>
   investment?: boolean | Prisma.InvestmentDefaultArgs<ExtArgs>
+  sourceAgent?: boolean | Prisma.Commission$sourceAgentArgs<ExtArgs>
 }
 
 export type $CommissionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -967,11 +1378,16 @@ export type $CommissionPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     agent: Prisma.$AgentPayload<ExtArgs>
     investment: Prisma.$InvestmentPayload<ExtArgs>
+    sourceAgent: Prisma.$AgentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     agentId: string
     investmentId: string
+    type: $Enums.CommissionType
+    sourceAgentId: string | null
+    ruleId: string | null
+    fixedAmount: runtime.Decimal | null
     ratePercent: runtime.Decimal
     amount: runtime.Decimal
     status: $Enums.CommissionStatus
@@ -1379,6 +1795,7 @@ export interface Prisma__CommissionClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   agent<T extends Prisma.AgentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AgentDefaultArgs<ExtArgs>>): Prisma.Prisma__AgentClient<runtime.Types.Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   investment<T extends Prisma.InvestmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InvestmentDefaultArgs<ExtArgs>>): Prisma.Prisma__InvestmentClient<runtime.Types.Result.GetResult<Prisma.$InvestmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  sourceAgent<T extends Prisma.Commission$sourceAgentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Commission$sourceAgentArgs<ExtArgs>>): Prisma.Prisma__AgentClient<runtime.Types.Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1411,6 +1828,10 @@ export interface CommissionFieldRefs {
   readonly id: Prisma.FieldRef<"Commission", 'String'>
   readonly agentId: Prisma.FieldRef<"Commission", 'String'>
   readonly investmentId: Prisma.FieldRef<"Commission", 'String'>
+  readonly type: Prisma.FieldRef<"Commission", 'CommissionType'>
+  readonly sourceAgentId: Prisma.FieldRef<"Commission", 'String'>
+  readonly ruleId: Prisma.FieldRef<"Commission", 'String'>
+  readonly fixedAmount: Prisma.FieldRef<"Commission", 'Decimal'>
   readonly ratePercent: Prisma.FieldRef<"Commission", 'Decimal'>
   readonly amount: Prisma.FieldRef<"Commission", 'Decimal'>
   readonly status: Prisma.FieldRef<"Commission", 'CommissionStatus'>
@@ -1820,6 +2241,25 @@ export type CommissionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Commissions to delete.
    */
   limit?: number
+}
+
+/**
+ * Commission.sourceAgent
+ */
+export type Commission$sourceAgentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Agent
+   */
+  select?: Prisma.AgentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Agent
+   */
+  omit?: Prisma.AgentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AgentInclude<ExtArgs> | null
+  where?: Prisma.AgentWhereInput
 }
 
 /**

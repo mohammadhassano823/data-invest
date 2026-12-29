@@ -5,7 +5,7 @@ import { Err, Note } from '@/components/dash/ui';
 import { post } from '@/lib/api';
 
 export default function AgentApply() {
-  const [f, setF] = useState({ fullName: '', email: '', phone: '+60', country: 'MY', password: '', confirmPassword: '', businessName: '', ssmNumber: '', businessAddress: '', experienceNote: '', acceptTerms: false });
+  const [f, setF] = useState({ fullName: '', email: '', phone: '+60', country: 'MY', password: '', confirmPassword: '', businessName: '', ssmNumber: '', businessAddress: '', experienceNote: '', recruiterCode: '', acceptTerms: false });
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'form' | 'code' | 'done'>('form');
   const [error, setError] = useState<string | null>(null);
@@ -18,7 +18,7 @@ export default function AgentApply() {
       <p style={{ color: 'var(--muted)' }}>An admin reviews every application. Agents only introduce investors. They never hold or handle investor money.</p>
       <Err>{error}</Err>
       {step === 'form' ? (
-        <form className="dform" style={{ maxWidth: 'none' }} onSubmit={(e) => { e.preventDefault(); void run(async () => { const { acceptTerms, ...rest } = f; await post('/auth/agent/apply', { ...rest, acceptTerms, businessName: f.businessName || undefined, ssmNumber: f.ssmNumber || undefined, businessAddress: f.businessAddress || undefined, experienceNote: f.experienceNote || undefined }); setStep('code'); }); }}>
+        <form className="dform" style={{ maxWidth: 'none' }} onSubmit={(e) => { e.preventDefault(); void run(async () => { const { acceptTerms, ...rest } = f; await post('/auth/agent/apply', { ...rest, acceptTerms, businessName: f.businessName || undefined, ssmNumber: f.ssmNumber || undefined, businessAddress: f.businessAddress || undefined, experienceNote: f.experienceNote || undefined, recruiterCode: f.recruiterCode.trim() || undefined }); setStep('code'); }); }}>
           <label>Full name<input value={f.fullName} onChange={set('fullName')} required /></label>
           <label>Email<input type="email" value={f.email} onChange={set('email')} required /></label>
           <label>Phone<input value={f.phone} onChange={set('phone')} required /></label>
@@ -26,6 +26,7 @@ export default function AgentApply() {
           <label>Business name (if any)<input value={f.businessName} onChange={set('businessName')} /></label>
           <label>SSM registration number (if any)<input value={f.ssmNumber} onChange={set('ssmNumber')} /></label>
           <label>Business address<input value={f.businessAddress} onChange={set('businessAddress')} /></label>
+          <label>Recruiter code (only if another agent invited you)<input value={f.recruiterCode} onChange={set('recruiterCode')} maxLength={20} /></label>
           <label>Your experience<textarea rows={3} value={f.experienceNote} onChange={set('experienceNote')} style={{ font: 'inherit', padding: 10, border: '1.5px solid var(--line)', borderRadius: 10 }} /></label>
           <label>Password<input type="password" value={f.password} onChange={set('password')} required /></label>
           <label>Confirm password<input type="password" value={f.confirmPassword} onChange={set('confirmPassword')} required /></label>
