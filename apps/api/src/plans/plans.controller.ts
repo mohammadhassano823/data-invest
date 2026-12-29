@@ -26,6 +26,7 @@ export class AdminPlansController {
   @Post('schedule-preview') @HttpCode(200) schedulePreview(@Body() dto: PlanDto) { return this.plans.schedulePreview(dto); }
   @Get(':id') get(@Param('id', ParseUUIDPipe) id: string) { return this.plans.adminGet(id); }
   @Post(':id/copy') @HttpCode(200) copy(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.copy(id, u, ip); }
+  @Post(':id/daily-copy') @HttpCode(200) dailyCopy(@Param('id', ParseUUIDPipe) id: string, @Body() body: { day?: string }, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.dailyCopy(id, body?.day, u, ip); }
   @Delete(':id') remove(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.plans.remove(id, u, ip); }
 
   @Post()

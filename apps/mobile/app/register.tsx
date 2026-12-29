@@ -8,7 +8,7 @@ import { Button, ErrorText, Field, H1, P, Screen } from '../src/ui';
 
 export default function Register() {
   const { login } = useAuth();
-  const [f, setF] = useState({ fullName: '', email: '', phone: '+60', password: '', confirmPassword: '' });
+  const [f, setF] = useState({ fullName: '', email: '', phone: '+60', password: '', confirmPassword: '', referralCode: '' });
   const [agree, setAgree] = useState(false);
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'form' | 'code'>('form');
@@ -19,7 +19,7 @@ export default function Register() {
   async function create() {
     setBusy(true); setError(null);
     try {
-      await post('/auth/register', { ...f, email: f.email.trim().toLowerCase(), country: 'MY', acceptTerms: agree, acceptPrivacy: agree, acceptRisk: agree });
+      await post('/auth/register', { ...f, referralCode: f.referralCode.trim().toUpperCase(), email: f.email.trim().toLowerCase(), country: 'MY', acceptTerms: agree, acceptPrivacy: agree, acceptRisk: agree });
       setStep('code');
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not create the account.'); } finally { setBusy(false); }
   }
@@ -52,6 +52,7 @@ export default function Register() {
       <H1>Create your account</H1>
       <Field label="Full name (as on your ID)" value={f.fullName} onChangeText={set('fullName')} autoComplete="name" />
       <Field label="Email" value={f.email} onChangeText={set('email')} autoCapitalize="none" keyboardType="email-address" />
+      <Field label="Registration code from your agent" value={f.referralCode} onChangeText={set('referralCode')} autoCapitalize="characters" />
       <Field label="Phone" value={f.phone} onChangeText={set('phone')} keyboardType="phone-pad" />
       <Field label="Password" value={f.password} onChangeText={set('password')} secureTextEntry />
       <Field label="Confirm password" value={f.confirmPassword} onChangeText={set('confirmPassword')} secureTextEntry />
@@ -62,7 +63,7 @@ export default function Register() {
         <Text style={{ flex: 1, color: C.ink, lineHeight: 20 }}>I accept the Terms, the Privacy Policy and the Risk Disclosure. I understand returns are not guaranteed.</Text>
       </Pressable>
       <ErrorText>{error}</ErrorText>
-      <Button title="Create account" onPress={create} busy={busy} disabled={!agree || !f.fullName || !f.email || !f.password} />
+      <Button title="Create account" onPress={create} busy={busy} disabled={!agree || !f.fullName || !f.referralCode.trim() || !f.email || !f.password} />
       <Button title="I already have an account" kind="ghost" onPress={() => router.replace('/login')} />
     </Screen>
   );

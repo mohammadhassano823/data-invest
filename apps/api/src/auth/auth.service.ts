@@ -82,11 +82,16 @@ export class AuthService {
     // Referral code: an invalid code shows a message and the user can continue without it.
     let agentId: string | null = null;
     let referralNote: string | null = null;
+    const codeRequired = await this.settings.get('registration.requireAgentCode');
+    if (codeRequired && !dto.referralCode?.trim()) {
+      throw new BadRequestException({ code: 'AGENT_CODE_REQUIRED', field: 'referralCode', message: 'You need a registration code from your agent to sign up.' });
+    }
     if (dto.referralCode) {
       const agent = await this.prisma.agent.findFirst({
-        where: { referralCode: dto.referralCode.toUpperCase(), status: 'APPROVED', user: { status: 'ACTIVE' } },
+        where: { referralCode: dto.referralCode.trim().toUpperCase(), status: 'APPROVED', user: { status: 'ACTIVE' } },
       });
       if (agent) agentId = agent.id;
+      else if (codeRequired) throw new BadRequestException({ code: 'AGENT_CODE_INVALID', field: 'referralCode', message: 'This registration code is not valid. Please check it with your agent.' });
       else referralNote = 'The referral code was not valid, so your account was created without it.';
     }
 

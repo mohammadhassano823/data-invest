@@ -19,6 +19,8 @@ export const SETTING_DEFAULTS = {
   'investments.coolingOffDays': 3,
   'support.complaintDays': 14,
   'commission.enabled': false,
+  /** Client rule: nobody can register without a registration code from an approved agent. Changed by the developer only, not in the admin screen. */
+  'registration.requireAgentCode': true,
   'shares.enabled': false,
   'shares.terms': 'DRAFT. The share terms must be replaced with the approved legal text before launch.',
   'system.realMoneyMode': false,

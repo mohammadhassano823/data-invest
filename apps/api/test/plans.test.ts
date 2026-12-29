@@ -100,3 +100,41 @@ describe('plans', () => {
     expect(actions).toEqual(expect.arrayContaining(['PLAN_CREATED', 'PLAN_PUBLISHED', 'PLAN_STATUS_CHANGED']));
   });
 });
+
+describe('daily plans (12:00 noon Malaysia time)', () => {
+  it('copies a plan as a draft that opens at noon Malaysia time and closes at noon the next day', async () => {
+    const p = await create();
+    const r = (await http().post(`/api/admin/plans/${p.id}/daily-copy`).set('Authorization', `Bearer ${admin}`).send({ day: '2099-03-10' }).expect(200)).body;
+    expect(r.status).toBe('DRAFT');
+    const v = await prisma.planVersion.findFirstOrThrow({ where: { planId: r.id } });
+    expect(v.opensAt?.toISOString()).toBe('2099-03-10T04:00:00.000Z'); // 12:00 in Malaysia (UTC+8)
+    expect(v.closesAt?.toISOString()).toBe('2099-03-11T04:00:00.000Z');
+    expect(v.name).toContain('2099-03-10');
+    // the original is untouched
+    const orig = await prisma.planVersion.findFirstOrThrow({ where: { planId: p.id } });
+    expect(orig.opensAt?.toISOString()).not.toBe('2099-03-10T04:00:00.000Z');
+    await http().post(`/api/admin/plans/${p.id}/daily-copy`).set('Authorization', `Bearer ${admin}`).send({ day: '2020-01-01' }).expect(400);
+    await http().post(`/api/admin/plans/${p.id}/daily-copy`).set('Authorization', `Bearer ${investor}`).send({}).expect(403);
+  });
+
+  it('opens a scheduled plan at its start time and closes it at its end time, and a closed plan is not offered', async () => {
+    const { JobsService } = await import('../src/jobs/jobs.service');
+    const jobs = app.get(JobsService);
+    const now = Date.now();
+    const setTimes = async (id: string, opens: number, closes: number) => {
+      const v = await prisma.planVersion.findFirstOrThrow({ where: { planId: id } });
+      await prisma.planVersion.update({ where: { id: v.id }, data: { opensAt: new Date(now + opens), closesAt: new Date(now + closes) } });
+    };
+    const status = async (id: string) => (await prisma.plan.findUniqueOrThrow({ where: { id } })).status;
+    const H = 3_600_000;
+    const early = await create({ name: 'Early' }); await setTimes(early.id, H, 25 * H); await publish(early.id);
+    const live = await create({ name: 'Live' }); await setTimes(live.id, -H, 23 * H); await publish(live.id);
+    const old = await create({ name: 'Old' }); await setTimes(old.id, -25 * H, -H); await publish(old.id);
+    await jobs.openAndClosePlans();
+    expect(await status(early.id)).toBe('SCHEDULED'); // before 12:00 it stays closed
+    expect(await status(live.id)).toBe('ACTIVE');
+    expect(await status(old.id)).toBe('CLOSED');
+    const shown = (await http().get('/api/plans').expect(200)).body.map((x: { name: string }) => x.name);
+    expect(shown).toEqual(['Live']);
+  });
+});

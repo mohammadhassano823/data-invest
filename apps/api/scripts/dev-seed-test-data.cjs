@@ -76,7 +76,7 @@ const log = (...a) => console.log(...a);
   ];
   const tok = {};
   for (const [k, name, phone] of people) {
-    const body = base(name, em(k), phone); if (k === 'inv.agent' && code) body.referralCode = code;
+    const body = base(name, em(k), phone); if (code) body.referralCode = code; // registration needs an agent code
     tok[k] = await mkUser(k, em(k), { body });
   }
   const kycFor = async (k, legal) => { const t = tok[k]; const keys = [await upload('/investor/kyc/upload', t), await upload('/investor/kyc/upload', t), await upload('/investor/kyc/upload', t)];

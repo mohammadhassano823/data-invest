@@ -52,12 +52,32 @@ Backend: enum migration, holdings module, allocation service, mandatory invite c
 Do not implement Model B financial logic yet. Next: Paul's answers and a lawyer's opinion. Safe work under any model after approval: mandatory agent invitation code, daily-plan clone and KL-time tests, replacement of the fixed-return sample text with "sample only, not a promise". Then, once the model is confirmed, additive migrations for holdings, trades and allocation.
 
 ---
-## Addendum (28 Dec 2026): client clarification, no trading, no portfolio
-The client says the platform does NOT buy, trade or manage shares. The company only tells customers it is invested in other share companies. Therefore: **no holdings register, trades, valuation, broker or portfolio module will be built.** Section 2 to 4 of this document (portfolio, trades, pro-rata distribution of share gains) are withdrawn. What stays in scope: investment plans, customer investments, returns, admin management, agent code registration with OTP, daily plans, agents and commissions, reports, audit trail.
+## Addendum (28 Dec 2026, corrected): confirmed facts, existing implementation, open questions
+This addendum replaces the earlier version, which presented some of my assumptions as decisions. Sections 2 to 4 above (portfolio, trades, distribution of share gains) are withdrawn.
 
-What this means for the existing system:
-1. The current platform already covers this scope. Returns are paid only after the admin records a real **profit receipt with proof** and allocates it to a due return (rule 8). If no real profit is recorded, returns cannot be paid. This protects the company and investors, and it stays.
-2. The statement "we are invested in other companies" is a factual claim shown to the public. It must be true and provable (written by the company in Admin Settings, "Business shown to investors", with documents on file). We will not invent company names or performance.
-3. Open issue the client must answer: **where does the money for returns come from?** If the company really holds shares, the source is dividends or sale gains it actually receives, which are recorded as profit receipts with bank/broker proof. A fixed promise such as RM100 becoming RM180 in 28 days is not backed by that source. Paying returns from new investors' deposits would be a Ponzi structure; the system blocks it (`RETURN_POOL` can only be funded by profit receipts or owner contributions) and we will not weaken that.
-4. Legal blockers in section 5 still apply (public fund raising, investment scheme, possible deposit-taking). Real-money mode stays OFF.
-5. Remaining safe work (after approval): mandatory agent invitation code, daily-plan clone and KL-time tests, replace the fixed-return sample text with "sample only, not a promise", make plan screens say "projected, not guaranteed".
+### A. Confirmed by the client (latest clarification)
+1. The platform does NOT buy, sell, trade, track or manage shares. No broker, holdings or portfolio features.
+2. The company only informs customers that it is invested in other share companies (informational).
+3. The platform's purpose stays: investment plans, customer subscriptions, returns, daily plans, agents, commissions, OTP registration, admin operations, reports.
+4. Daily plan: opens 12:00 Malaysia time, closes 12:00 next day; Super Admin sets amount, period (28, 60, 200 days or other) and terms daily; accepted terms never change for old investments.
+5. Registration should need an agent registration code, with OTP. Commission and referral commission are wanted and must be configurable.
+
+### B. Already written in the requirements document (41 pages, dated 17 Dec 2026), not new rules from me
+- Page 1, rule 8: "Returns are paid only from recorded real profit with proof. One investor's money can never pay another investor's return." Rule 9: real-money features stay off until all legal documents are approved.
+- Page 16 (7.6) and page 38: returns need a recorded profit receipt, allocated to the due return; the system refuses to pay a return before profit is recorded.
+- Page 40: the example of 80% in 28 days "needs special care"; no plan may say "guaranteed" without lawful proof; no screen may show invented investors, payouts or licences. Required documents before real money: company registration, legal opinion, licence or exemption, an explanation of where the profit really comes from, investor agreement and risk disclosure, KYC/AML procedure, company bank account with investor money separate.
+Whether the client approved this document in writing is not known to me; it is marked here as "in requirements document, client approval unconfirmed".
+
+### C. Existing implementation (verified in code, not independently re-tested today)
+Plans with versions and `opensAt`/`closesAt`, per-minute KL-time cron, plan copy; investments with accepted terms; returns paid via profit receipts and allocation (as the requirements document says); wallet, deposits, withdrawals; agents, referral code (optional), commission rules; OTP at email verification; Business Accounts (legacy data centre categories); admin and reports. Not yet built: mandatory agent code at registration, one-click "copy for tomorrow" daily plan tool, a test for the 12:00 rule.
+
+### D. Unanswered business questions (not decided by me)
+1. Where does the money for customer returns come from, and who proves it? (the requirements document also asks this)
+2. Is the stated return (for example RM100 profit of RM80 in 28 days) a target, a projection, or a promise?
+3. What happens to customers if actual profit is lower, or capital is lost?
+4. Which share companies is the company invested in, and what documents may be shown to customers? (informational only, no platform tracking)
+5. Registration order: agent code, OTP, KYC, first investment. Do agents earn on referred agents as well?
+6. Is the company registered, and has a Malaysian lawyer approved the structure? (required before real-money mode)
+
+### E. Not built or changed
+No code, database or setting was changed by this audit. Nothing is recommended beyond the safe items the client confirmed (agent code registration, daily plan tool); these wait for approval.

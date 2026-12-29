@@ -182,7 +182,7 @@ export class PlansService {
     return { minimum: one(dto.minAmount), maximum: one(dto.maxAmount) };
   }
 
-  async copy(planId: string, actor: { id: string; role: Role }, ip?: string) {
+  async copy(planId: string, actor: { id: string; role: Role }, ip?: string, daily?: { opensAt: Date; closesAt: Date; label: string }) {
     await this.mustExist(planId);
     const latest = await this.prisma.planVersion.findFirstOrThrow({ where: { planId }, orderBy: { version: 'desc' } });
     const code = `PLN-${Date.now().toString(36).toUpperCase()}${Math.floor(Math.random() * 36 ** 2).toString(36).toUpperCase()}`;
@@ -190,11 +190,27 @@ export class PlansService {
     const { id: _i, planId: _p, createdAt: _c, publishedAt: _pa, version: _v, createdById: _by, name, ...rest } = latest;
     const made = await this.prisma.$transaction(async (tx) => {
       const p = await tx.plan.create({ data: { code, isPublic: src.isPublic, category: src.category, status: 'DRAFT' } });
-      await tx.planVersion.create({ data: { ...rest, name: `${name} (copy)`, planId: p.id, version: 1, createdById: actor.id } });
+      const baseName = daily ? name.replace(/ \(copy\)$/, '').replace(/ · \d{4}-\d{2}-\d{2}$/, '') : name;
+      await tx.planVersion.create({ data: { ...rest, ...(daily ? { opensAt: daily.opensAt, closesAt: daily.closesAt, name: `${baseName} · ${daily.label}` } : { name: `${name} (copy)` }), planId: p.id, version: 1, createdById: actor.id } });
       await this.audit.log({ actorId: actor.id, actorRole: actor.role, action: 'PLAN_COPIED', recordType: 'Plan', recordId: p.id, newValue: { from: planId }, ipAddress: ip }, tx);
       return p;
     });
     return this.adminGet(made.id);
+  }
+
+  /**
+   * Daily plan: copies a plan as a draft that opens at 12:00 noon Malaysia time on the chosen day and closes at 12:00 noon the next day.
+   * Malaysia has no daylight saving (UTC+8), so noon is 04:00 UTC. The admin still reviews and publishes it.
+   */
+  async dailyCopy(planId: string, day: string | undefined, actor: { id: string; role: Role }, ip?: string) {
+    const klNow = new Date(Date.now() + 8 * 3_600_000);
+    const klToday = klNow.toISOString().slice(0, 10);
+    const chosen = day ?? (klNow.getUTCHours() >= 12 ? new Date(klNow.getTime() + 86_400_000).toISOString().slice(0, 10) : klToday);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(chosen) || Number.isNaN(Date.parse(`${chosen}T00:00:00Z`))) throw new BadRequestException({ code: 'VALIDATION', field: 'day', message: 'Choose a valid date.' });
+    if (chosen < klToday) throw new BadRequestException({ code: 'VALIDATION', field: 'day', message: 'The day cannot be in the past.' });
+    const opensAt = new Date(`${chosen}T04:00:00.000Z`);
+    const closesAt = new Date(opensAt.getTime() + 86_400_000);
+    return this.copy(planId, actor, ip, { opensAt, closesAt, label: chosen });
   }
 
   /** A plan with investments, or one that was ever published, can never be deleted. */

@@ -97,7 +97,7 @@ export function RegisterForm() {
   async function create(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
     try {
-      await post('/auth/register', { ...f, email, referralCode: f.referralCode.trim() || undefined, country: 'MY', acceptTerms: agree, acceptPrivacy: agree, acceptRisk: agree });
+      await post('/auth/register', { ...f, email, referralCode: f.referralCode.trim().toUpperCase() || undefined, country: 'MY', acceptTerms: agree, acceptPrivacy: agree, acceptRisk: agree });
       setStep('code');
     } catch (err) { setError(msg(err)); } finally { setBusy(false); }
   }
@@ -134,7 +134,7 @@ export function RegisterForm() {
         <label className="field"><Icon name="phone" size={18} /><input type="tel" placeholder="Phone, e.g. +60123456789" aria-label="Phone number" value={f.phone} onChange={set('phone')} autoComplete="tel" required /></label>
         <label className="field"><Icon name="lock" size={18} /><input type="password" placeholder="Password" aria-label="Password" value={f.password} onChange={set('password')} autoComplete="new-password" required /></label>
         <label className="field"><Icon name="lock" size={18} /><input type="password" placeholder="Confirm password" aria-label="Confirm password" value={f.confirmPassword} onChange={set('confirmPassword')} autoComplete="new-password" required /></label>
-        <label className="field"><Icon name="share" size={18} /><input placeholder="Referral code (optional)" aria-label="Referral code" value={f.referralCode} onChange={set('referralCode')} /></label>
+        <label className="field"><Icon name="share" size={18} /><input placeholder="Registration code from your agent" aria-label="Registration code from your agent" required value={f.referralCode} onChange={set('referralCode')} /></label>
         <div className="row-between" style={{ justifyContent: 'flex-start' }}>
           <label className="agree"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /><span>I accept the <Link href="/terms">Terms</Link>, the <Link href="/privacy">Privacy Policy</Link> and the <Link href="/risk-disclosure">Risk Disclosure</Link>. I understand returns are not guaranteed.</span></label>
         </div>

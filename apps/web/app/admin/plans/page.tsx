@@ -45,6 +45,7 @@ export default function AdminPlans() {
                 <td style={{ whiteSpace: 'nowrap' }}>
                   <Link className="btn" style={{ padding: '4px 10px' }} href={`/admin/plans/edit?id=${p.id}`}>{p.hasDraft ? 'Edit' : 'View versions'}</Link>{' '}
                   <button className="btn" style={{ padding: '4px 10px' }} onClick={() => run(() => post(`/admin/plans/${p.id}/copy`), 'Copied as a new draft.')}>Copy</button>{' '}
+                  <button className="btn" style={{ padding: '4px 10px' }} title="Draft copy that opens 12:00 noon Malaysia time and closes 12:00 noon the next day" onClick={() => run(() => post(`/admin/plans/${p.id}/daily-copy`, {}), 'Daily copy made as a draft (12:00 noon to 12:00 noon, Malaysia time). Check it, then publish.')}>Copy for next day</button>{' '}
                   {p.status === 'ACTIVE' ? <button className="btn" style={{ padding: '4px 10px' }} onClick={() => status(p, 'PAUSED')}>Pause</button> : null}
                   {p.status === 'PAUSED' ? <button className="btn" style={{ padding: '4px 10px' }} onClick={() => status(p, 'ACTIVE')}>Resume</button> : null}
                   {p.currentVersion && p.status !== 'CLOSED' ? <> <button className="btn" style={{ padding: '4px 10px' }} onClick={() => status(p, 'CLOSED')}>Close</button></> : null}

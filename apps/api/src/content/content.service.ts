@@ -53,7 +53,7 @@ export class ContentService {
   }
 
   /** The oldest app version that may still be used. The app asks for an update when it is older. */
-  async appConfig() { return { minAppVersion: await this.settings.get('system.minAppVersion') }; }
+  async appConfig() { return { minAppVersion: await this.settings.get('system.minAppVersion'), requireAgentCode: await this.settings.get('registration.requireAgentCode') }; }
 
   /** A phone registers for push messages. One token belongs to one person; a token seen on a new login moves to that person. */
   async saveDevice(userId: string, token: string, platform: string) {

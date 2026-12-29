@@ -72,7 +72,7 @@ export function PlansScreen() {
   return (
     <div className="m-pad">
       <h3 className="m-title">Investment Plans</h3>
-      <small>Choose the plan that suits you</small>
+      <small>Sample screen only. Figures are examples, not a promise of returns.</small>
       {plans.map((p) => (
         <div key={p.name} className={`m-plan ${p.popular ? 'pop' : ''}`}>
           {p.popular && <em className="m-pop">Popular</em>}

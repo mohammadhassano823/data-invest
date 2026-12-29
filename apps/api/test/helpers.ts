@@ -50,6 +50,8 @@ export async function resetDb(prisma: PrismaService) {
 }
 
 export async function seedBasics(prisma: PrismaService) {
+  // Most tests register without an agent; tests for the agent-code rule switch it on themselves.
+  await prisma.setting.upsert({ where: { key: 'registration.requireAgentCode' }, update: { value: false }, create: { key: 'registration.requireAgentCode', value: false } });
   for (const [type, title] of [['TERMS', 'Terms'], ['PRIVACY', 'Privacy'], ['RISK_DISCLOSURE', 'Risk']] as const) {
     await prisma.legalDocument.create({ data: { type, version: 1, title, text: 'test', status: 'PUBLISHED', publishedAt: new Date() } });
   }

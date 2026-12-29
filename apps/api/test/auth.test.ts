@@ -223,3 +223,35 @@ describe('rate limiting', () => {
     }
   });
 });
+
+describe('registration needs an agent code', () => {
+  const turnOn = () => prisma.setting.upsert({ where: { key: 'registration.requireAgentCode' }, update: { value: true }, create: { key: 'registration.requireAgentCode', value: true } });
+  const makeAgent = async (code: string, status: 'APPROVED' | 'APPLIED' = 'APPROVED') => prisma.user.create({
+    data: { email: `agent-${code}@test.local`, phone: `+6019${Math.floor(1000000 + Math.random() * 8999999)}`, passwordHash: 'x', role: 'AGENT', emailVerifiedAt: new Date(),
+      agent: { create: { fullName: 'Agent', country: 'MY', status, referralCode: code } } },
+    include: { agent: true },
+  });
+
+  it('refuses to register without a code, or with a wrong or unapproved code', async () => {
+    await turnOn();
+    await makeAgent('AGOK1234');
+    await makeAgent('AGWAIT12', 'APPLIED');
+    const none = await http().post('/api/auth/register').send(reg()).expect(400);
+    expect(none.body.code).toBe('AGENT_CODE_REQUIRED');
+    const wrong = await http().post('/api/auth/register').send(reg({ referralCode: 'NOPE0000' })).expect(400);
+    expect(wrong.body.code).toBe('AGENT_CODE_INVALID');
+    const waiting = await http().post('/api/auth/register').send(reg({ referralCode: 'AGWAIT12' })).expect(400);
+    expect(waiting.body.code).toBe('AGENT_CODE_INVALID');
+    expect(await prisma.user.count({ where: { email: 'aisha@example.com' } })).toBe(0);
+  });
+
+  it('registers with a valid code (any letter case) and links the investor to that agent', async () => {
+    await turnOn();
+    const a = await makeAgent('AGOK1234');
+    await http().post('/api/auth/register').send(reg({ referralCode: ' agok1234 ' })).expect(201);
+    const inv = await prisma.investor.findFirstOrThrow({ where: { user: { email: 'aisha@example.com' } } });
+    expect(inv.agentId).toBe(a.agent!.id);
+    const cfg = (await http().get('/api/public/app-config').expect(200)).body;
+    expect(cfg.requireAgentCode).toBe(true);
+  });
+});
