@@ -1,13 +1,14 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Icon } from '@/components/Icons';
-import { ApiError, post } from '@/lib/api';
+import { ApiError, get, post } from '@/lib/api';
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<{ field?: string; message: string } | null>(null);
-  const opened = useRef(Date.now());
+  const [token, setToken] = useState('');
+  useEffect(() => { void get<{ token: string }>('/public/contact-token').then((r) => setToken(r.token)).catch(() => undefined); }, []);
   if (sent) {
     return (
       <div className="form-card done">
@@ -21,7 +22,7 @@ export default function ContactForm() {
     e.preventDefault(); setErr(null); setBusy(true);
     const f = new FormData(e.currentTarget);
     try {
-      await post('/public/contact', { name: f.get('name'), email: f.get('email'), phone: f.get('phone') || undefined, message: f.get('message'), website: f.get('website') || undefined, openedAt: opened.current });
+      await post('/public/contact', { name: f.get('name'), email: f.get('email'), phone: f.get('phone') || undefined, message: f.get('message'), website: f.get('website') || undefined, token });
       setSent(true);
     } catch (x) { setErr(x instanceof ApiError ? { field: x.field, message: x.message } : { message: 'Could not send. Please try again.' }); } finally { setBusy(false); }
   }
@@ -35,7 +36,7 @@ export default function ContactForm() {
       <label className="lbl">Message<textarea name="message" required rows={5} minLength={10} placeholder="How can we help?" />{e('message')}</label>
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {err && !err.field ? <div className="form-error" role="alert">{err.message}</div> : null}
-      <button className="btn btn-gold btn-block" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send Message'}</button>
+      <button className="btn btn-gold btn-block" type="submit" disabled={busy || !token}>{busy ? 'Sending…' : 'Send Message'}</button>
     </form>
   );
 }

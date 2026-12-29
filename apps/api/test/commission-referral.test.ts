@@ -167,6 +167,100 @@ describe('direct and referral commission', () => {
     await http().get('/api/admin/commissions').set({ Authorization: `Bearer ${a.token}` }).expect(403);
   });
 
+  it('the highest percentage is set by the Super Admin, not fixed in the code', async () => {
+    await rule({ type: 'DIRECT', ratePercent: '20' });
+    await http().post('/api/admin/commission/rules').set(A()).send({ type: 'DIRECT', ratePercent: '40', startsOn: '2026-01-01', reason: 'Too high for now' }).expect(400);
+    await http().post('/api/admin/commission/max-rate').set(A()).send({ maxRatePercent: '50', reason: 'x' }).expect(400);
+    await http().post('/api/admin/commission/max-rate').set(A()).send({ maxRatePercent: '150', reason: 'Client allows more' }).expect(400);
+    await http().post('/api/admin/commission/max-rate').set({ Authorization: `Bearer ${U.investorToken}` }).send({ maxRatePercent: '50', reason: 'Client allows more' }).expect(403);
+    await http().post('/api/admin/commission/max-rate').set(A()).send({ maxRatePercent: '50', reason: 'Client allows more' }).expect(200);
+    await rule({ type: 'DIRECT', ratePercent: '40' });
+    expect((await http().get('/api/admin/commission').set(A()).expect(200)).body.maxRatePercent).toBe('50');
+    expect(await prisma.auditLog.count({ where: { action: 'COMMISSION_MAX_RATE_CHANGED' } })).toBe(1);
+  });
+
+  it('a commission already paid when its investment is reversed becomes a recovery the Super Admin must follow up', async () => {
+    await on();
+    const a = await newAgent('a@example.com', '+60111000101');
+    const b = await newAgent('b@example.com', '+60111000102');
+    await recruit(b.agentId, a.agentId).expect(200);
+    await rule({ type: 'DIRECT', ratePercent: '2' }); await rule({ type: 'REFERRAL', ratePercent: '1' });
+    await prisma.investor.update({ where: { id: U.investorId }, data: { agentId: b.agentId } });
+    const invId = await activate(U.investorToken, U.investorUserId);
+    const direct = await prisma.commission.findFirstOrThrow({ where: { investmentId: invId, type: 'DIRECT' } });
+    const referral = await prisma.commission.findFirstOrThrow({ where: { investmentId: invId, type: 'REFERRAL' } });
+    await http().post(`/api/admin/commissions/${direct.id}/approve`).set(A()).expect(200);
+    await http().post(`/api/admin/commissions/${referral.id}/approve`).set(A()).expect(200);
+    await http().post('/api/admin/proofs').set(A()).attach('file', PNG, 'p.png').expect(201);
+    // pay only the direct commission; it needs money in the company bank
+    await app.get(LedgerService).post({ type: 'OWNER_CONTRIBUTION', idempotencyKey: `own-${key()}`, description: 'Owner money', createdById: U.adminId,
+      moves: [{ from: { type: 'EXTERNAL' }, to: { type: 'COMPANY_BANK' }, amount: toSen('100.00') }] });
+    await http().post(`/api/admin/commissions/${direct.id}/pay`).set(A()).send({ proofKey: await proof(), paymentReference: 'PAY-1' }).expect(200);
+
+    const res = (await http().post(`/api/admin/commissions/by-investment/${invId}/reverse`).set(A()).send({ reason: 'Investment was reversed' }).expect(200)).body;
+    expect(res.reversed).toEqual([referral.id]); expect(res.paid).toEqual([direct.id]);
+    expect((await prisma.commission.findUniqueOrThrow({ where: { id: direct.id } })).status).toBe('PAID'); // not silently changed
+    const open = (await http().get('/api/admin/commission-recoveries?status=OPEN').set(A()).expect(200)).body;
+    expect(open).toHaveLength(1);
+    expect(open[0]).toMatchObject({ status: 'OPEN', amount: '2.00', agent: 'b@example.com', type: 'DIRECT', paymentReference: 'PAY-1', invested: '100.00' });
+    expect(open[0].investment).toBeTruthy(); expect(open[0].plan).toBeTruthy();
+    expect(await prisma.auditLog.count({ where: { action: 'COMMISSION_RECOVERY_REQUIRED' } })).toBe(1);
+    expect(await prisma.notification.count({ where: { userId: U.adminId, title: 'Paid commission must be recovered' } })).toBe(1);
+    // running the reversal again does not create a second recovery
+    await http().post(`/api/admin/commissions/by-investment/${invId}/reverse`).set(A()).send({ reason: 'Again' }).expect(200);
+    expect(await prisma.commissionRecovery.count()).toBe(1);
+
+    const rid = open[0].id;
+    await http().post(`/api/admin/commission-recoveries/${rid}/recovered`).set(A()).send({ proofKey: 'nope', reference: 'BACK-1' }).expect(400);
+    await http().post(`/api/admin/commission-recoveries/${rid}/waive`).set(A()).send({ reason: 'x' }).expect(400);
+    await http().post(`/api/admin/commission-recoveries/${rid}/recovered`).set({ Authorization: `Bearer ${b.token}` }).send({ proofKey: await proof(), reference: 'BACK-1' }).expect(403);
+    await http().post(`/api/admin/commission-recoveries/${rid}/recovered`).set(A()).send({ proofKey: await proof(), reference: 'BACK-1' }).expect(200);
+    await http().post(`/api/admin/commission-recoveries/${rid}/recovered`).set(A()).send({ proofKey: await proof(), reference: 'BACK-2' }).expect(409);
+    await http().post(`/api/admin/commission-recoveries/${rid}/waive`).set(A()).send({ reason: 'Too late to change' }).expect(409);
+    expect((await prisma.commission.findUniqueOrThrow({ where: { id: direct.id } })).status).toBe('REVERSED');
+    expect((await http().get('/api/admin/commission-recoveries?status=RECOVERED').set(A()).expect(200)).body).toHaveLength(1);
+    expect(await prisma.auditLog.count({ where: { action: 'COMMISSION_RECOVERED' } })).toBe(1);
+  });
+
+  it('a recovery can be waived with a written reason, and the commission stays paid', async () => {
+    await on();
+    const b = await newAgent('b@example.com', '+60111000102');
+    await rule({ type: 'DIRECT', ratePercent: '2' });
+    await prisma.investor.update({ where: { id: U.investorId }, data: { agentId: b.agentId } });
+    const invId = await activate(U.investorToken, U.investorUserId);
+    const c = await prisma.commission.findFirstOrThrow({ where: { investmentId: invId } });
+    await http().post(`/api/admin/commissions/${c.id}/approve`).set(A()).expect(200);
+    await app.get(LedgerService).post({ type: 'OWNER_CONTRIBUTION', idempotencyKey: `own-${key()}`, description: 'Owner money', createdById: U.adminId, moves: [{ from: { type: 'EXTERNAL' }, to: { type: 'COMPANY_BANK' }, amount: toSen('100.00') }] });
+    await http().post(`/api/admin/commissions/${c.id}/pay`).set(A()).send({ proofKey: await proof(), paymentReference: 'PAY-9' }).expect(200);
+    await http().post(`/api/admin/commissions/by-investment/${invId}/reverse`).set(A()).send({ reason: 'Investment was reversed' }).expect(200);
+    const r = await prisma.commissionRecovery.findFirstOrThrow();
+    await http().post(`/api/admin/commission-recoveries/${r.id}/waive`).set(A()).send({ reason: 'Agreed with the agent to keep it' }).expect(200);
+    expect((await prisma.commissionRecovery.findUniqueOrThrow({ where: { id: r.id } })).status).toBe('WAIVED');
+    expect((await prisma.commission.findUniqueOrThrow({ where: { id: c.id } })).status).toBe('PAID');
+    expect(await prisma.auditLog.count({ where: { action: 'COMMISSION_RECOVERY_WAIVED' } })).toBe(1);
+  });
+
+  it('the daily report shows each day in Malaysia time, with commissions, and exports', async () => {
+    await on();
+    const a = await newAgent('a@example.com', '+60111000101');
+    const b = await newAgent('b@example.com', '+60111000102');
+    await recruit(b.agentId, a.agentId).expect(200);
+    await rule({ type: 'DIRECT', ratePercent: '2' }); await rule({ type: 'REFERRAL', ratePercent: '1' });
+    await prisma.investor.update({ where: { id: U.investorId }, data: { agentId: b.agentId } });
+    await activate(U.investorToken, U.investorUserId);
+    const r = (await http().get('/api/admin/report/daily').set(A()).expect(200)).body;
+    expect(r.title).toContain('Daily report');
+    expect(r.columns).toContain('Referral commission (RM)');
+    expect(r.rows.length).toBe(31); // the last 31 days when no dates are given
+    expect(r.totals).toMatchObject({ investments: 1, investedRM: '100.00', directCommission: '2.00', referralCommission: '1.00', newAgents: 2 });
+    const today = new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10);
+    const one = (await http().get(`/api/admin/report/daily?from=${today}&to=${today}`).set(A()).expect(200)).body;
+    expect(one.rows).toHaveLength(1); expect(one.rows[0][0]).toBe(today);
+    const csv = await http().get(`/api/admin/report/daily?from=${today}&to=${today}&format=csv`).set(A()).expect(200);
+    expect(csv.text).toContain('Direct commission (RM)');
+    await http().get('/api/admin/report/daily').set({ Authorization: `Bearer ${U.investorToken}` }).expect(403);
+  });
+
   it('an old commission keeps working: it is a direct commission and follows the same steps', async () => {
     const b = await newAgent('b@example.com', '+60111000102');
     await prisma.investor.update({ where: { id: U.investorId }, data: { agentId: b.agentId } });

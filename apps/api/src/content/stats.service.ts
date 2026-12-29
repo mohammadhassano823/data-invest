@@ -13,7 +13,7 @@ const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86_400_000);
 function startOfTodayMY(now = new Date()) { const my = new Date(now.getTime() + 8 * 3_600_000); return new Date(Date.UTC(my.getUTCFullYear(), my.getUTCMonth(), my.getUTCDate()) - 8 * 3_600_000); }
 
 export interface Report { name: string; title: string; totals: Record<string, string | number>; columns: string[]; rows: (string | number)[][]; }
-export const REPORT_NAMES = ['summary', 'investors', 'agents', 'plans', 'maturity', 'obligations', 'deposits', 'withdrawals', 'balance-check', 'audit'] as const;
+export const REPORT_NAMES = ['daily', 'summary', 'investors', 'agents', 'plans', 'maturity', 'obligations', 'deposits', 'withdrawals', 'balance-check', 'audit'] as const;
 export interface ReportQuery { from?: string; to?: string; planId?: string; agentId?: string; status?: string }
 
 /** Admin home, approvals queue, menu counters and the reports page (PDF 8.4 and the Reports table). */
@@ -110,7 +110,7 @@ export class StatsService {
       this.prisma.supportTicket.count({ where: { status: { not: 'CLOSED' } } }),
       this.prisma.enquiry.count({ where: { handledAt: null } }),
       this.prisma.shareOrder.count({ where: { status: { in: ['PENDING', 'UNDER_REVIEW'] } } }),
-      this.prisma.commission.count({ where: { status: { in: ['PENDING', 'APPROVED'] } } }),
+      this.prisma.commission.count({ where: { status: { in: ['PENDING', 'APPROVED'] } } }).then(async (n) => n + (await this.prisma.commissionRecovery.count({ where: { status: 'OPEN' } }))),
       this.prisma.user.count({ where: { closureRequestedAt: { not: null }, status: { not: 'CLOSED' } } as never }).catch(() => 0),
     ]);
     return { deposits: dep, withdrawals: wd, investments: inv, kyc, bankAccounts: bank, agents: agent, support: ticket + enq, enquiries: enq, shares: order, commissions: comm, closures: closure, approvals: dep + wd + inv + kyc + bank + agent + order };
@@ -122,6 +122,42 @@ export class StatsService {
     const lt = q.to ? addDays(new Date(q.to), 1) : undefined;
     const range = gte || lt ? { gte, lt } : undefined;
     switch (name) {
+      case 'daily': {
+        // One row per day in Malaysia time (UTC+8). With no dates given it shows the last 31 days.
+        const my = (d: Date) => new Date(d.getTime() + 8 * 3_600_000).toISOString().slice(0, 10);
+        const todayKl = my(new Date());
+        const toDay = q.to && /^\d{4}-\d{2}-\d{2}$/.test(q.to) ? q.to : todayKl;
+        const fromDay = q.from && /^\d{4}-\d{2}-\d{2}$/.test(q.from) ? q.from : my(new Date(Date.parse(`${toDay}T00:00:00Z`) - 30 * 86_400_000));
+        const start = new Date(`${fromDay}T00:00:00+08:00`); const end = new Date(new Date(`${toDay}T00:00:00+08:00`).getTime() + 86_400_000);
+        const r = { gte: start, lt: end };
+        const agentOnly = q.agentId;
+        const [inv, agents, invs, deps, wds, rets, comms] = await Promise.all([
+          this.prisma.investor.findMany({ where: { createdAt: r, ...(agentOnly ? { agentId: agentOnly } : {}) }, select: { createdAt: true } }),
+          this.prisma.agent.findMany({ where: { createdAt: r }, select: { createdAt: true } }),
+          this.prisma.investment.findMany({ where: { createdAt: r, status: { notIn: ['CANCELLED', 'REJECTED'] }, ...(q.planId ? { planVersion: { planId: q.planId } } : {}), ...(agentOnly ? { agentId: agentOnly } : {}) }, select: { createdAt: true, amount: true } }),
+          this.prisma.deposit.findMany({ where: { status: 'APPROVED', decidedAt: r }, select: { decidedAt: true, amount: true } }),
+          this.prisma.withdrawal.findMany({ where: { status: 'PAID', updatedAt: r }, select: { updatedAt: true, amount: true } }),
+          this.prisma.returnSchedule.findMany({ where: { status: 'PAID', paidAt: r }, select: { paidAt: true, profit: true, principal: true } }),
+          this.prisma.commission.findMany({ where: { createdAt: r, status: { not: 'REVERSED' }, ...(agentOnly ? { agentId: agentOnly } : {}) }, select: { createdAt: true, amount: true, type: true } }),
+        ]);
+        type Row = { inv: number; ag: number; n: number; invAmt: bigint; dn: number; dep: bigint; wn: number; wd: bigint; ret: bigint; cd: bigint; cr: bigint };
+        const days = new Map<string, Row>();
+        for (let t = Date.parse(`${toDay}T00:00:00Z`); t >= Date.parse(`${fromDay}T00:00:00Z`); t -= 86_400_000) days.set(new Date(t).toISOString().slice(0, 10), { inv: 0, ag: 0, n: 0, invAmt: 0n, dn: 0, dep: 0n, wn: 0, wd: 0n, ret: 0n, cd: 0n, cr: 0n });
+        const at = (d: Date) => days.get(my(d));
+        inv.forEach((x) => { const a = at(x.createdAt); if (a) a.inv++; });
+        agents.forEach((x) => { const a = at(x.createdAt); if (a) a.ag++; });
+        invs.forEach((x) => { const a = at(x.createdAt); if (a) { a.n++; a.invAmt += toSen(x.amount.toString()); } });
+        deps.forEach((x) => { const a = x.decidedAt && at(x.decidedAt); if (a) { a.dn++; a.dep += toSen(x.amount.toString()); } });
+        wds.forEach((x) => { const a = at(x.updatedAt); if (a) { a.wn++; a.wd += toSen(x.amount.toString()); } });
+        rets.forEach((x) => { const a = x.paidAt && at(x.paidAt); if (a) a.ret += toSen(x.profit.toString()) + toSen(x.principal.toString()); });
+        comms.forEach((x) => { const a = at(x.createdAt); if (a) { if (x.type === 'REFERRAL') a.cr += toSen(x.amount.toString()); else a.cd += toSen(x.amount.toString()); } });
+        const list = [...days.entries()];
+        const rows = list.map(([k, v]) => [k, v.inv, v.ag, v.n, fromSen(v.invAmt), v.dn, fromSen(v.dep), v.wn, fromSen(v.wd), fromSen(v.ret), fromSen(v.cd), fromSen(v.cr), fromSen(v.dep - v.wd)]);
+        const tot = <K extends keyof Row>(k: K) => list.reduce((t, [, v]) => t + (v[k] as never as bigint), 0n);
+        const cnt = (k: 'inv' | 'ag' | 'n' | 'dn' | 'wn') => list.reduce((t, [, v]) => t + v[k], 0);
+        return { name, title: `Daily report ${fromDay} to ${toDay} (Malaysia time)`, totals: { newInvestors: cnt('inv'), newAgents: cnt('ag'), investments: cnt('n'), investedRM: fromSen(tot('invAmt')), deposits: fromSen(tot('dep')), withdrawalsPaid: fromSen(tot('wd')), returnsPaid: fromSen(tot('ret')), directCommission: fromSen(tot('cd')), referralCommission: fromSen(tot('cr')), netCash: fromSen(tot('dep') - tot('wd')) },
+          columns: ['Date', 'New investors', 'New agents', 'Investments', 'Invested (RM)', 'Deposits', 'Deposited (RM)', 'Withdrawals', 'Withdrawn (RM)', 'Returns paid (RM)', 'Direct commission (RM)', 'Referral commission (RM)', 'Net cash in (RM)'], rows };
+      }
       case 'summary': {
         const [reg, deps, invs, rets, wds] = await Promise.all([
           this.prisma.user.findMany({ where: { role: 'INVESTOR', createdAt: range }, select: { createdAt: true } }),

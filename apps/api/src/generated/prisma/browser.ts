@@ -158,6 +158,11 @@ export type BusinessCapitalMovement = Prisma.BusinessCapitalMovementModel
  */
 export type CommissionRule = Prisma.CommissionRuleModel
 /**
+ * Model CommissionRecovery
+ * * A commission was already paid when its investment was reversed. The Super Admin follows it up by hand.
+ */
+export type CommissionRecovery = Prisma.CommissionRecoveryModel
+/**
  * Model Commission
  * 
  */

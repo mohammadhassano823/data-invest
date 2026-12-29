@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Err, Note } from '@/components/dash/ui';
 import { post } from '@/lib/api';
 
@@ -10,6 +10,7 @@ export default function AgentApply() {
   const [step, setStep] = useState<'form' | 'code' | 'done'>('form');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  useEffect(() => { const r = new URLSearchParams(window.location.search).get('ref'); if (r) setF((o) => ({ ...o, recruiterCode: r.toUpperCase().slice(0, 20) })); }, []);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF((o) => ({ ...o, [k]: e.target.value }));
   const run = async (fn: () => Promise<void>) => { setBusy(true); setError(null); try { await fn(); } catch (e) { setError(e instanceof Error ? e.message : 'Something went wrong.'); } finally { setBusy(false); } };
   return (

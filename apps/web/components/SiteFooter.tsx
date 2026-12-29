@@ -21,15 +21,14 @@ export default function SiteFooter() {
           <Link href="/about">About Us</Link>
           <Link href="/plans">Investment Plans</Link>
           <Link href="/how-it-works">How It Works</Link>
-          <Link href="/shareholders">Shareholders</Link>
           <Link href="/faq">FAQ</Link>
-          <Link href="/mobile">Mobile App</Link>
         </div>
         <div>
           <h4>Legal</h4>
           <Link href="/terms">Terms &amp; Conditions</Link>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/risk-disclosure">Risk Disclosure</Link>
+          <Link href="/kyc-aml">KYC/AML Policy</Link>
         </div>
         <div>
           <h4>Contact</h4>

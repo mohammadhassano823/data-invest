@@ -13,6 +13,7 @@ export default function Referral() {
   const [msg, setMsg] = useState<string | null>(null);
   const code = p.data?.referralCode;
   const link = typeof window !== 'undefined' && code ? `${window.location.origin}/register?ref=${code}` : '';
+  const agentLink = typeof window !== 'undefined' && code ? `${window.location.origin}/agent-apply?ref=${code}` : '';
   useEffect(() => { if (link) void QRCode.toDataURL(link, { width: 280, margin: 2 }).then(setQr); }, [link]);
   const copy = (t: string, m: string) => { void navigator.clipboard.writeText(t); setMsg(m); };
   return (
@@ -32,6 +33,12 @@ export default function Referral() {
               {typeof navigator !== 'undefined' && 'share' in navigator ? <button className="btn" onClick={() => void navigator.share({ title: 'Join me', url: link })}>Share</button> : null}
             </div>
             <small style={{ color: 'var(--muted)' }}>You cannot refer yourself. If your account is suspended, your existing customers stay linked but the code stops working.</small>
+          </section>
+          <section className="panel page-stack">
+            <h2>Invite another agent</h2>
+            <p style={{ color: 'var(--muted)' }}>An agent who joins with this link is linked to you. When their customers invest, you earn a referral commission, as set by the company. One level only.</p>
+            <p style={{ wordBreak: 'break-all', color: 'var(--muted)' }}>{agentLink}</p>
+            <div className="toolbar"><button className="btn btn-gold" onClick={() => copy(agentLink, 'Agent invitation link copied.')}>Copy invitation link</button></div>
           </section>
           <section className="panel page-stack" style={{ textAlign: 'center' }}>
             <h2>QR code</h2>

@@ -56,9 +56,9 @@ export default function About() {
 
       <section className="section">
         <h2 className="h2 center">How it works</h2>
-        <div className="steps">
+        <div className="how">
           {steps.map(([n, title, text]) => (
-            <div className="step" key={n}>
+            <div className="how-step" key={n}>
               <span className="num">{n}</span>
               <h3>{title}</h3>
               <p>{text}</p>

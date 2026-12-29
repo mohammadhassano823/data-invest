@@ -1,3 +1,5 @@
 import LegalPage from '@/components/LegalPage';
-export const metadata = { title: 'Privacy Policy – DataInvest' };
-export default function Privacy() { return <LegalPage title="Privacy Policy" crumb="Privacy" type="privacy" />; }
+import { LEGAL } from '@/lib/legal-content';
+
+export const metadata = { title: 'Privacy Policy – DataInvest', description: LEGAL['privacy'].metaDescription };
+export default function Page() { return <LegalPage crumb="Privacy" type="privacy" />; }

@@ -3,7 +3,6 @@ export const navLinks = [
   ['/about', 'About'],
   ['/plans', 'Investment Plans'],
   ['/how-it-works', 'How It Works'],
-  ['/shareholders', 'Shareholders'],
   ['/faq', 'FAQ'],
   ['/contact', 'Contact'],
 ] as const;

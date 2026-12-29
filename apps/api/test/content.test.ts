@@ -22,9 +22,18 @@ beforeEach(async () => { await resetDb(prisma); await seedBasics(prisma); await 
 describe('website content, legal versions, announcements, compliance, reports', () => {
   it('contact form: a person is saved and emailed; a bot (hidden field) is ignored; admin marks it handled', async () => {
     await app.get(SettingsService).set('company.email', 'office@example.com');
-    await http().post('/api/public/contact').send({ name: 'Mei', email: 'mei@example.com', message: 'How do I start investing?' }).expect(200);
-    expect(sentMail.some((m) => m.to === 'office@example.com' && m.subject.includes('Mei'))).toBe(true);
-    await http().post('/api/public/contact').send({ name: 'Bot', email: 'b@example.com', message: 'Buy cheap things now please', website: 'http://spam' }).expect(200);
+    const token = async () => (await http().get('/api/public/contact-token').expect(200)).body.token as string;
+    const t1 = await token();
+    const msg = { name: 'Mei', email: 'mei@example.com', message: 'How do I start investing?' };
+    // a robot: no token, a made-up token, or a form sent at once, is refused and nothing is saved
+    await http().post('/api/public/contact').send(msg).expect(400);
+    await http().post('/api/public/contact').send({ ...msg, token: `${Date.now() - 60_000}.${'0'.repeat(64)}` }).expect(400);
+    await http().post('/api/public/contact').send({ ...msg, token: t1 }).expect(400);
+    await new Promise((r) => setTimeout(r, 3200));
+    await http().post('/api/public/contact').send({ ...msg, token: t1 }).expect(200);
+    expect(sentMail.some((m) => m.to === 'office@example.com' && m.subject.includes('Mei') && m.text.includes('mei@example.com') && m.text.includes('How do I start investing?'))).toBe(true);
+    await http().post('/api/public/contact').send({ ...msg, token: t1 }).expect(200); // sent again: ignored, not saved twice
+    await http().post('/api/public/contact').send({ name: 'Bot', email: 'b@example.com', message: 'Buy cheap things now please', website: 'http://spam', token: t1 }).expect(200); // hidden field filled: ignored
     const list = (await http().get('/api/admin/enquiries?handled=no').set(A()).expect(200)).body;
     expect(list).toHaveLength(1);
     await http().post(`/api/admin/enquiries/${list[0].id}/handled`).set(A()).expect(200);

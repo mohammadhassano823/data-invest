@@ -18,7 +18,6 @@ export default function SiteHeader() {
         <summary aria-label="Menu"><span /><span /><span /></summary>
         <div>
           {navLinks.map(([href, label]) => (<Link key={href} href={href}>{label}</Link>))}
-          <Link href="/mobile">Mobile App</Link>
           <Link href="/investor">Investor dashboard</Link>
           <Link href="/agent">Agent dashboard</Link>
           <Link href="/admin">Super Admin dashboard</Link>
@@ -33,7 +32,6 @@ export default function SiteHeader() {
             <Link href="/investor">Investor</Link>
             <Link href="/agent">Agent</Link>
             <Link href="/admin">Super Admin</Link>
-            <Link href="/mobile">Mobile App</Link>
           </div>
         </details>
         <Link href="/login" className="btn btn-ghost">Login</Link>

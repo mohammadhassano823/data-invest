@@ -1,3 +1,5 @@
 import LegalPage from '@/components/LegalPage';
-export const metadata = { title: 'Risk Disclosure – DataInvest' };
-export default function Risk() { return <LegalPage title="Risk Disclosure" crumb="Risk Disclosure" type="risk-disclosure" />; }
+import { LEGAL } from '@/lib/legal-content';
+
+export const metadata = { title: 'Risk Disclosure – DataInvest', description: LEGAL['risk-disclosure'].metaDescription };
+export default function Page() { return <LegalPage crumb="Risk Disclosure" type="risk-disclosure" />; }

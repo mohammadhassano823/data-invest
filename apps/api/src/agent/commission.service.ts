@@ -106,7 +106,14 @@ export class CommissionService {
       if (c.status === 'REVERSED') continue;
       if ((await this.reverse(tx, c.id, reason, a, ip)) === 'DONE') reversed.push(c.id);
     }
-    if (paid.length) await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_PAID_NEEDS_RECOVERY', recordType: 'Investment', recordId: investmentId, reason, newValue: { paid }, ipAddress: ip }, tx);
+    // A commission that was already paid cannot be undone by a button: the money has left. It becomes a recovery the Super Admin must follow up.
+    for (const id of paid) {
+      const c = await tx.commission.findUniqueOrThrow({ where: { id } });
+      const rec = await tx.commissionRecovery.upsert({ where: { commissionId: id }, update: {}, create: { commissionId: id, investmentId, agentId: c.agentId, amount: c.amount, reason } });
+      await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_RECOVERY_REQUIRED', recordType: 'CommissionRecovery', recordId: rec.id, reason, newValue: { commissionId: id, investmentId, agentId: c.agentId, amount: c.amount.toString() }, ipAddress: ip }, tx);
+      const admins = await tx.user.findMany({ where: { role: 'SUPER_ADMIN', status: 'ACTIVE' }, select: { id: true } });
+      for (const u of admins) await this.notes.notify({ userId: u.id, type: 'COMMISSION', title: 'Paid commission must be recovered', message: `RM ${c.amount.toString()} was already paid to an agent for an investment that was reversed.`, link: '/admin/commissions' }, tx);
+    }
     return { reversed, paid };
   }
 }

@@ -79,6 +79,7 @@ export const ModelName = {
   LedgerLine: 'LedgerLine',
   BusinessCapitalMovement: 'BusinessCapitalMovement',
   CommissionRule: 'CommissionRule',
+  CommissionRecovery: 'CommissionRecovery',
   Commission: 'Commission',
   ShareCategory: 'ShareCategory',
   SharePriceHistory: 'SharePriceHistory',
@@ -605,6 +606,25 @@ export const CommissionRuleScalarFieldEnum = {
 } as const
 
 export type CommissionRuleScalarFieldEnum = (typeof CommissionRuleScalarFieldEnum)[keyof typeof CommissionRuleScalarFieldEnum]
+
+
+export const CommissionRecoveryScalarFieldEnum = {
+  id: 'id',
+  commissionId: 'commissionId',
+  investmentId: 'investmentId',
+  agentId: 'agentId',
+  amount: 'amount',
+  reason: 'reason',
+  status: 'status',
+  recoveryReference: 'recoveryReference',
+  proofKey: 'proofKey',
+  resolutionNote: 'resolutionNote',
+  resolvedById: 'resolvedById',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CommissionRecoveryScalarFieldEnum = (typeof CommissionRecoveryScalarFieldEnum)[keyof typeof CommissionRecoveryScalarFieldEnum]
 
 
 export const CommissionScalarFieldEnum = {

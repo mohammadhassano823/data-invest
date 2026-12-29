@@ -28,6 +28,7 @@ export const env = {
   smtpPort: Number(process.env.SMTP_PORT ?? 1025),
   smtpUser: process.env.SMTP_USER,
   smtpPass: process.env.SMTP_PASS,
+  enquiryTo: process.env.ENQUIRY_TO || process.env.SMTP_USER, // where website contact messages are emailed when no company email is set
   mailFrom: process.env.MAIL_FROM ?? 'DataInvest <no-reply@datainvest.local>',
   s3Endpoint: process.env.S3_ENDPOINT,
   s3Region: process.env.S3_REGION ?? 'ap-southeast-5',

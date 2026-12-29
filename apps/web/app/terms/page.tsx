@@ -1,3 +1,5 @@
 import LegalPage from '@/components/LegalPage';
-export const metadata = { title: 'Terms & Conditions – DataInvest' };
-export default function Terms() { return <LegalPage title="Terms & Conditions" crumb="Terms" type="terms" />; }
+import { LEGAL } from '@/lib/legal-content';
+
+export const metadata = { title: 'Terms & Conditions – DataInvest', description: LEGAL['terms'].metaDescription };
+export default function Page() { return <LegalPage crumb="Terms" type="terms" />; }

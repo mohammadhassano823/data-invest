@@ -1,4 +1,5 @@
 import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { createHmac, timingSafeEqual } from 'node:crypto';
 import { Prisma } from '../generated/prisma/client';
 import type { LegalDocType } from '../generated/prisma/enums';
 import { env } from '../config/env';
@@ -83,13 +84,33 @@ export class ContentService {
   }
 
   /** Contact form. A hidden field and a minimum fill-in time catch simple bots; the route is also rate limited. */
-  async enquire(d: { name: string; email: string; phone?: string; message: string; website?: string; openedAt?: number }) {
+  /** A signed time stamp given to the page when the form opens. A bot cannot make one up, and a form sent in under three seconds is not a person. */
+  contactToken() {
+    const ts = String(Date.now());
+    return { token: `${ts}.${createHmac('sha256', env.hmacKey).update(`contact:${ts}`).digest('hex')}` };
+  }
+  private tokenAge(token?: string) {
+    const [ts, sig] = (token ?? '').split('.');
+    if (!ts || !sig || !/^\d{10,15}$/.test(ts)) return null;
+    const want = createHmac('sha256', env.hmacKey).update(`contact:${ts}`).digest();
+    const got = Buffer.from(sig, 'hex');
+    if (got.length !== want.length || !timingSafeEqual(got, want)) return null;
+    return Date.now() - Number(ts);
+  }
+  async enquire(d: { name: string; email: string; phone?: string; message: string; website?: string; token?: string }) {
     if (d.website) return { ok: true }; // a person never fills the hidden field; pretend it worked
-    if (d.openedAt && Date.now() - d.openedAt < 2500) return { ok: true };
+    const age = this.tokenAge(d.token);
+    if (age === null || age < 3000 || age > 4 * 3_600_000) {
+      throw new BadRequestException({ code: 'FORM_EXPIRED', message: age !== null && age < 3000 ? 'Please take a moment to check your message, then send it again.' : 'This form has expired. Please reload the page and try again.' });
+    }
     if ((d.message.match(/https?:\/\//g) ?? []).length > 2) throw new BadRequestException({ code: 'SPAM', field: 'message', message: 'Please remove the extra links from your message.' });
+    // the same person sending the same text again within ten minutes is ignored (double clicks, bots that repeat)
+    const again = await this.prisma.enquiry.findFirst({ where: { email: d.email.toLowerCase(), message: d.message, createdAt: { gte: new Date(Date.now() - 600_000) } }, select: { id: true } });
+    if (again) return { ok: true };
     const row = await this.prisma.enquiry.create({ data: { name: d.name, email: d.email.toLowerCase(), phone: d.phone, message: d.message } });
-    const to = await this.settings.get('company.email');
-    if (to) await this.mail.send(to, `New website enquiry from ${d.name}`, `${d.message}\n\nReply to: ${d.email}${d.phone ? ` / ${d.phone}` : ''}`);
+    const to = (await this.settings.get('company.email')) || env.enquiryTo;
+    // The text is plain; the visitor's address goes in Reply-To only after it was checked as an email address by the form rules.
+    if (to) await this.mail.send(to, `New website enquiry from ${d.name.replace(/[\r\n]+/g, ' ')}`, `Name: ${d.name}\nEmail: ${d.email}${d.phone ? `\nPhone: ${d.phone}` : ''}\n\n${d.message}`, d.email);
     return { ok: true, id: row.id };
   }
 

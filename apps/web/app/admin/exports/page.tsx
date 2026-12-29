@@ -7,7 +7,7 @@ import { adminNav } from '@/lib/nav';
 import { useLoad } from '@/lib/useLoad';
 
 type R = { name: string; title: string; totals: Record<string, string | number>; columns: string[]; rows: (string | number)[][] };
-const NAMES: [string, string][] = [['summary', 'Daily and monthly summary'], ['investors', 'Investors'], ['agents', 'Agents'], ['plans', 'Plans'], ['maturity', 'Maturity'], ['obligations', 'Obligations'], ['deposits', 'Deposits'], ['withdrawals', 'Withdrawals'], ['balance-check', 'Balance check'], ['audit', 'Audit']];
+const NAMES: [string, string][] = [['daily', 'Daily report'], ['summary', 'Daily and monthly summary'], ['investors', 'Investors'], ['agents', 'Agents'], ['plans', 'Plans'], ['maturity', 'Maturity'], ['obligations', 'Obligations'], ['deposits', 'Deposits'], ['withdrawals', 'Withdrawals'], ['balance-check', 'Balance check'], ['audit', 'Audit']];
 const label = (k: string) => k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
 
 export default function Exports() {

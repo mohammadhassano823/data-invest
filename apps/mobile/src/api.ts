@@ -18,6 +18,8 @@ export async function clearTokens() { access = null; await SecureStore.deleteIte
 
 async function raw(method: string, path: string, body?: unknown, extra: Record<string, string> = {}) {
   let res: Response;
+  // A store build must talk to the real server over https. A leftover developer address must never ship.
+  if (!__DEV__ && !API.startsWith('https://')) throw new ApiError(0, 'CONFIG', 'This app build is not set up with the server address. Please install the latest version.');
   try {
     res = await fetch(`${API}${path}`, {
       method,

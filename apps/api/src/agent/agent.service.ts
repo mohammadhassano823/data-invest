@@ -97,7 +97,7 @@ export class AgentService {
   async commissionStatus() {
     const rules = await this.prisma.commissionRule.findMany({ orderBy: [{ createdAt: 'desc' }], include: { plan: { select: { id: true, currentVersion: { select: { name: true } } } } } });
     return {
-      enabled: await this.settings.get('commission.enabled'),
+      enabled: await this.settings.get('commission.enabled'), maxRatePercent: String(await this.settings.get('commission.maxRatePercent')),
       rules: rules.map((r) => ({
         id: r.id, type: r.type, planId: r.planId, planName: r.plan?.currentVersion?.name ?? null, ratePercent: r.ratePercent.toString(), fixedAmount: r.fixedAmount?.toString() ?? null,
         minInvestment: r.minInvestment?.toString() ?? null, startsOn: r.startsOn.toISOString().slice(0, 10), endsOn: r.endsOn?.toISOString().slice(0, 10) ?? null,
@@ -110,7 +110,8 @@ export class AgentService {
     if (!!d.ratePercent === !!d.fixedAmount) throw new BadRequestException({ code: 'VALIDATION', field: 'ratePercent', message: 'Enter either a percentage or a fixed amount, not both and not neither.' });
     if (d.ratePercent) {
       const rate = Number(d.ratePercent);
-      if (!(rate > 0 && rate <= 25)) throw new BadRequestException({ code: 'VALIDATION', field: 'ratePercent', message: 'The commission rate must be more than 0 and not more than 25 percent.' });
+      const max = Number(await this.settings.get('commission.maxRatePercent'));
+      if (!(rate > 0 && rate <= max)) throw new BadRequestException({ code: 'VALIDATION', field: 'ratePercent', message: `The commission rate must be more than 0 and not more than ${max} percent (the highest rate set on this screen).` });
     }
     if (d.fixedAmount && !(Number(d.fixedAmount) > 0)) throw new BadRequestException({ code: 'VALIDATION', field: 'fixedAmount', message: 'The fixed amount must be more than 0.' });
     if (d.endsOn && d.endsOn < d.startsOn) throw new BadRequestException({ code: 'VALIDATION', field: 'endsOn', message: 'The end date must be after the start date.' });
@@ -121,6 +122,59 @@ export class AgentService {
     await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_RULE_CREATED', recordType: 'CommissionRule', recordId: r.id, newValue: { ...d, type }, reason: d.reason, ipAddress: ip });
     return { id: r.id };
   }
+  /** The highest percentage a rule may use. The Super Admin sets it; it is only a guard against typing mistakes. */
+  async setMaxRate(value: string, reason: string, a: Actor, ip?: string) {
+    if (!reason || reason.trim().length < 5) throw new BadRequestException({ code: 'REASON_REQUIRED', field: 'reason', message: 'Please write why.' });
+    const v = Number(value);
+    if (!(v > 0 && v <= 100)) throw new BadRequestException({ code: 'VALIDATION', field: 'maxRatePercent', message: 'Enter a percentage between 0 and 100.' });
+    const old = await this.settings.get('commission.maxRatePercent');
+    await this.settings.set('commission.maxRatePercent', v);
+    await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_MAX_RATE_CHANGED', recordType: 'Setting', recordId: 'commission.maxRatePercent', oldValue: { value: old as never }, newValue: { value: v }, reason, ipAddress: ip });
+    return { maxRatePercent: String(v) };
+  }
+
+  // ───────── paid commission that must be taken back ─────────
+  async recoveries(status?: string) {
+    const rows = await this.prisma.commissionRecovery.findMany({
+      where: status ? { status: status as never } : {}, orderBy: { createdAt: 'desc' }, take: 500,
+      include: { agent: { select: { fullName: true, user: { select: { email: true, phone: true } } } }, commission: { select: { type: true, paymentReference: true, paidAt: true, ratePercent: true, fixedAmount: true, investment: { select: { id: true, reference: true, amount: true, investor: { select: { fullName: true } }, planVersion: { select: { name: true } } } } } } },
+    });
+    return rows.map((r) => ({
+      id: r.id, status: r.status, amount: rm(r.amount), reason: r.reason, createdAt: r.createdAt.toISOString(), resolvedAt: r.resolvedAt?.toISOString() ?? null, resolutionNote: r.resolutionNote, recoveryReference: r.recoveryReference,
+      agent: r.agent.fullName, agentEmail: r.agent.user.email, agentPhone: r.agent.user.phone, commissionId: r.commissionId, type: r.commission.type,
+      investmentId: r.commission.investment.id, investment: r.commission.investment.reference, investor: r.commission.investment.investor.fullName, plan: r.commission.investment.planVersion.name, invested: rm(r.commission.investment.amount),
+      ratePercent: r.commission.ratePercent.toString(), fixedAmount: r.commission.fixedAmount ? rm(r.commission.fixedAmount) : null, paymentReference: r.commission.paymentReference, paidAt: r.commission.paidAt?.toISOString() ?? null,
+    }));
+  }
+  /** The agent has sent the money back. The company's books take it back in, and the commission is marked reversed. */
+  async markRecovered(id: string, d: { proofKey: string; reference: string }, a: Actor, ip?: string) {
+    if (!d.proofKey.startsWith('proofs/')) throw new BadRequestException({ code: 'PROOF_REQUIRED', field: 'proofKey', message: 'Upload the proof that the money came back first.' });
+    return this.prisma.$transaction(async (tx) => {
+      const r = await tx.commissionRecovery.findUnique({ where: { id } });
+      if (!r) throw new NotFoundException();
+      const done = await tx.commissionRecovery.updateMany({ where: { id, status: 'OPEN' }, data: { status: 'RECOVERED', resolvedAt: new Date(), resolvedById: a.id, recoveryReference: d.reference, proofKey: d.proofKey } });
+      if (done.count === 0) throw new ConflictException({ code: 'WRONG_STATE', message: 'This recovery is already closed.' });
+      const amount = toSen(r.amount.toString());
+      await this.ledger.post({ type: 'REVERSAL', idempotencyKey: `commission-recover:${id}`, description: 'Paid commission recovered from the agent', reason: 'Investment reversed', linkedType: 'COMMISSION', linkedId: r.commissionId, createdById: a.id, moves: [
+        { from: { type: 'COMMISSION_COST' }, to: { type: 'EXTERNAL' }, amount }, { from: { type: 'EXTERNAL' }, to: { type: 'COMPANY_BANK' }, amount }] }, tx);
+      await tx.commission.update({ where: { id: r.commissionId }, data: { status: 'REVERSED', reversalReason: `Recovered from the agent. Reference: ${d.reference}` } });
+      await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_RECOVERED', recordType: 'CommissionRecovery', recordId: id, newValue: { amount: fromSen(amount), reference: d.reference, commissionId: r.commissionId }, ipAddress: ip }, tx);
+      return { ok: true };
+    }, { timeout: 30_000 });
+  }
+  /** The company decides not to take the money back. The commission stays paid and the decision is recorded. */
+  async waiveRecovery(id: string, reason: string, a: Actor, ip?: string) {
+    if (!reason || reason.trim().length < 5) throw new BadRequestException({ code: 'REASON_REQUIRED', field: 'reason', message: 'Please write why the money is not being taken back.' });
+    return this.prisma.$transaction(async (tx) => {
+      const r = await tx.commissionRecovery.findUnique({ where: { id } });
+      if (!r) throw new NotFoundException();
+      const done = await tx.commissionRecovery.updateMany({ where: { id, status: 'OPEN' }, data: { status: 'WAIVED', resolvedAt: new Date(), resolvedById: a.id, resolutionNote: reason } });
+      if (done.count === 0) throw new ConflictException({ code: 'WRONG_STATE', message: 'This recovery is already closed.' });
+      await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'COMMISSION_RECOVERY_WAIVED', recordType: 'CommissionRecovery', recordId: id, reason, newValue: { amount: r.amount.toString(), commissionId: r.commissionId }, ipAddress: ip }, tx);
+      return { ok: true };
+    }, { timeout: 30_000 });
+  }
+
   /** Ends a rule today. Commissions already earned keep the rate they were calculated with. */
   async endRule(id: string, reason: string, a: Actor, ip?: string) {
     if (!reason || reason.trim().length < 5) throw new BadRequestException({ code: 'REASON_REQUIRED', field: 'reason', message: 'Please write why.' });

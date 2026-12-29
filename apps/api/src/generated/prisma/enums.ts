@@ -381,3 +381,12 @@ export const LineDirection = {
 } as const
 
 export type LineDirection = (typeof LineDirection)[keyof typeof LineDirection]
+
+
+export const RecoveryStatus = {
+  OPEN: 'OPEN',
+  RECOVERED: 'RECOVERED',
+  WAIVED: 'WAIVED'
+} as const
+
+export type RecoveryStatus = (typeof RecoveryStatus)[keyof typeof RecoveryStatus]

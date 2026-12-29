@@ -8,7 +8,9 @@ import { PrismaService } from '../prisma/prisma.service';
 import { PortfolioService } from './portfolio.service';
 
 const NAVY = '#071B3D';
-const GOLD = '#B7791F';
+const GOLD = '#F59E0B'; // the website's gold button colour
+const GOLD_LIGHT = '#FFC34D';
+const TINT = '#EEF3FB';
 const MUTED = '#536A8A';
 const fmt = (v: string | number) => `RM ${Number(v).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const when = (d: Date) => d.toLocaleString('en-GB', { timeZone: 'Asia/Kuala_Lumpur', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -30,7 +32,7 @@ export class StatementService {
     const losses = await this.prisma.investmentLoss.findMany({ where: { investment: { investorId }, createdAt: { gte: from, lte: to } }, include: { investment: { select: { reference: true } } }, orderBy: { createdAt: 'asc' } });
 
     const reference = `STM-${randomUUID().slice(0, 8).toUpperCase()}`;
-    const doc = new PDFDocument({ size: 'A4', margin: 40, info: { Title: `Statement ${reference}`, Author: company } });
+    const doc = new PDFDocument({ size: 'A4', margin: 40, bufferPages: true, info: { Title: `Statement ${reference}`, Author: company } });
     const chunks: Buffer[] = [];
     doc.on('data', (c: Buffer) => chunks.push(c));
     const done = new Promise<Buffer>((res) => doc.on('end', () => res(Buffer.concat(chunks))));
@@ -41,24 +43,28 @@ export class StatementService {
       for (const c of cols) { doc.font(c.bold ? 'Helvetica-Bold' : 'Helvetica').fillColor(c.color ?? '#111827').fontSize(8.5).text(c.t, x, y, { width: c.w - 6, align: c.align ?? 'left', lineBreak: false, ellipsis: true }); x += c.w; }
     };
     const ensure = (h: number) => { if (doc.y + h > doc.page.height - 70) doc.addPage(); };
-    const heading = (t: string) => { ensure(40); doc.moveDown(0.8).font('Helvetica-Bold').fontSize(12).fillColor(NAVY).text(t); doc.moveTo(40, doc.y + 2).lineTo(40 + W, doc.y + 2).strokeColor('#E2E8F0').stroke(); doc.moveDown(0.6); };
+    const heading = (t: string) => { ensure(40); doc.moveDown(0.8).font('Helvetica-Bold').fontSize(12).fillColor(NAVY).text(t, 40, doc.y, { width: W }); doc.moveTo(40, doc.y + 2).lineTo(40 + W, doc.y + 2).strokeColor(GOLD_LIGHT).lineWidth(1.2).stroke().lineWidth(1); doc.moveDown(0.6); };
 
     doc.rect(0, 0, doc.page.width, 70).fill(NAVY);
-    doc.font('Helvetica-Bold').fontSize(20).fillColor('#FFC34D').text(company, 40, 22);
-    doc.font('Helvetica').fontSize(10).fillColor('#FFFFFF').text('Investment statement', 40, 46);
-    doc.fillColor('#111827').y = 90;
+    doc.rect(0, 70, doc.page.width, 4).fill(GOLD_LIGHT);
+    // the three gold bars of the DataInvest mark
+    doc.rect(40, 40, 6, 12).fill(GOLD_LIGHT); doc.rect(49, 32, 6, 20).fill(GOLD_LIGHT); doc.rect(58, 22, 6, 30).fill(GOLD_LIGHT);
+    doc.font('Helvetica-Bold').fontSize(20).fillColor('#FFFFFF').text(company, 76, 22);
+    doc.font('Helvetica').fontSize(10).fillColor(GOLD_LIGHT).text('Investment statement', 76, 46);
+    doc.fillColor('#111827').y = 92;
 
-    doc.font('Helvetica-Bold').fontSize(14).fillColor(NAVY).text(inv.fullName, 40, 90);
+    doc.font('Helvetica-Bold').fontSize(14).fillColor(NAVY).text(inv.fullName, 40, 96);
     doc.font('Helvetica').fontSize(9).fillColor(MUTED).text(`${wd ? inv.user.email + '  ·  ' : ''}Statement ${reference}`, 40, doc.y + 2);
     doc.text(`Period: ${when(from)} to ${when(to)} (Malaysia time)`).text(`Created: ${when(new Date())}`);
 
     heading('Summary (live position)');
     const t = summary.totals;
     const box = (label: string, value: string, color = NAVY, x = 0) => {
-      const bx = 40 + x * (W / 4);
-      doc.roundedRect(bx, doc.y, W / 4 - 8, 46, 6).fillAndStroke('#F8FAFC', '#E2E8F0');
-      doc.font('Helvetica').fontSize(8).fillColor(MUTED).text(label, bx + 8, doc.y - 40, { width: W / 4 - 24 });
-      doc.font('Helvetica-Bold').fontSize(12).fillColor(color).text(value, bx + 8, doc.y + 2, { width: W / 4 - 24 });
+      const bx = 40 + x * (W / 4); const by = doc.y;
+      doc.roundedRect(bx, by, W / 4 - 8, 46, 6).fillAndStroke(TINT, '#D5DFEF');
+      doc.rect(bx, by + 8, 3, 30).fill(GOLD);
+      doc.font('Helvetica').fontSize(8).fillColor(MUTED).text(label, bx + 10, by + 9, { width: W / 4 - 26, lineBreak: false });
+      doc.font('Helvetica-Bold').fontSize(12).fillColor(color).text(value, bx + 10, by + 22, { width: W / 4 - 26, lineBreak: false });
     };
     const top = doc.y;
     doc.y = top; box('Invested', fmt(t.invested), NAVY, 0);
@@ -99,9 +105,17 @@ export class StatementService {
     else { ensure(20); doc.font('Helvetica-Bold').fontSize(9).fillColor(NAVY).text(`Total in ${fmt(fromSen(cin))}   ·   Total out ${fmt(fromSen(cout))}`, 40, doc.y + 4); }
 
     }
+    ensure(50);
     doc.moveDown(2).font('Helvetica').fontSize(7.5).fillColor(MUTED).text('Returns are not guaranteed and can be lower than projected. Figures come from the company ledger and match the records in your account. If anything looks wrong, please contact support and quote the statement reference.', 40, doc.y, { width: W });
     const range = doc.bufferedPageRange();
-    void range;
+    for (let i = range.start; i < range.start + range.count; i++) {
+      doc.switchToPage(i);
+      doc.page.margins.bottom = 0; // the footer sits inside the bottom margin; without this the drawing adds an empty page
+      doc.rect(0, doc.page.height - 34, doc.page.width, 34).fill(NAVY);
+      doc.rect(0, doc.page.height - 36, doc.page.width, 2).fill(GOLD_LIGHT);
+      doc.font('Helvetica').fontSize(8).fillColor('#FFFFFF').text(`${company}  ·  Statement ${reference}`, 40, doc.page.height - 22, { lineBreak: false });
+      doc.fillColor(GOLD_LIGHT).text(`Page ${i + 1} of ${range.count}`, doc.page.width - 140, doc.page.height - 22, { width: 100, align: 'right', lineBreak: false });
+    }
     doc.end();
     const pdf = await done;
     const hash = createHash('sha256').update(pdf).digest('hex').slice(0, 12);

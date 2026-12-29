@@ -766,6 +766,23 @@ export type EnumCommissionTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumCommissionTypeFilter<$PrismaModel>
 }
 
+export type EnumRecoveryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecoveryStatus | Prisma.EnumRecoveryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RecoveryStatus[] | Prisma.ListEnumRecoveryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecoveryStatus[] | Prisma.ListEnumRecoveryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecoveryStatusFilter<$PrismaModel> | $Enums.RecoveryStatus
+}
+
+export type EnumRecoveryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecoveryStatus | Prisma.EnumRecoveryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RecoveryStatus[] | Prisma.ListEnumRecoveryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecoveryStatus[] | Prisma.ListEnumRecoveryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecoveryStatusWithAggregatesFilter<$PrismaModel> | $Enums.RecoveryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRecoveryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRecoveryStatusFilter<$PrismaModel>
+}
+
 export type EnumCommissionStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.CommissionStatus | Prisma.EnumCommissionStatusFieldRefInput<$PrismaModel>
   in?: $Enums.CommissionStatus[] | Prisma.ListEnumCommissionStatusFieldRefInput<$PrismaModel>
@@ -1706,6 +1723,23 @@ export type NestedEnumCommissionTypeWithAggregatesFilter<$PrismaModel = never> =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumCommissionTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumCommissionTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumRecoveryStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecoveryStatus | Prisma.EnumRecoveryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RecoveryStatus[] | Prisma.ListEnumRecoveryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecoveryStatus[] | Prisma.ListEnumRecoveryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecoveryStatusFilter<$PrismaModel> | $Enums.RecoveryStatus
+}
+
+export type NestedEnumRecoveryStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RecoveryStatus | Prisma.EnumRecoveryStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.RecoveryStatus[] | Prisma.ListEnumRecoveryStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.RecoveryStatus[] | Prisma.ListEnumRecoveryStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumRecoveryStatusWithAggregatesFilter<$PrismaModel> | $Enums.RecoveryStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRecoveryStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRecoveryStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumCommissionStatusFilter<$PrismaModel = never> = {

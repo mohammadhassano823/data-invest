@@ -14,7 +14,7 @@ class SwitchDto { @IsBoolean() enabled!: boolean; @IsString() @MinLength(5) @Max
 class RuleDto {
   @IsOptional() @IsIn(['DIRECT', 'REFERRAL']) type?: 'DIRECT' | 'REFERRAL';
   @IsOptional() @IsUUID() planId?: string;
-  @IsOptional() @Matches(/^\d{1,2}(\.\d{1,4})?$/, { message: 'Enter a percentage such as 2 or 1.5.' }) ratePercent?: string;
+  @IsOptional() @Matches(/^(100|\d{1,2}(\.\d{1,4})?)$/, { message: 'Enter a percentage such as 2 or 1.5.' }) ratePercent?: string;
   @IsOptional() @Matches(/^\d{1,9}(\.\d{1,2})?$/, { message: 'Enter an amount such as 50 or 50.00.' }) fixedAmount?: string;
   @IsOptional() @Matches(/^\d{1,9}(\.\d{1,2})?$/, { message: 'Enter an amount such as 500 or 500.00.' }) minInvestment?: string;
   @IsDateString({ strict: true }) startsOn!: string;
@@ -22,6 +22,8 @@ class RuleDto {
   @IsString() @MinLength(5) @MaxLength(500) reason!: string;
 }
 class RecruiterDto { @IsOptional() @IsUUID() recruiterId?: string; @IsString() @MinLength(5) @MaxLength(500) reason!: string; }
+class MaxRateDto { @Matches(/^(100|\d{1,2}(\.\d{1,4})?)$/, { message: 'Enter a percentage such as 25.' }) maxRatePercent!: string; @IsString() @MinLength(5) @MaxLength(500) reason!: string; }
+class RecoverDto { @IsString() @MaxLength(200) proofKey!: string; @IsString() @MinLength(3) @MaxLength(100) reference!: string; }
 class PayDto { @IsString() @MaxLength(200) proofKey!: string; @IsString() @MinLength(3) @MaxLength(100) paymentReference!: string; }
 class AssignDto { @IsOptional() @IsUUID() agentId?: string; @IsString() @MinLength(5) @MaxLength(500) reason!: string; }
 class PayoutDto {
@@ -45,6 +47,10 @@ export class AdminAgentController {
   @Get('commission') status() { return this.s.commissionStatus(); }
   @Post('commission/switch') @HttpCode(200) sw(@Body() d: SwitchDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.setCommissionEnabled(d.enabled, d.reason, u, ip); }
   @Post('commission/rules') @HttpCode(200) rule(@Body() d: RuleDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.createRule(d, u, ip); }
+  @Post('commission/max-rate') @HttpCode(200) maxRate(@Body() d: MaxRateDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.setMaxRate(d.maxRatePercent, d.reason, u, ip); }
+  @Get('commission-recoveries') recoveries(@Query('status') status?: string) { return this.s.recoveries(status); }
+  @Post('commission-recoveries/:id/recovered') @HttpCode(200) recovered(@Param('id', ParseUUIDPipe) id: string, @Body() d: RecoverDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.markRecovered(id, d, u, ip); }
+  @Post('commission-recoveries/:id/waive') @HttpCode(200) waive(@Param('id', ParseUUIDPipe) id: string, @Body() d: ReasonDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.waiveRecovery(id, d.reason, u, ip); }
   @Post('commission/rules/:id/end') @HttpCode(200) endRule(@Param('id', ParseUUIDPipe) id: string, @Body() d: ReasonDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.endRule(id, d.reason, u, ip); }
   @Post('agents/:id/recruiter') @HttpCode(200) recruiter(@Param('id', ParseUUIDPipe) id: string, @Body() d: RecruiterDto, @CurrentUser() u: AuthUser, @ClientIp() ip: string) { return this.s.setRecruiter(id, d.recruiterId ?? null, d.reason, u, ip); }
   @Get('commissions') commissions(@Query('status') status?: string, @Query('type') type?: string, @Query('agentId') agentId?: string, @Query('from') from?: string, @Query('to') to?: string, @Query('planId') planId?: string, @Query('search') search?: string) {

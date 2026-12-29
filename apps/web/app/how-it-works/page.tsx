@@ -19,8 +19,8 @@ export default function How() {
     <>
       <PageHero title="How It Works" subtitle="Six clear steps from sign-up to withdrawal." crumb="How It Works" />
       <section className="section">
-        <div className="steps">
-          {steps.map(([t, d], i) => <div className="step" key={t}><span className="num">{i + 1}</span><h3>{t}</h3><p>{d}</p></div>)}
+        <div className="how six">
+          {steps.map(([t, d], i) => <div className="how-step" key={t}><span className="num">{i + 1}</span><h3>{t}</h3><p>{d}</p></div>)}
         </div>
         <p className="note center">Returns shown on this website are projections and are not guaranteed. Investing involves risk, including loss of money.</p>
         <div className="center" style={{ marginTop: 20 }}>

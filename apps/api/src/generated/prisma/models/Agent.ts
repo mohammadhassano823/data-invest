@@ -269,6 +269,7 @@ export type AgentWhereInput = {
   bankAccounts?: Prisma.BankAccountListRelationFilter
   commissions?: Prisma.CommissionListRelationFilter
   sourcedCommissions?: Prisma.CommissionListRelationFilter
+  recoveries?: Prisma.CommissionRecoveryListRelationFilter
   fromChanges?: Prisma.AgentChangeListRelationFilter
   toChanges?: Prisma.AgentChangeListRelationFilter
 }
@@ -296,6 +297,7 @@ export type AgentOrderByWithRelationInput = {
   bankAccounts?: Prisma.BankAccountOrderByRelationAggregateInput
   commissions?: Prisma.CommissionOrderByRelationAggregateInput
   sourcedCommissions?: Prisma.CommissionOrderByRelationAggregateInput
+  recoveries?: Prisma.CommissionRecoveryOrderByRelationAggregateInput
   fromChanges?: Prisma.AgentChangeOrderByRelationAggregateInput
   toChanges?: Prisma.AgentChangeOrderByRelationAggregateInput
 }
@@ -326,6 +328,7 @@ export type AgentWhereUniqueInput = Prisma.AtLeast<{
   bankAccounts?: Prisma.BankAccountListRelationFilter
   commissions?: Prisma.CommissionListRelationFilter
   sourcedCommissions?: Prisma.CommissionListRelationFilter
+  recoveries?: Prisma.CommissionRecoveryListRelationFilter
   fromChanges?: Prisma.AgentChangeListRelationFilter
   toChanges?: Prisma.AgentChangeListRelationFilter
 }, "id" | "userId" | "referralCode">
@@ -393,6 +396,7 @@ export type AgentCreateInput = {
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -418,6 +422,7 @@ export type AgentUncheckedCreateInput = {
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -443,6 +448,7 @@ export type AgentUpdateInput = {
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -468,6 +474,7 @@ export type AgentUncheckedUpdateInput = {
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
@@ -756,6 +763,20 @@ export type AgentUpdateOneWithoutBankAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AgentUpdateToOneWithWhereWithoutBankAccountsInput, Prisma.AgentUpdateWithoutBankAccountsInput>, Prisma.AgentUncheckedUpdateWithoutBankAccountsInput>
 }
 
+export type AgentCreateNestedOneWithoutRecoveriesInput = {
+  create?: Prisma.XOR<Prisma.AgentCreateWithoutRecoveriesInput, Prisma.AgentUncheckedCreateWithoutRecoveriesInput>
+  connectOrCreate?: Prisma.AgentCreateOrConnectWithoutRecoveriesInput
+  connect?: Prisma.AgentWhereUniqueInput
+}
+
+export type AgentUpdateOneRequiredWithoutRecoveriesNestedInput = {
+  create?: Prisma.XOR<Prisma.AgentCreateWithoutRecoveriesInput, Prisma.AgentUncheckedCreateWithoutRecoveriesInput>
+  connectOrCreate?: Prisma.AgentCreateOrConnectWithoutRecoveriesInput
+  upsert?: Prisma.AgentUpsertWithoutRecoveriesInput
+  connect?: Prisma.AgentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AgentUpdateToOneWithWhereWithoutRecoveriesInput, Prisma.AgentUpdateWithoutRecoveriesInput>, Prisma.AgentUncheckedUpdateWithoutRecoveriesInput>
+}
+
 export type AgentCreateNestedOneWithoutCommissionsInput = {
   create?: Prisma.XOR<Prisma.AgentCreateWithoutCommissionsInput, Prisma.AgentUncheckedCreateWithoutCommissionsInput>
   connectOrCreate?: Prisma.AgentCreateOrConnectWithoutCommissionsInput
@@ -806,6 +827,7 @@ export type AgentCreateWithoutUserInput = {
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -830,6 +852,7 @@ export type AgentUncheckedCreateWithoutUserInput = {
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -870,6 +893,7 @@ export type AgentUpdateWithoutUserInput = {
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -894,6 +918,7 @@ export type AgentUncheckedUpdateWithoutUserInput = {
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
@@ -918,6 +943,7 @@ export type AgentCreateWithoutInvestorsInput = {
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -942,6 +968,7 @@ export type AgentUncheckedCreateWithoutInvestorsInput = {
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -982,6 +1009,7 @@ export type AgentUpdateWithoutInvestorsInput = {
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -1006,6 +1034,7 @@ export type AgentUncheckedUpdateWithoutInvestorsInput = {
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
@@ -1030,6 +1059,7 @@ export type AgentCreateWithoutRecruitsInput = {
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -1054,6 +1084,7 @@ export type AgentUncheckedCreateWithoutRecruitsInput = {
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -1083,6 +1114,7 @@ export type AgentCreateWithoutRecruitedByInput = {
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -1107,6 +1139,7 @@ export type AgentUncheckedCreateWithoutRecruitedByInput = {
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -1152,6 +1185,7 @@ export type AgentUpdateWithoutRecruitsInput = {
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -1176,6 +1210,7 @@ export type AgentUncheckedUpdateWithoutRecruitsInput = {
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
@@ -1238,6 +1273,7 @@ export type AgentCreateWithoutFromChangesInput = {
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryCreateNestedManyWithoutAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
 
@@ -1262,6 +1298,7 @@ export type AgentUncheckedCreateWithoutFromChangesInput = {
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedCreateNestedManyWithoutAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
 
@@ -1291,6 +1328,7 @@ export type AgentCreateWithoutToChangesInput = {
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
 }
 
@@ -1315,6 +1353,7 @@ export type AgentUncheckedCreateWithoutToChangesInput = {
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
 }
 
@@ -1355,6 +1394,7 @@ export type AgentUpdateWithoutFromChangesInput = {
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUpdateManyWithoutAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
 
@@ -1379,6 +1419,7 @@ export type AgentUncheckedUpdateWithoutFromChangesInput = {
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedUpdateManyWithoutAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
 
@@ -1414,6 +1455,7 @@ export type AgentUpdateWithoutToChangesInput = {
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
 }
 
@@ -1438,6 +1480,7 @@ export type AgentUncheckedUpdateWithoutToChangesInput = {
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
 }
 
@@ -1461,6 +1504,7 @@ export type AgentCreateWithoutBankAccountsInput = {
   investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -1485,6 +1529,7 @@ export type AgentUncheckedCreateWithoutBankAccountsInput = {
   investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -1525,6 +1570,7 @@ export type AgentUpdateWithoutBankAccountsInput = {
   investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -1547,6 +1593,123 @@ export type AgentUncheckedUpdateWithoutBankAccountsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
   investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
+  commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedUpdateManyWithoutAgentNestedInput
+  fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
+  toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
+}
+
+export type AgentCreateWithoutRecoveriesInput = {
+  id?: string
+  fullName: string
+  country: string
+  experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
+  referralCode?: string | null
+  status?: $Enums.AgentStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutAgentInput
+  recruitedBy?: Prisma.AgentCreateNestedOneWithoutRecruitsInput
+  recruits?: Prisma.AgentCreateNestedManyWithoutRecruitedByInput
+  investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
+  bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
+  commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
+  toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
+}
+
+export type AgentUncheckedCreateWithoutRecoveriesInput = {
+  id?: string
+  userId: string
+  fullName: string
+  country: string
+  experienceNote?: string | null
+  businessName?: string | null
+  ssmNumber?: string | null
+  businessAddress?: string | null
+  rejectionReason?: string | null
+  referralCode?: string | null
+  recruitedByAgentId?: string | null
+  status?: $Enums.AgentStatus
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  recruits?: Prisma.AgentUncheckedCreateNestedManyWithoutRecruitedByInput
+  investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
+  bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
+  commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
+  toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
+}
+
+export type AgentCreateOrConnectWithoutRecoveriesInput = {
+  where: Prisma.AgentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AgentCreateWithoutRecoveriesInput, Prisma.AgentUncheckedCreateWithoutRecoveriesInput>
+}
+
+export type AgentUpsertWithoutRecoveriesInput = {
+  update: Prisma.XOR<Prisma.AgentUpdateWithoutRecoveriesInput, Prisma.AgentUncheckedUpdateWithoutRecoveriesInput>
+  create: Prisma.XOR<Prisma.AgentCreateWithoutRecoveriesInput, Prisma.AgentUncheckedCreateWithoutRecoveriesInput>
+  where?: Prisma.AgentWhereInput
+}
+
+export type AgentUpdateToOneWithWhereWithoutRecoveriesInput = {
+  where?: Prisma.AgentWhereInput
+  data: Prisma.XOR<Prisma.AgentUpdateWithoutRecoveriesInput, Prisma.AgentUncheckedUpdateWithoutRecoveriesInput>
+}
+
+export type AgentUpdateWithoutRecoveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutAgentNestedInput
+  recruitedBy?: Prisma.AgentUpdateOneWithoutRecruitsNestedInput
+  recruits?: Prisma.AgentUpdateManyWithoutRecruitedByNestedInput
+  investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
+  bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
+  commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
+  toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
+}
+
+export type AgentUncheckedUpdateWithoutRecoveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ssmNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referralCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recruitedByAgentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumAgentStatusFieldUpdateOperationsInput | $Enums.AgentStatus
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recruits?: Prisma.AgentUncheckedUpdateManyWithoutRecruitedByNestedInput
+  investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
+  bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
@@ -1573,6 +1736,7 @@ export type AgentCreateWithoutCommissionsInput = {
   investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -1597,6 +1761,7 @@ export type AgentUncheckedCreateWithoutCommissionsInput = {
   investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   sourcedCommissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutSourceAgentInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -1626,6 +1791,7 @@ export type AgentCreateWithoutSourcedCommissionsInput = {
   investors?: Prisma.InvestorCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionCreateNestedManyWithoutAgentInput
+  recoveries?: Prisma.CommissionRecoveryCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeCreateNestedManyWithoutToAgentInput
 }
@@ -1650,6 +1816,7 @@ export type AgentUncheckedCreateWithoutSourcedCommissionsInput = {
   investors?: Prisma.InvestorUncheckedCreateNestedManyWithoutAgentInput
   bankAccounts?: Prisma.BankAccountUncheckedCreateNestedManyWithoutAgentInput
   commissions?: Prisma.CommissionUncheckedCreateNestedManyWithoutAgentInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedCreateNestedManyWithoutAgentInput
   fromChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutFromAgentInput
   toChanges?: Prisma.AgentChangeUncheckedCreateNestedManyWithoutToAgentInput
 }
@@ -1690,6 +1857,7 @@ export type AgentUpdateWithoutCommissionsInput = {
   investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -1714,6 +1882,7 @@ export type AgentUncheckedUpdateWithoutCommissionsInput = {
   investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
@@ -1749,6 +1918,7 @@ export type AgentUpdateWithoutSourcedCommissionsInput = {
   investors?: Prisma.InvestorUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -1773,6 +1943,7 @@ export type AgentUncheckedUpdateWithoutSourcedCommissionsInput = {
   investors?: Prisma.InvestorUncheckedUpdateManyWithoutAgentNestedInput
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
@@ -1814,6 +1985,7 @@ export type AgentUpdateWithoutRecruitedByInput = {
   bankAccounts?: Prisma.BankAccountUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUpdateManyWithoutToAgentNestedInput
 }
@@ -1838,6 +2010,7 @@ export type AgentUncheckedUpdateWithoutRecruitedByInput = {
   bankAccounts?: Prisma.BankAccountUncheckedUpdateManyWithoutAgentNestedInput
   commissions?: Prisma.CommissionUncheckedUpdateManyWithoutAgentNestedInput
   sourcedCommissions?: Prisma.CommissionUncheckedUpdateManyWithoutSourceAgentNestedInput
+  recoveries?: Prisma.CommissionRecoveryUncheckedUpdateManyWithoutAgentNestedInput
   fromChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutFromAgentNestedInput
   toChanges?: Prisma.AgentChangeUncheckedUpdateManyWithoutToAgentNestedInput
 }
@@ -1870,6 +2043,7 @@ export type AgentCountOutputType = {
   bankAccounts: number
   commissions: number
   sourcedCommissions: number
+  recoveries: number
   fromChanges: number
   toChanges: number
 }
@@ -1880,6 +2054,7 @@ export type AgentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   bankAccounts?: boolean | AgentCountOutputTypeCountBankAccountsArgs
   commissions?: boolean | AgentCountOutputTypeCountCommissionsArgs
   sourcedCommissions?: boolean | AgentCountOutputTypeCountSourcedCommissionsArgs
+  recoveries?: boolean | AgentCountOutputTypeCountRecoveriesArgs
   fromChanges?: boolean | AgentCountOutputTypeCountFromChangesArgs
   toChanges?: boolean | AgentCountOutputTypeCountToChangesArgs
 }
@@ -1932,6 +2107,13 @@ export type AgentCountOutputTypeCountSourcedCommissionsArgs<ExtArgs extends runt
 /**
  * AgentCountOutputType without action
  */
+export type AgentCountOutputTypeCountRecoveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommissionRecoveryWhereInput
+}
+
+/**
+ * AgentCountOutputType without action
+ */
 export type AgentCountOutputTypeCountFromChangesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AgentChangeWhereInput
 }
@@ -1967,6 +2149,7 @@ export type AgentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   bankAccounts?: boolean | Prisma.Agent$bankAccountsArgs<ExtArgs>
   commissions?: boolean | Prisma.Agent$commissionsArgs<ExtArgs>
   sourcedCommissions?: boolean | Prisma.Agent$sourcedCommissionsArgs<ExtArgs>
+  recoveries?: boolean | Prisma.Agent$recoveriesArgs<ExtArgs>
   fromChanges?: boolean | Prisma.Agent$fromChangesArgs<ExtArgs>
   toChanges?: boolean | Prisma.Agent$toChangesArgs<ExtArgs>
   _count?: boolean | Prisma.AgentCountOutputTypeDefaultArgs<ExtArgs>
@@ -2039,6 +2222,7 @@ export type AgentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   bankAccounts?: boolean | Prisma.Agent$bankAccountsArgs<ExtArgs>
   commissions?: boolean | Prisma.Agent$commissionsArgs<ExtArgs>
   sourcedCommissions?: boolean | Prisma.Agent$sourcedCommissionsArgs<ExtArgs>
+  recoveries?: boolean | Prisma.Agent$recoveriesArgs<ExtArgs>
   fromChanges?: boolean | Prisma.Agent$fromChangesArgs<ExtArgs>
   toChanges?: boolean | Prisma.Agent$toChangesArgs<ExtArgs>
   _count?: boolean | Prisma.AgentCountOutputTypeDefaultArgs<ExtArgs>
@@ -2062,6 +2246,7 @@ export type $AgentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     bankAccounts: Prisma.$BankAccountPayload<ExtArgs>[]
     commissions: Prisma.$CommissionPayload<ExtArgs>[]
     sourcedCommissions: Prisma.$CommissionPayload<ExtArgs>[]
+    recoveries: Prisma.$CommissionRecoveryPayload<ExtArgs>[]
     fromChanges: Prisma.$AgentChangePayload<ExtArgs>[]
     toChanges: Prisma.$AgentChangePayload<ExtArgs>[]
   }
@@ -2482,6 +2667,7 @@ export interface Prisma__AgentClient<T, Null = never, ExtArgs extends runtime.Ty
   bankAccounts<T extends Prisma.Agent$bankAccountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$bankAccountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankAccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   commissions<T extends Prisma.Agent$commissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$commissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sourcedCommissions<T extends Prisma.Agent$sourcedCommissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$sourcedCommissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recoveries<T extends Prisma.Agent$recoveriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$recoveriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommissionRecoveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fromChanges<T extends Prisma.Agent$fromChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$fromChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgentChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   toChanges<T extends Prisma.Agent$toChangesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Agent$toChangesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgentChangePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -3065,6 +3251,30 @@ export type Agent$sourcedCommissionsArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.CommissionScalarFieldEnum | Prisma.CommissionScalarFieldEnum[]
+}
+
+/**
+ * Agent.recoveries
+ */
+export type Agent$recoveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CommissionRecovery
+   */
+  select?: Prisma.CommissionRecoverySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CommissionRecovery
+   */
+  omit?: Prisma.CommissionRecoveryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommissionRecoveryInclude<ExtArgs> | null
+  where?: Prisma.CommissionRecoveryWhereInput
+  orderBy?: Prisma.CommissionRecoveryOrderByWithRelationInput | Prisma.CommissionRecoveryOrderByWithRelationInput[]
+  cursor?: Prisma.CommissionRecoveryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommissionRecoveryScalarFieldEnum | Prisma.CommissionRecoveryScalarFieldEnum[]
 }
 
 /**

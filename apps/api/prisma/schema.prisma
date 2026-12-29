@@ -436,6 +436,7 @@ model Agent {
   bankAccounts  BankAccount[]
   commissions   Commission[]
   sourcedCommissions Commission[] @relation("commissionSource")
+  recoveries    CommissionRecovery[]
   fromChanges   AgentChange[] @relation("fromAgent")
   toChanges     AgentChange[] @relation("toAgent")
 }
@@ -856,6 +857,33 @@ model CommissionRule {
   createdAt   DateTime @default(now())
 }
 
+enum RecoveryStatus {
+  OPEN
+  RECOVERED
+  WAIVED
+}
+
+/** A commission was already paid when its investment was reversed. The Super Admin follows it up by hand. */
+model CommissionRecovery {
+  id             String         @id @default(uuid())
+  commissionId   String         @unique
+  commission     Commission     @relation(fields: [commissionId], references: [id])
+  investmentId   String
+  agentId        String
+  agent          Agent          @relation(fields: [agentId], references: [id])
+  amount         Decimal        @db.Decimal(18, 2)
+  reason         String
+  status         RecoveryStatus @default(OPEN)
+  recoveryReference String?
+  proofKey       String?
+  resolutionNote String?
+  resolvedById   String?
+  resolvedAt     DateTime?
+  createdAt      DateTime       @default(now())
+
+  @@index([status])
+}
+
 model Commission {
   id           String           @id @default(uuid())
   agentId      String
@@ -878,6 +906,8 @@ model Commission {
   reversalReason String?
   createdAt    DateTime         @default(now())
   updatedAt    DateTime         @updatedAt
+
+  recovery     CommissionRecovery?
 
   @@unique([investmentId, type])
   @@index([agentId])

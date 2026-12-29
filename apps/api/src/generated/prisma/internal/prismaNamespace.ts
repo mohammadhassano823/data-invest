@@ -425,6 +425,7 @@ export const ModelName = {
   LedgerLine: 'LedgerLine',
   BusinessCapitalMovement: 'BusinessCapitalMovement',
   CommissionRule: 'CommissionRule',
+  CommissionRecovery: 'CommissionRecovery',
   Commission: 'Commission',
   ShareCategory: 'ShareCategory',
   SharePriceHistory: 'SharePriceHistory',
@@ -468,7 +469,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "otpCode" | "legalDocument" | "consent" | "investor" | "agent" | "agentChange" | "privateNote" | "kycSubmission" | "kycDocument" | "bankAccount" | "paymentMethod" | "plan" | "planVersion" | "investment" | "statusHistory" | "returnSchedule" | "investmentLoss" | "profitReceipt" | "profitAllocation" | "deposit" | "withdrawal" | "ledgerAccount" | "journalEntry" | "ledgerLine" | "businessCapitalMovement" | "commissionRule" | "commission" | "shareCategory" | "sharePriceHistory" | "shareOrder" | "shareRegisterEntry" | "shareholding" | "dividend" | "dividendPayout" | "notification" | "notificationDelivery" | "deviceToken" | "announcement" | "supportTicket" | "ticketMessage" | "enquiry" | "websitePage" | "faq" | "banner" | "complianceDocument" | "setting" | "balanceCheck" | "auditLog" | "idempotencyKey" | "referenceCounter" | "monthlyReport" | "reconciliationRun" | "businessUnit" | "businessEntry"
+    modelProps: "user" | "session" | "otpCode" | "legalDocument" | "consent" | "investor" | "agent" | "agentChange" | "privateNote" | "kycSubmission" | "kycDocument" | "bankAccount" | "paymentMethod" | "plan" | "planVersion" | "investment" | "statusHistory" | "returnSchedule" | "investmentLoss" | "profitReceipt" | "profitAllocation" | "deposit" | "withdrawal" | "ledgerAccount" | "journalEntry" | "ledgerLine" | "businessCapitalMovement" | "commissionRule" | "commissionRecovery" | "commission" | "shareCategory" | "sharePriceHistory" | "shareOrder" | "shareRegisterEntry" | "shareholding" | "dividend" | "dividendPayout" | "notification" | "notificationDelivery" | "deviceToken" | "announcement" | "supportTicket" | "ticketMessage" | "enquiry" | "websitePage" | "faq" | "banner" | "complianceDocument" | "setting" | "balanceCheck" | "auditLog" | "idempotencyKey" | "referenceCounter" | "monthlyReport" | "reconciliationRun" | "businessUnit" | "businessEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2541,6 +2542,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CommissionRuleCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CommissionRuleCountAggregateOutputType> | number
+        }
+      }
+    }
+    CommissionRecovery: {
+      payload: Prisma.$CommissionRecoveryPayload<ExtArgs>
+      fields: Prisma.CommissionRecoveryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommissionRecoveryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommissionRecoveryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload>
+        }
+        findFirst: {
+          args: Prisma.CommissionRecoveryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommissionRecoveryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload>
+        }
+        findMany: {
+          args: Prisma.CommissionRecoveryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload>[]
+        }
+        create: {
+          args: Prisma.CommissionRecoveryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload>
+        }
+        createMany: {
+          args: Prisma.CommissionRecoveryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CommissionRecoveryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload>[]
+        }
+        delete: {
+          args: Prisma.CommissionRecoveryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload>
+        }
+        update: {
+          args: Prisma.CommissionRecoveryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommissionRecoveryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommissionRecoveryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CommissionRecoveryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload>[]
+        }
+        upsert: {
+          args: Prisma.CommissionRecoveryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommissionRecoveryPayload>
+        }
+        aggregate: {
+          args: Prisma.CommissionRecoveryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommissionRecovery>
+        }
+        groupBy: {
+          args: Prisma.CommissionRecoveryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionRecoveryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommissionRecoveryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommissionRecoveryCountAggregateOutputType> | number
         }
       }
     }
@@ -5137,6 +5212,25 @@ export const CommissionRuleScalarFieldEnum = {
 export type CommissionRuleScalarFieldEnum = (typeof CommissionRuleScalarFieldEnum)[keyof typeof CommissionRuleScalarFieldEnum]
 
 
+export const CommissionRecoveryScalarFieldEnum = {
+  id: 'id',
+  commissionId: 'commissionId',
+  investmentId: 'investmentId',
+  agentId: 'agentId',
+  amount: 'amount',
+  reason: 'reason',
+  status: 'status',
+  recoveryReference: 'recoveryReference',
+  proofKey: 'proofKey',
+  resolutionNote: 'resolutionNote',
+  resolvedById: 'resolvedById',
+  resolvedAt: 'resolvedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CommissionRecoveryScalarFieldEnum = (typeof CommissionRecoveryScalarFieldEnum)[keyof typeof CommissionRecoveryScalarFieldEnum]
+
+
 export const CommissionScalarFieldEnum = {
   id: 'id',
   agentId: 'agentId',
@@ -6043,6 +6137,20 @@ export type ListEnumCommissionTypeFieldRefInput<$PrismaModel> = FieldRefInputTyp
 
 
 /**
+ * Reference to a field of type 'RecoveryStatus'
+ */
+export type EnumRecoveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RecoveryStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'RecoveryStatus[]'
+ */
+export type ListEnumRecoveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RecoveryStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'CommissionStatus'
  */
 export type EnumCommissionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommissionStatus'>
@@ -6346,6 +6454,7 @@ export type GlobalOmitConfig = {
   ledgerLine?: Prisma.LedgerLineOmit
   businessCapitalMovement?: Prisma.BusinessCapitalMovementOmit
   commissionRule?: Prisma.CommissionRuleOmit
+  commissionRecovery?: Prisma.CommissionRecoveryOmit
   commission?: Prisma.CommissionOmit
   shareCategory?: Prisma.ShareCategoryOmit
   sharePriceHistory?: Prisma.SharePriceHistoryOmit

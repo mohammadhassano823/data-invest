@@ -19,7 +19,7 @@ class ContactDto {
   @IsOptional() @IsString() @MaxLength(30) phone?: string;
   @IsString() @MinLength(10) @MaxLength(4000) message!: string;
   @IsOptional() @IsString() @MaxLength(200) website?: string; // hidden field: only bots fill it
-  @IsOptional() @Type(() => Number) @IsInt() openedAt?: number;
+  @IsOptional() @IsString() @MaxLength(200) token?: string; // given by GET /public/contact-token when the form opens
 }
 class PageDto {
   @IsString() @MinLength(2) @MaxLength(150) title!: string;
@@ -84,6 +84,7 @@ export class PublicContentController {
     if (!TYPES.includes(t as LegalType)) throw new BadRequestException({ code: 'VALIDATION', message: 'Unknown document.' });
     return this.c.publicLegal(t as LegalType);
   }
+  @Public() @Throttle({ default: { limit: 20, ttl: 60_000 } }) @Get('contact-token') contactToken() { return this.c.contactToken(); }
   @Public() @Throttle({ default: { limit: 5, ttl: 60_000 } }) @Post('contact') @HttpCode(200) contact(@Body() d: ContactDto) { return this.c.enquire(d); }
 }
 
