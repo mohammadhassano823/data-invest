@@ -245,12 +245,21 @@ describe('registration needs an agent code', () => {
     expect(await prisma.user.count({ where: { email: 'aisha@example.com' } })).toBe(0);
   });
 
+  it('lets a person who says no agent referred them register without a code, with no agent linked', async () => {
+    await turnOn();
+    await http().post('/api/auth/register').send(reg({ noAgent: true })).expect(201);
+    const inv = await prisma.investor.findFirstOrThrow({ where: { user: { email: 'aisha@example.com' } } });
+    expect(inv.agentId).toBeNull();
+  });
+
   it('registers with a valid code (any letter case) and links the investor to that agent', async () => {
     await turnOn();
     const a = await makeAgent('AGOK1234');
     await http().post('/api/auth/register').send(reg({ referralCode: ' agok1234 ' })).expect(201);
     const inv = await prisma.investor.findFirstOrThrow({ where: { user: { email: 'aisha@example.com' } } });
     expect(inv.agentId).toBe(a.agent!.id);
+    const note = await prisma.notification.findFirst({ where: { userId: a.id, title: 'New customer registered with your code' } });
+    expect(note?.message).toContain('Aisha');
     const cfg = (await http().get('/api/public/app-config').expect(200)).body;
     expect(cfg.requireAgentCode).toBe(true);
   });

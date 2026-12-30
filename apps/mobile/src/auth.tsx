@@ -3,7 +3,8 @@ import { registerPush } from './push';
 import { clearTokens, get, loadTokens, post, saveTokens, setLoggedOutHandler } from './api';
 
 type Me = { email?: string; role?: string; investor?: { fullName?: string; kycStatus?: string } | null } | null;
-type Ctx = { ready: boolean; signedIn: boolean; me: Me; login: (email: string, password: string) => Promise<void>; logout: () => Promise<void>; reload: () => Promise<void> };
+export type LoginStep = 'DONE' | 'OTP' | 'TOTP';
+type Ctx = { ready: boolean; signedIn: boolean; me: Me; login: (email: string, password: string, totp?: string) => Promise<LoginStep>; verifyOtp: (email: string, code: string) => Promise<void>; logout: () => Promise<void>; reload: () => Promise<void> };
 const AuthCtx = createContext<Ctx>(null as never);
 export const useAuth = () => useContext(AuthCtx);
 
@@ -21,9 +22,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     (async () => { if (await loadTokens()) await reload(); setReady(true); })();
   }, [reload]);
 
-  const login = useCallback(async (email: string, password: string) => {
-    const t = await post('/auth/login', { email, password });
-    if (t.role && t.role !== 'INVESTOR') throw new Error('This app is for investors. Please use the website for other accounts.');
+  const login = useCallback(async (email: string, password: string, totp?: string): Promise<LoginStep> => {
+    const t = await post('/auth/login', totp ? { email, password, totp } : { email, password });
+    if (t.totpRequired) return 'TOTP';
+    if (t.otpRequired) return 'OTP';
+    await saveTokens(t.accessToken, t.refreshToken);
+    await reload();
+    return 'DONE';
+  }, [reload]);
+
+  const verifyOtp = useCallback(async (email: string, code: string) => {
+    const t = await post('/auth/login/verify-otp', { email, code });
     await saveTokens(t.accessToken, t.refreshToken);
     await reload();
   }, [reload]);
@@ -33,6 +42,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await clearTokens(); setSignedIn(false); setMe(null);
   }, []);
 
-  const value = useMemo(() => ({ ready, signedIn, me, login, logout, reload }), [ready, signedIn, me, login, logout, reload]);
+  const value = useMemo(() => ({ ready, signedIn, me, login, verifyOtp, logout, reload }), [ready, signedIn, me, login, verifyOtp, logout, reload]);
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
 }

@@ -44,7 +44,7 @@ export default function Wallet() {
       </div>
       <div className="toolbar">
         <Link href="/investor/deposit" className="btn btn-gold">Deposit</Link>
-        <Link href="/investor/withdraw" className="btn">Withdraw</Link>
+        <Link href="/investor/withdraw" className="btn btn-navy" style={{ background: '#071B3D', color: '#fff' }}>Withdraw</Link>
         <button className="btn" onClick={() => download(`/investor/wallet/history.csv?${qs(1).replace('page=1', '')}`, 'wallet-history.csv').catch((e) => setError(e.message))}>Download history</button>
       </div>
       <section className="panel">

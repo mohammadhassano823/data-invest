@@ -83,8 +83,8 @@ export class AuthService {
     let agentId: string | null = null;
     let referralNote: string | null = null;
     const codeRequired = await this.settings.get('registration.requireAgentCode');
-    if (codeRequired && !dto.referralCode?.trim()) {
-      throw new BadRequestException({ code: 'AGENT_CODE_REQUIRED', field: 'referralCode', message: 'You need a registration code from your agent to sign up.' });
+    if (codeRequired && !dto.referralCode?.trim() && dto.noAgent !== true) {
+      throw new BadRequestException({ code: 'AGENT_CODE_REQUIRED', field: 'referralCode', message: 'Please enter your agent\'s registration code, or choose that no agent referred you.' });
     }
     if (dto.referralCode) {
       const agent = await this.prisma.agent.findFirst({
@@ -118,6 +118,7 @@ export class AuthService {
     });
 
     await this.audit.log({ actorId: user.id, actorRole: 'INVESTOR', action: 'AUTH_REGISTER', recordType: 'User', recordId: user.id, ipAddress: ctx.ip });
+    if (agentId) await this.tellAgent(agentId, 'New customer registered with your code', `${dto.fullName} created an account using your registration code.`, '/agent/investors');
     const otp = await this.otp.issue({ purpose: 'EMAIL_VERIFY', email: user.email, userId: user.id });
     return { message: 'Account created. Enter the 6-digit code we emailed you to verify your email.', referralNote, ...otp };
   }
@@ -147,6 +148,7 @@ export class AuthService {
       return u;
     });
     await this.audit.log({ actorId: user.id, actorRole: 'AGENT', action: 'AGENT_APPLIED', recordType: 'User', recordId: user.id, newValue: recruiterId ? { recruiter: recruiterId } : undefined, ipAddress: ctx.ip });
+    if (recruiterId) await this.tellAgent(recruiterId, 'An agent applied with your code', `${dto.fullName} applied to become an agent using your registration code.`, '/agent/referral');
     const otp = await this.otp.issue({ purpose: 'EMAIL_VERIFY', email: user.email, userId: user.id });
     return { message: 'Application received. Verify your email, then wait for admin approval.', ...otp };
   }
@@ -364,6 +366,14 @@ export class AuthService {
     await this.audit.log({ actorId: userId, actorRole: user.role, action: 'AUTH_PASSWORD_CHANGED', recordType: 'User', recordId: userId, ipAddress: ctx.ip });
     await this.notifySecurity(userId, 'Your password was changed', 'Your password was changed and your other devices were logged out. If this was not you, contact support right away.');
     return { message: 'Password changed. Your other devices have been logged out.' };
+  }
+
+  // Tell an agent about a sign-up or application that used their code. A failure here must never block the sign-up.
+  private async tellAgent(agentId: string, title: string, message: string, link: string) {
+    try {
+      const a = await this.prisma.agent.findUnique({ where: { id: agentId }, select: { userId: true } });
+      if (a) await this.notifications.notify({ userId: a.userId, type: 'SYSTEM', title, message, link, push: true });
+    } catch { /* ignore */ }
   }
 
   private notifySecurity(userId: string, title: string, message: string) {

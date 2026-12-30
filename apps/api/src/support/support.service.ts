@@ -48,7 +48,17 @@ export class SupportService {
       await this.audit.log({ actorId: userId, action: d.category === 'COMPLAINT' ? 'COMPLAINT_OPENED' : 'TICKET_OPENED', recordType: 'SupportTicket', recordId: ticket.id }, tx);
       return ticket;
     });
-    return { ...this.view(t), message: d.category === 'COMPLAINT' ? `Your complaint ${t.reference} was received. We will answer within ${days} days.` : `Your request ${t.reference} was received.` };
+    // Tell the person who wrote, and tell every Super Admin (portal, email and phone push).
+    const who = await this.prisma.user.findUnique({ where: { id: userId }, select: { email: true, role: true, investor: { select: { fullName: true } }, agent: { select: { fullName: true } } } });
+    const name = who?.investor?.fullName ?? who?.agent?.fullName ?? who?.email ?? 'there';
+    const kind = d.category === 'COMPLAINT' ? 'complaint' : 'request';
+    const reply = `Hello ${name}, your ${kind} ${t.reference} has been received and is in the queue. Our company will contact you as soon as possible.`;
+    try {
+      await this.notes.notify({ userId, type: 'SUPPORT', title: `Your ${kind} ${t.reference} is in the queue`, message: reply, link: '/support', push: true });
+      const admins = await this.prisma.user.findMany({ where: { role: 'SUPER_ADMIN', status: 'ACTIVE' }, select: { id: true } });
+      for (const u of admins) await this.notes.notify({ userId: u.id, type: 'SUPPORT', title: `New ${kind} ${t.reference}`, message: `${name} (${who?.email ?? ''}, ${who?.role ?? ''}) wrote: ${d.subject}. Please open it in the admin portal and reply.`, link: '/admin/support', push: true });
+    } catch { /* a notification problem must never lose the complaint itself */ }
+    return { ...this.view(t), message: reply };
   }
 
   async mine(userId: string) { return (await this.prisma.supportTicket.findMany({ where: { userId }, orderBy: { updatedAt: 'desc' }, take: 100 })).map((t) => this.view(t)); }
@@ -68,7 +78,11 @@ export class SupportService {
       await tx.supportTicket.update({ where: { id: ticketId }, data: { status: asAdmin ? 'ANSWERED' : 'OPEN' } });
       if (asAdmin) {
         await this.audit.log({ actorId: author.id, actorRole: author.role, action: 'TICKET_ANSWERED', recordType: 'SupportTicket', recordId: ticketId }, tx);
-        await this.notes.notify({ userId: t.userId, type: 'SUPPORT', title: `Reply to ${t.reference}`, message: message.slice(0, 200), link: '/support' }, tx);
+        await this.notes.notify({ userId: t.userId, type: 'SUPPORT', title: `Reply to ${t.reference}`, message: message.slice(0, 200), link: '/support', push: true }, tx);
+      } else {
+        // The person answered back: every Super Admin is told, so nothing waits unseen.
+        const admins = await tx.user.findMany({ where: { role: 'SUPER_ADMIN', status: 'ACTIVE' }, select: { id: true } });
+        for (const u of admins) await this.notes.notify({ userId: u.id, type: 'SUPPORT', title: `New reply on ${t.reference}`, message: message.slice(0, 200), link: '/admin/support', push: true }, tx);
       }
     });
     return { ok: true };

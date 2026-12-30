@@ -7,8 +7,6 @@ export default function SiteBanner() {
   if (!site) return null;
   return (
     <>
-      {site.testMode ? <div className="strip strip-test">TEST MODE: this is not the live service. No real money is handled and all data is test data.</div> : null}
-      {!site.realMoneyOpen && !site.testMode ? <div className="strip strip-info">Our service is not open for deposits and investments yet.</div> : null}
       {site.maintenanceNotice ? <div className="strip strip-warn">{site.maintenanceNotice}</div> : null}
     </>
   );

@@ -1,24 +1,34 @@
 import { router } from 'expo-router';
+import { Pressable, Text, View } from 'react-native';
 import { useAuth } from '../../src/auth';
-import { Button, Card, H1, P, Row, Screen } from '../../src/ui';
+import { C } from '../../src/theme';
+import { Badge, Button, Card, P, Screen } from '../../src/ui';
+
+const MENU: [string, string][] = [
+  ['Personal details', '/profile-edit'], ['Identity verification', '/kyc'], ['Bank accounts', '/bank'], ['Security and login', '/security'],
+  ['Notifications', '/notifications'], ['Profit and loss', '/portfolio'], ['Business reports', '/reports'], ['Help and support', '/support'],
+];
 
 export default function Profile() {
   const { me, logout } = useAuth();
+  const name = me?.investor?.fullName ?? '';
+  const initials = name.split(' ').filter(Boolean).slice(0, 2).map((s) => s[0]?.toUpperCase()).join('') || 'DI';
+  const kyc = (me?.investor?.kycStatus ?? '').replace(/_/g, ' ');
   return (
     <Screen>
-      <H1>Profile</H1>
-      <Card>
-        <Row a="Name" b={me?.investor?.fullName ?? '—'} />
-        <Row a="Email" b={me?.email ?? '—'} />
-        <Row a="Identity check" b={(me?.investor?.kycStatus ?? '—').replace(/_/g, ' ')} />
+      <View style={{ alignItems: 'center', gap: 6, marginTop: 6 }}>
+        <View style={{ width: 76, height: 76, borderRadius: 38, backgroundColor: C.gold, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 28, fontWeight: '900', color: C.navy }}>{initials}</Text></View>
+        <Text style={{ fontSize: 22, fontWeight: '800', color: C.navy }}>{name || 'My profile'}</Text>
+        <Text style={{ color: C.steel }}>{me?.email ?? ''}</Text>
+        {kyc ? <Badge text={me?.investor?.kycStatus === 'APPROVED' ? 'VERIFIED' : kyc} /> : null}
+      </View>
+      <Card style={{ padding: 4, gap: 0 }}>
+        {MENU.map(([label, href], i) => (
+          <Pressable key={label} accessibilityRole="button" onPress={() => router.push(href as never)} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 15, paddingHorizontal: 14, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
+            <Text style={{ color: C.navy, fontWeight: '600', fontSize: 15 }}>{label}</Text><Text style={{ color: C.steel }}>›</Text>
+          </Pressable>
+        ))}
       </Card>
-      <Button title="My details and notifications" kind="ghost" onPress={() => router.push('/profile-edit')} />
-      <Button title="Profit and loss" kind="gold" onPress={() => router.push('/portfolio')} />
-      <Button title="Notifications" kind="ghost" onPress={() => router.push('/notifications')} />
-      <Button title="Business reports" kind="ghost" onPress={() => router.push('/reports')} />
-      <Button title="Help and complaints" kind="ghost" onPress={() => router.push('/support')} />
-      <Button title="Security and sessions" kind="ghost" onPress={() => router.push('/security')} />
-      <Button title="Identity check" kind="ghost" onPress={() => router.push('/kyc')} />
       <P dim>Returns are not guaranteed. Investing involves risk.</P>
       <Button title="Log out" kind="ghost" onPress={logout} />
     </Screen>

@@ -32,6 +32,7 @@ export default function Agent() {
       ) : null}
       {ok ? (
         <div className="page-stack">
+          <section className="panel" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}><div><span style={{ opacity: 0.7 }}>Your registration code (give it to your customers)</span><div style={{ fontSize: 28, fontWeight: 800, letterSpacing: 2 }}>{p.data?.referralCode ?? '—'}</div></div><button className="btn btn-gold" onClick={() => { void navigator.clipboard.writeText(p.data?.referralCode ?? ''); setDone('Registration code copied.'); }}>Copy code</button></section>
           <div className="toolbar"><button className="btn btn-gold" onClick={() => { void navigator.clipboard.writeText(link); setDone('Referral link copied.'); }}>Copy referral link</button><Link href="/agent/investors" className="btn">View customers</Link></div>
           <div className="cards c4">
             <div className="kpi t-blue"><div><b>{d?.customers ?? '—'}</b><span>Total customers</span></div></div>

@@ -1,3 +1,4 @@
+import BackButton from '@/components/BackButton';
 import SiteHeader from '@/components/SiteHeader';
 
 export default function PageHero({ title, subtitle, crumb }: { title: string; subtitle: string; crumb: string }) {
@@ -5,6 +6,7 @@ export default function PageHero({ title, subtitle, crumb }: { title: string; su
     <section className="page-hero">
       <SiteHeader />
       <div className="page-hero-body">
+        <BackButton />
         <div className="crumb">Home / {crumb}</div>
         <h1>{title}</h1>
         <p>{subtitle}</p>

@@ -16,6 +16,7 @@ export class RegisterDto {
   @IsString() @MaxLength(128) password!: string;
   @IsString() confirmPassword!: string;
   @IsOptional() @trim() @IsString() @MaxLength(32) referralCode?: string;
+  @IsOptional() @IsBoolean() noAgent?: boolean;
   @IsBoolean() acceptTerms!: boolean;
   @IsBoolean() acceptPrivacy!: boolean;
   @IsBoolean() acceptRisk!: boolean;

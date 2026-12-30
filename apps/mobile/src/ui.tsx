@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { C, R } from './theme';
 
@@ -7,7 +7,9 @@ export function Screen({ children, scroll = true, pad = true }: { children: Reac
   const inner = <View style={pad ? { padding: 20, gap: 14 } : undefined}>{children}</View>;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top']}>
-      {scroll ? <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 40 }}>{inner}</ScrollView> : inner}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
+        {scroll ? <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingBottom: 120 }}>{inner}</ScrollView> : inner}
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -15,12 +17,12 @@ export function Screen({ children, scroll = true, pad = true }: { children: Reac
 export const H1 = ({ children }: { children: ReactNode }) => <Text style={{ fontSize: 26, fontWeight: '800', color: C.navy }}>{children}</Text>;
 export const P = ({ children, dim = false }: { children: ReactNode; dim?: boolean }) => <Text style={{ fontSize: 15, lineHeight: 22, color: dim ? C.steel : C.ink }}>{children}</Text>;
 
-export function Button({ title, onPress, kind = 'primary', busy = false, disabled = false, style }: { title: string; onPress: () => void; kind?: 'primary' | 'gold' | 'ghost'; busy?: boolean; disabled?: boolean; style?: ViewStyle }) {
+export function Button({ title, onPress, kind = 'primary', busy = false, disabled = false, style, textColor }: { title: string; onPress: () => void; kind?: 'primary' | 'gold' | 'ghost'; busy?: boolean; disabled?: boolean; style?: ViewStyle; textColor?: string }) {
   const bg = kind === 'primary' ? C.royal : kind === 'gold' ? C.gold : 'transparent';
-  const fg = kind === 'gold' ? C.navy : kind === 'ghost' ? C.royal : C.white;
+  const fg = textColor ?? (kind === 'gold' ? C.navy : kind === 'ghost' ? C.royal : C.white);
   return (
     <Pressable accessibilityRole="button" disabled={busy || disabled} onPress={onPress}
-      style={[{ backgroundColor: bg, borderRadius: R.btn, paddingVertical: 15, alignItems: 'center', opacity: busy || disabled ? 0.6 : 1, borderWidth: kind === 'ghost' ? 1 : 0, borderColor: C.line }, style]}>
+      style={[{ backgroundColor: bg, borderRadius: 14, paddingVertical: 16, alignItems: 'center', opacity: busy || disabled ? 0.6 : 1, borderWidth: kind === 'ghost' ? 1 : 0, borderColor: C.line }, kind === 'gold' ? { shadowColor: '#F59E0B', shadowOpacity: 0.35, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 4 } : null, style]}>
       {busy ? <ActivityIndicator color={fg} /> : <Text style={{ color: fg, fontWeight: '700', fontSize: 16 }}>{title}</Text>}
     </Pressable>
   );
@@ -32,14 +34,14 @@ export function Field({ label, error, ...rest }: TextInputProps & { label: strin
     <View style={{ gap: 6 }}>
       <Text style={{ fontWeight: '600', color: C.navy }}>{label}</Text>
       <TextInput {...rest} onFocus={() => setFocus(true)} onBlur={() => setFocus(false)} placeholderTextColor="#94A3B8"
-        style={{ backgroundColor: C.white, borderWidth: 1.5, borderColor: error ? C.danger : focus ? C.electric : C.line, borderRadius: R.btn, paddingHorizontal: 14, paddingVertical: 13, fontSize: 16, color: C.ink }} />
+        style={{ backgroundColor: C.white, borderWidth: 1.5, borderColor: error ? C.danger : focus ? C.electric : C.line, borderRadius: R.btn, paddingHorizontal: 16, paddingVertical: 14, fontSize: 16, color: C.ink }} />
       {error ? <Text style={{ color: C.danger, fontSize: 13 }}>{error}</Text> : null}
     </View>
   );
 }
 
 export const Card = ({ children, style }: { children: ReactNode; style?: ViewStyle }) => (
-  <View style={[{ backgroundColor: C.white, borderRadius: R.card, padding: 16, gap: 8, borderWidth: 1, borderColor: C.line }, style]}>{children}</View>
+  <View style={[{ backgroundColor: C.white, borderRadius: 18, padding: 16, gap: 8, borderWidth: 1, borderColor: C.line, shadowColor: '#071B3D', shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 }, style]}>{children}</View>
 );
 
 export const ErrorText = ({ children }: { children?: string | null }) => (children ? <Text style={{ color: C.danger, fontSize: 14 }}>{children}</Text> : null);

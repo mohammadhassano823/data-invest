@@ -26,6 +26,11 @@ export default function DashboardShell({
   const loadBell = useCallback(async () => { try { setBell(await get('/notifications')); } catch { /* ignore */ } }, []);
   useEffect(() => { if (!me) return; void loadBell(); const t = setInterval(loadBell, 30_000); return () => clearInterval(t); }, [me, loadBell]);
 
+  // An investor must send their identity first. Until then only the identity page, help and logout are open.
+  const kyc = (me as { investor?: { kycStatus?: string } | null } | null)?.investor?.kycStatus;
+  const mustVerify = me?.role === 'INVESTOR' && (kyc === 'NOT_SUBMITTED' || kyc === 'RESUBMISSION_REQUIRED' || kyc === 'REJECTED');
+  useEffect(() => { if (mustVerify && !/^\/investor\/(kyc|notifications)/.test(path)) router.replace('/investor/kyc'); }, [mustVerify, path, router]);
+
   const staff = me?.role === 'SUPER_ADMIN' || me?.role === 'AUDITOR';
   useEffect(() => {
     if (!staff) return;

@@ -6,6 +6,7 @@ import { post } from '@/lib/api';
 import { homeFor, useAuth } from '@/lib/auth';
 import { Icon } from './Icons';
 import { LogoMark } from './Logo';
+import BackButton from './BackButton';
 
 const msg = (e: unknown) => (e instanceof Error ? e.message : 'Something went wrong. Please try again.');
 
@@ -13,7 +14,8 @@ function Card({ title, sub, children, size = 56 }: { title: string; sub: string;
   return (
     <main className="login-wrap">
       <div className="login-card">
-        <div style={{ display: 'grid', placeItems: 'center' }}><LogoMark size={size} /></div>
+        <div style={{ textAlign: 'left' }}><BackButton className="back-btn dark" /></div>
+        <Link href="/" aria-label="Go to the home page" style={{ display: 'grid', placeItems: 'center' }}><LogoMark size={size} /></Link>
         <div style={{ fontSize: 28, fontWeight: 800, marginTop: 6, letterSpacing: -0.5 }}>DataInvest</div>
         <h1>{title}</h1>
         <div className="sub">{sub}</div>
@@ -84,10 +86,11 @@ export function RegisterForm() {
   const { login } = useAuth();
   const router = useRouter();
   const [f, setF] = useState({ fullName: '', email: '', phone: '+60', password: '', confirmPassword: '', referralCode: '' });
+  const [viaAgent, setViaAgent] = useState<'' | 'yes' | 'no'>('');
   const [agree, setAgree] = useState(false);
   const [code, setCode] = useState('');
   const [step, setStep] = useState<'form' | 'code'>('form');
-  useEffect(() => { const r = new URLSearchParams(window.location.search).get('ref'); if (r) setF((o) => ({ ...o, referralCode: r.toUpperCase().slice(0, 20) })); }, []);
+  useEffect(() => { const r = new URLSearchParams(window.location.search).get('ref'); if (r) { setViaAgent('yes'); setF((o) => ({ ...o, referralCode: r.toUpperCase().slice(0, 20) })); } }, []);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -97,7 +100,7 @@ export function RegisterForm() {
   async function create(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setError(null);
     try {
-      await post('/auth/register', { ...f, email, referralCode: f.referralCode.trim().toUpperCase() || undefined, country: 'MY', acceptTerms: agree, acceptPrivacy: agree, acceptRisk: agree });
+      await post('/auth/register', { ...f, email, referralCode: viaAgent === 'yes' ? (f.referralCode.trim().toUpperCase() || undefined) : undefined, noAgent: viaAgent === 'no' ? true : undefined, country: 'MY', acceptTerms: agree, acceptPrivacy: agree, acceptRisk: agree });
       setStep('code');
     } catch (err) { setError(msg(err)); } finally { setBusy(false); }
   }
@@ -134,12 +137,17 @@ export function RegisterForm() {
         <label className="field"><Icon name="phone" size={18} /><input type="tel" placeholder="Phone, e.g. +60123456789" aria-label="Phone number" value={f.phone} onChange={set('phone')} autoComplete="tel" required /></label>
         <label className="field"><Icon name="lock" size={18} /><input type="password" placeholder="Password" aria-label="Password" value={f.password} onChange={set('password')} autoComplete="new-password" required /></label>
         <label className="field"><Icon name="lock" size={18} /><input type="password" placeholder="Confirm password" aria-label="Confirm password" value={f.confirmPassword} onChange={set('confirmPassword')} autoComplete="new-password" required /></label>
-        <label className="field"><Icon name="share" size={18} /><input placeholder="Registration code from your agent" aria-label="Registration code from your agent" required value={f.referralCode} onChange={set('referralCode')} /></label>
+        <fieldset className="agent-choice" style={{ border: 0, padding: 0, margin: 0 }}>
+          <legend style={{ fontWeight: 600, marginBottom: 6 }}>Did an agent refer you?</legend>
+          <label className="agree" style={{ marginRight: 18 }}><input type="radio" name="viaAgent" checked={viaAgent === 'yes'} onChange={() => setViaAgent('yes')} /><span>Yes, I have an agent code</span></label>
+          <label className="agree"><input type="radio" name="viaAgent" checked={viaAgent === 'no'} onChange={() => setViaAgent('no')} /><span>No agent</span></label>
+        </fieldset>
+        {viaAgent === 'yes' ? <label className="field"><Icon name="share" size={18} /><input placeholder="Registration code from your agent" aria-label="Registration code from your agent" required value={f.referralCode} onChange={set('referralCode')} /></label> : null}
         <div className="row-between" style={{ justifyContent: 'flex-start' }}>
           <label className="agree"><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} /><span>I accept the <Link href="/terms">Terms</Link>, the <Link href="/privacy">Privacy Policy</Link> and the <Link href="/risk-disclosure">Risk Disclosure</Link>. I understand returns are not guaranteed.</span></label>
         </div>
         <Err>{error}</Err>
-        <button className="btn btn-gold btn-block" disabled={busy || !agree} type="submit">{busy ? 'Please wait…' : 'Create Account'}</button>
+        <button className="btn btn-gold btn-block" disabled={busy || !agree || !viaAgent || (viaAgent === 'yes' && !f.referralCode.trim())} type="submit">{busy ? 'Please wait…' : 'Create Account'}</button>
       </form>
       <div className="foot">Already have an account? <Link href="/login">Login</Link></div>
     </Card>
