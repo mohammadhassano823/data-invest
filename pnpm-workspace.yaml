@@ -5,6 +5,7 @@ packages:
 
 allowBuilds:
   "@embedded-postgres/windows-x64": true
+  "@embedded-postgres/linux-x64": false
   "@prisma/client": true
   "@prisma/engines": true
   "@swc/core": true
