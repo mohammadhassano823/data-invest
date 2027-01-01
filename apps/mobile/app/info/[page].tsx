@@ -6,7 +6,7 @@ import { C } from '../../src/theme';
 import { Button, Card, ErrorText, H1, P, Screen } from '../../src/ui';
 
 const ABOUT = [
-  ['Who we are', 'DataInvest is an investment platform built around a data-centre business. You choose a plan, we put the money to work, and you are paid on a date that is fixed on day one.'],
+  ['Who we are', 'DataNexaPro is an investment platform built around a data-centre business. You choose a plan, we put the money to work, and you are paid on a date that is fixed on day one.'],
   ['Why we are different', 'Investing should never feel like guessing. Every plan shows the full picture up front, and every number you see comes from our records, not from a sales page.'],
   ['Safety first', 'Your money and your information are protected by strict checks, locked records and a full history of important actions.'],
   ['Clear terms', 'Before you invest you see your amount, your profit, the total and the date. Those figures are saved and never change.'],

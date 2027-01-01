@@ -3,7 +3,7 @@ import PageHero from '@/components/PageHero';
 import PlanCards from '@/components/PlanCards';
 import SiteFooter from '@/components/SiteFooter';
 
-export const metadata = { title: 'Investment Plans – DataInvest' };
+export const metadata = { title: 'Investment Plans – DataNexaPro' };
 
 export default function Plans() {
   return (

@@ -2,7 +2,7 @@
   "name": "datainvest",
   "private": true,
   "version": "0.1.0",
-  "description": "DataInvest investment platform monorepo",
+  "description": "DataNexaPro investment platform monorepo",
   "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=22"

@@ -16,7 +16,7 @@ export default function Welcome() {
               <View style={{ backgroundColor: C.gold, borderRadius: 16, width: 64, height: 64, alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ color: C.navy, fontWeight: '900', fontSize: 26 }}>DI</Text>
               </View>
-              <Text style={{ color: C.white, fontSize: 34, fontWeight: '900' }}>DataInvest</Text>
+              <Text style={{ color: C.white, fontSize: 34, fontWeight: '900' }}>DataNexaPro</Text>
               <Text style={{ color: '#DCE6F7', fontSize: 16, textAlign: 'center' }}>Invest in a data centre business.{'\n'}See every term before you confirm.</Text>
             </View>
             <Button title="Get Started" kind="gold" onPress={() => router.push('/register')} />

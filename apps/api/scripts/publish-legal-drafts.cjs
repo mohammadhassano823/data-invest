@@ -33,7 +33,7 @@ const toText = (d) => {
   await c.connect();
   for (const [type, slug] of Object.entries(MAP)) {
     const live = (await c.query(`SELECT id, version, text FROM "LegalDocument" WHERE type = $1::"LegalDocType" AND status = 'PUBLISHED' ORDER BY version DESC LIMIT 1`, [type])).rows[0];
-    if (live && !/^TEST /.test(live.text)) { console.log(type, 'v' + live.version, 'is already real text: left alone'); continue; }
+    if (live && !/^TEST /.test(live.text) && !/DataInvest/.test(live.text)) { console.log(type, 'v' + live.version, 'is already real text: left alone'); continue; }
     const max = (await c.query(`SELECT COALESCE(MAX(version),0) v FROM "LegalDocument" WHERE type = $1::"LegalDocType"`, [type])).rows[0].v;
     const d = LEGAL[slug];
     const id = require('node:crypto').randomUUID();

@@ -13,7 +13,7 @@ export default function Logo({ size = 34, dark = false }: { size?: number; dark?
   return (
     <span className="logo" style={{ color: dark ? '#071B3D' : '#fff' }}>
       <LogoMark size={size} />
-      <span style={{ fontSize: size * 0.72 }}>DataInvest</span>
+      <span style={{ fontSize: size * 0.72 }}>DataNexaPro</span>
     </span>
   );
 }

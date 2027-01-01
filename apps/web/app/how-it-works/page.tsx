@@ -3,7 +3,7 @@ import PageHero from '@/components/PageHero';
 import SiteFooter from '@/components/SiteFooter';
 import CmsSections from '@/components/site/CmsSections';
 
-export const metadata = { title: 'How It Works – DataInvest' };
+export const metadata = { title: 'How It Works – DataNexaPro' };
 
 const steps = [
   ['Register', 'Create an account with your name, email and phone, and accept the terms, privacy policy and risk disclosure. Confirm your email with a code.'],

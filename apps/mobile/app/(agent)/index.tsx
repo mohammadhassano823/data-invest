@@ -12,7 +12,7 @@ type Sum = {
 };
 const day = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 // The website address is not fixed yet, so the app shares the code itself.
-export const shareCode = (code: string) => Share.share({ message: `Join DataInvest. When you register, choose "Yes, I have an agent code" and enter my registration code: ${code}` });
+export const shareCode = (code: string) => Share.share({ message: `Join DataNexaPro. When you register, choose "Yes, I have an agent code" and enter my registration code: ${code}` });
 
 export default function AgentHome() {
   const p = useLoad<Prof>('/agent/profile');

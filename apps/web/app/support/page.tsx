@@ -47,7 +47,7 @@ export default function Support() {
           {open ? (
             <div style={{ marginTop: 14, borderTop: '2px solid var(--line)', paddingTop: 12 }}>
               <b>{open.reference}</b>
-              {open.messages.map((m) => <div key={m.id} style={{ margin: '8px 0', padding: 10, borderRadius: 10, background: m.fromAdmin ? '#f0f6ff' : '#f8fafc' }}><small style={{ color: 'var(--muted)' }}>{m.fromAdmin ? 'DataInvest' : 'You'} · {niceDate(m.createdAt)}</small><div>{m.message}</div></div>)}
+              {open.messages.map((m) => <div key={m.id} style={{ margin: '8px 0', padding: 10, borderRadius: 10, background: m.fromAdmin ? '#f0f6ff' : '#f8fafc' }}><small style={{ color: 'var(--muted)' }}>{m.fromAdmin ? 'DataNexaPro' : 'You'} · {niceDate(m.createdAt)}</small><div>{m.message}</div></div>)}
               {open.status !== 'CLOSED' ? (
                 <form className="dform" onSubmit={(e) => { e.preventDefault(); void run(async () => { await post(`/support/tickets/${open.id}/messages`, { message: reply }); setOpen(await get(`/support/tickets/${open.id}`)); setReply(''); await l.reload(); }); }}>
                   <label>Reply<input value={reply} onChange={(e) => setReply(e.target.value)} minLength={2} required /></label><button className="btn">Send reply</button>

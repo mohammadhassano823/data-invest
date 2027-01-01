@@ -13,7 +13,7 @@ export default function Team() {
     <Screen>
       <H1>My recruited agents</H1>
       <P dim>Agents who applied using your code. You earn referral commission on their customers.</P>
-      {code ? <Button title="Invite another agent" kind="gold" onPress={() => void Share.share({ message: `Apply to become a DataInvest agent. On the agent application, enter my recruiter code: ${code}` })} /> : null}
+      {code ? <Button title="Invite another agent" kind="gold" onPress={() => void Share.share({ message: `Apply to become a DataNexaPro agent. On the agent application, enter my recruiter code: ${code}` })} /> : null}
       <ErrorText>{l.error}</ErrorText>
       {l.data?.length === 0 ? <P dim>No recruited agents yet.</P> : null}
       {l.data?.map((r) => (

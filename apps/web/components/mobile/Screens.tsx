@@ -12,7 +12,7 @@ export function Welcome() {
       <div className="m-welcome-photo" />
       <div className="m-welcome-inner">
         <LogoMark size={54} />
-        <h2>DataInvest</h2>
+        <h2>DataNexaPro</h2>
         <p>Invest Today... Prosper Tomorrow</p>
         <div className="m-dots"><i className="on" /><i /><i /></div>
         <button className="m-btn gold">Get Started</button>

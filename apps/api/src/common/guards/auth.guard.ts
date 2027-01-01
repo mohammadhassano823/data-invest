@@ -37,7 +37,7 @@ export class AuthGuard implements CanActivate {
     const cookieToken = bearer ? undefined : readCookie(req, AT_COOKIE);
     const token = bearer ?? cookieToken;
     if (cookieToken && !['GET', 'HEAD', 'OPTIONS'].includes(req.method) && req.headers['x-requested-with'] !== 'datainvest') {
-      throw new ForbiddenException({ code: 'CSRF', message: 'This request did not come from the DataInvest website.' });
+      throw new ForbiddenException({ code: 'CSRF', message: 'This request did not come from the DataNexaPro website.' });
     }
     if (!token) throw new UnauthorizedException({ code: 'NOT_LOGGED_IN', message: 'Please log in to continue.' });
 

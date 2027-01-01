@@ -8,7 +8,7 @@ export default function SiteHeader() {
   const path = usePathname();
   return (
     <header className="site-nav">
-      <Link href="/" aria-label="DataInvest home"><Logo size={36} /></Link>
+      <Link href="/" aria-label="DataNexaPro home"><Logo size={36} /></Link>
       <nav aria-label="Main">
         {navLinks.map(([href, label]) => (
           <Link key={href} href={href} className={path === href ? 'active' : ''}>{label}</Link>

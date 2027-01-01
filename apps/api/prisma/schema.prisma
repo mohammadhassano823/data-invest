@@ -1,4 +1,4 @@
-// DataInvest database schema.
+// DataNexaPro database schema.
 // Source: "Investment Platform master build requirements" (sections 3-7).
 // Rules enforced at database level (see migrations/_immutable.sql):
 //   - ledger lines, audit log, status history, accepted terms, plan versions are append-only

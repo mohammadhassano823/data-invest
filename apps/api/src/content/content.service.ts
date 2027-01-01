@@ -318,7 +318,7 @@ export class ContentService {
   }
   async testEmail(userId: string) {
     const u = await this.prisma.user.findUniqueOrThrow({ where: { id: userId } });
-    const ok = await this.mail.send(u.email, 'DataInvest test email', 'This is a test email. If you can read it, email sending works.');
+    const ok = await this.mail.send(u.email, 'DataNexaPro test email', 'This is a test email. If you can read it, email sending works.');
     if (!ok) this.log.warn('Test email failed');
     return { sent: ok, to: u.email.replace(/^(.).*(@.*)$/, '$1***$2') };
   }

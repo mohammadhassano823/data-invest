@@ -7,7 +7,7 @@ import SiteBanner from '@/components/site/SiteBanner';
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'] });
 
 export const metadata: Metadata = {
-  title: 'DataInvest – Invest Today, Prosper Tomorrow',
+  title: 'DataNexaPro – Invest Today, Prosper Tomorrow',
   description: 'Your trusted investment platform.',
 };
 

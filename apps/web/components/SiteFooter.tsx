@@ -40,7 +40,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} {c?.name || 'DataInvest'}. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {c?.name || 'DataNexaPro'}. All rights reserved.</span>
         <span><b>Risk notice:</b> returns shown are projected and not guaranteed. Investing involves risk, including loss of money.</span>
       </div>
     </footer>

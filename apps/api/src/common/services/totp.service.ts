@@ -21,7 +21,7 @@ export class TotpService {
   constructor(private readonly prisma: PrismaService, private readonly crypto: CryptoService) {}
 
   newSecret() { return b32(randomBytes(20)); }
-  uri(email: string, secret: string) { return `otpauth://totp/DataInvest:${encodeURIComponent(email)}?secret=${secret}&issuer=DataInvest&algorithm=SHA1&digits=6&period=30`; }
+  uri(email: string, secret: string) { return `otpauth://totp/DataNexaPro:${encodeURIComponent(email)}?secret=${secret}&issuer=DataNexaPro&algorithm=SHA1&digits=6&period=30`; }
 
   /** Accepts the current code and one step either side. A code that was already used is refused. */
   async check(secretB32: string, code: string, lastStep: number | null): Promise<number | null> {

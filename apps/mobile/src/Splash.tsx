@@ -15,7 +15,7 @@ export default function Splash({ onDone }: { onDone: () => void }) {
     <View style={{ flex: 1, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center', gap: 18 }}>
       <Animated.View style={{ opacity: o, transform: [{ scale: s }], alignItems: 'center', gap: 16 }}>
         <Image source={require('../assets/logo.png')} style={{ width: 120, height: 120 }} resizeMode="contain" />
-        <Text style={{ color: C.white, fontSize: 28, fontWeight: '800', letterSpacing: 0.5 }}>DataInvest</Text>
+        <Text style={{ color: C.white, fontSize: 28, fontWeight: '800', letterSpacing: 0.5 }}>DataNexaPro</Text>
         <Text style={{ color: '#8FA3C4', fontSize: 14 }}>Data centre investment, in plain sight</Text>
       </Animated.View>
     </View>

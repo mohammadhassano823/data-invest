@@ -47,7 +47,7 @@ export class StatementService {
 
     doc.rect(0, 0, doc.page.width, 70).fill(NAVY);
     doc.rect(0, 70, doc.page.width, 4).fill(GOLD_LIGHT);
-    // the three gold bars of the DataInvest mark
+    // the three gold bars of the DataNexaPro mark
     doc.rect(40, 40, 6, 12).fill(GOLD_LIGHT); doc.rect(49, 32, 6, 20).fill(GOLD_LIGHT); doc.rect(58, 22, 6, 30).fill(GOLD_LIGHT);
     doc.font('Helvetica-Bold').fontSize(20).fillColor('#FFFFFF').text(company, 76, 22);
     doc.font('Helvetica').fontSize(10).fillColor(GOLD_LIGHT).text('Investment statement', 76, 46);

@@ -29,7 +29,7 @@ export const env = {
   smtpUser: process.env.SMTP_USER,
   smtpPass: process.env.SMTP_PASS,
   enquiryTo: process.env.ENQUIRY_TO || process.env.SMTP_USER, // where website contact messages are emailed when no company email is set
-  mailFrom: process.env.MAIL_FROM ?? 'DataInvest <no-reply@datainvest.local>',
+  mailFrom: process.env.MAIL_FROM ?? 'DataNexaPro <no-reply@datainvest.local>',
   s3Endpoint: process.env.S3_ENDPOINT,
   s3Region: process.env.S3_REGION ?? 'ap-southeast-5',
   s3Bucket: process.env.S3_BUCKET ?? 'datainvest-private',

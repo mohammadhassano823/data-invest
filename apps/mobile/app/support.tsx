@@ -32,7 +32,7 @@ export default function Support() {
       <Button title="‹ Back to my messages" kind="ghost" onPress={() => setOpen(null)} />
       <H1>{open.subject}</H1>
       <P dim>{open.reference} · <Badge text={open.status} /></P>
-      {open.messages.map((m) => <Card key={m.id} style={{ backgroundColor: m.fromAdmin ? '#E6F0FF' : C.white }}><Text style={{ fontWeight: '700', color: C.navy }}>{m.fromAdmin ? 'DataInvest team' : 'You'}</Text><P>{m.message}</P><P dim>{new Date(m.createdAt).toLocaleString('en-GB')}</P></Card>)}
+      {open.messages.map((m) => <Card key={m.id} style={{ backgroundColor: m.fromAdmin ? '#E6F0FF' : C.white }}><Text style={{ fontWeight: '700', color: C.navy }}>{m.fromAdmin ? 'DataNexaPro team' : 'You'}</Text><P>{m.message}</P><P dim>{new Date(m.createdAt).toLocaleString('en-GB')}</P></Card>)}
       <ErrorText>{error}</ErrorText>
       {open.status !== 'CLOSED' ? <><Field label="Your reply" value={reply} onChangeText={setReply} multiline /><Button title="Send reply" kind="gold" onPress={sendReply} busy={busy} disabled={reply.trim().length < 2} /></> : <P dim>This conversation is closed. Please open a new request.</P>}
     </Screen>

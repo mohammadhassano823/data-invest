@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "DataInvest",
-    "slug": "datainvest",
+    "name": "DataNexaPro",
+    "slug": "datanexapro",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.datainvest.app"
+      "bundleIdentifier": "com.datanexapro.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.datainvest.app"
+      "package": "com.datanexapro.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -29,8 +29,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "DataInvest needs your photos so you can upload your receipt or ID.",
-          "cameraPermission": "DataInvest needs the camera so you can take a photo of your ID or receipt."
+          "photosPermission": "DataNexaPro needs your photos so you can upload your receipt or ID.",
+          "cameraPermission": "DataNexaPro needs the camera so you can take a photo of your ID or receipt."
         }
       ],
       [
@@ -41,7 +41,7 @@
         }
       ]
     ],
-    "scheme": "datainvest",
+    "scheme": "datanexapro",
     "backgroundColor": "#071B3D",
     "splash": {
       "image": "./assets/splash-icon.png",
