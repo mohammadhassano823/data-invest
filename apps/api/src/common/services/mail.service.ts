@@ -1,3 +1,4 @@
+import { renderEmail } from '../email-template';
 import { Injectable, Logger } from '@nestjs/common';
 import { createTransport, type Transporter } from 'nodemailer';
 import { env } from '../../config/env';
@@ -15,7 +16,7 @@ export class MailService {
   /** Sends one email. Never logs the body (it can hold an OTP), except in the developer TEST_MODE. Failed emails are retried by the queue worker. */
   async send(to: string, subject: string, text: string, replyTo?: string): Promise<boolean> {
     try {
-      await this.transport.sendMail({ from: env.mailFrom, to, subject, text, ...(replyTo ? { replyTo } : {}) });
+      await this.transport.sendMail({ from: env.mailFrom, to, subject, text, html: renderEmail(subject, text), ...(replyTo ? { replyTo } : {}) });
       return true;
     } catch (err) {
       this.log.warn(`Email to a user failed: ${(err as Error).message}`);

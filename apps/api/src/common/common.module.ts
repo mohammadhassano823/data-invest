@@ -8,12 +8,13 @@ import { AccessService } from './services/access.service';
 import { ReferenceService } from './services/reference.service';
 import { TotpService } from './services/totp.service';
 import { SettingsService } from './services/settings.service';
+import { SmsService } from './services/sms.service';
 import { IdempotencyInterceptor } from './interceptors/idempotency.interceptor';
 import { NotificationsService } from '../notifications/notifications.service';
 
 const providers = [
   AccessService, AuditService, CryptoService, MailService, OtpService, RealMoneyService,
-  ReferenceService, SettingsService, TotpService, IdempotencyInterceptor, NotificationsService,
+  ReferenceService, SettingsService, SmsService, TotpService, IdempotencyInterceptor, NotificationsService,
 ];
 
 @Global()

@@ -2,6 +2,7 @@ import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Query, Res
 import { IsBoolean, IsDateString, IsIn, IsOptional, IsString, IsUUID, Matches, MaxLength, MinLength } from 'class-validator';
 import type { Response } from 'express';
 import { ClientIp, CurrentUser, Roles, type AuthUser } from '../common/decorators';
+import { IsRealAccountNumber } from '../common/bank-account';
 import { AuditService } from '../common/services/audit.service';
 import { CryptoService } from '../common/services/crypto.service';
 import { PrismaService } from '../prisma/prisma.service';
@@ -29,7 +30,7 @@ class AssignDto { @IsOptional() @IsUUID() agentId?: string; @IsString() @MinLeng
 class PayoutDto {
   @IsString() @MinLength(2) @MaxLength(80) bankName!: string;
   @IsString() @MinLength(2) @MaxLength(120) holderName!: string;
-  @Matches(/^\d{6,20}$/, { message: 'Enter the account number using digits only.' }) accountNumber!: string;
+  @Matches(/^\d{6,20}$/, { message: 'Enter the account number using digits only.' }) @IsRealAccountNumber() accountNumber!: string;
 }
 
 @Controller('admin')

@@ -18,7 +18,7 @@ type Actor = { id: string; role: Role };
 /** Settings the Super Admin may change from the screen. The money-mode, shares, commission and network switches have their own guarded routes. */
 export const EDITABLE: SettingKey[] = [
   'money.withdrawalMin', 'money.withdrawalMax', 'money.withdrawalFee', 'money.withdrawalProcessingText', 'money.unpaidExpiryHours',
-  'investments.coolingOffDays', 'support.complaintDays', 'system.maintenanceNotice',
+  'plans.dailyHour', 'investments.coolingOffDays', 'support.complaintDays', 'system.maintenanceNotice',
   'company.name', 'company.address', 'company.phone', 'company.email', 'company.officeHours', 'company.mapLink', 'company.registrationNumber', 'company.licenceDetails', 'company.mission',
   'business.activity', 'business.type', 'business.website', 'business.location', 'business.useOfFunds', 'business.howProfitIsMade', 'business.risks',
   'messages.emailFooter', 'messages.otpSubject', 'security.otpMinutes', 'security.otpMaxTries', 'system.minAppVersion',
@@ -38,7 +38,7 @@ export class SupportService {
     return { id: t.id, reference: t.reference, subject: t.subject, category: t.category, status: t.status, dueBy: t.dueBy, overdue: !!t.dueBy && t.status !== 'CLOSED' && t.dueBy < new Date(), createdAt: t.createdAt, updatedAt: t.updatedAt };
   }
 
-  async open(userId: string, d: { subject: string; message: string; category: 'SUPPORT' | 'COMPLAINT'; relatedType?: string; relatedId?: string }) {
+  async open(userId: string, d: { subject: string; message: string; category: 'SUPPORT' | 'COMPLAINT' | 'PAYMENT'; relatedType?: string; relatedId?: string }) {
     const days = await this.settings.get('support.complaintDays');
     const t = await this.prisma.$transaction(async (tx) => {
       const ticket = await tx.supportTicket.create({
@@ -51,14 +51,31 @@ export class SupportService {
     // Tell the person who wrote, and tell every Super Admin (portal, email and phone push).
     const who = await this.prisma.user.findUnique({ where: { id: userId }, select: { email: true, role: true, investor: { select: { fullName: true } }, agent: { select: { fullName: true } } } });
     const name = who?.investor?.fullName ?? who?.agent?.fullName ?? who?.email ?? 'there';
+    const payment = d.category === 'PAYMENT';
     const kind = d.category === 'COMPLAINT' ? 'complaint' : 'request';
-    const reply = `Hello ${name}, your ${kind} ${t.reference} has been received and is in the queue. Our company will contact you as soon as possible.`;
+    const reply = payment
+      ? `Hello ${name}, we have your request ${t.reference}. An admin will message you shortly with the account details to pay into. Please wait for that message before you send any money.`
+      : `Hello ${name}, your ${kind} ${t.reference} has been received and is in the queue. Our company will contact you as soon as possible.`;
     try {
-      await this.notes.notify({ userId, type: 'SUPPORT', title: `Your ${kind} ${t.reference} is in the queue`, message: reply, link: '/support', push: true });
+      await this.notes.notify({ userId, type: 'SUPPORT', title: payment ? `Your payment request ${t.reference} is received` : `Your ${kind} ${t.reference} is in the queue`, message: reply, link: '/support', push: true });
       const admins = await this.prisma.user.findMany({ where: { role: 'SUPER_ADMIN', status: 'ACTIVE' }, select: { id: true } });
-      for (const u of admins) await this.notes.notify({ userId: u.id, type: 'SUPPORT', title: `New ${kind} ${t.reference}`, message: `${name} (${who?.email ?? ''}, ${who?.role ?? ''}) wrote: ${d.subject}. Please open it in the admin portal and reply.`, link: '/admin/support', push: true });
+      for (const u of admins) await this.notes.notify({ userId: u.id, type: 'SUPPORT', title: payment ? `Payment details wanted: ${name}` : `New ${kind} ${t.reference}`, message: `${name} (${who?.email ?? ''}, ${who?.role ?? ''}) ${payment ? 'wants to invest and needs your account details' : 'wrote'}: ${d.subject}. Please open it in the admin portal and reply.`, link: '/admin/support', push: true });
     } catch { /* a notification problem must never lose the complaint itself */ }
     return { ...this.view(t), message: reply };
+  }
+
+  /** The Super Admin starts a private conversation with one investor or agent (for example to send the account to pay into). Only that person can read it. */
+  async adminStart(a: Actor, d: { userId: string; subject: string; message: string }, ip?: string) {
+    const target = await this.prisma.user.findFirst({ where: { OR: [{ id: d.userId }, { investor: { id: d.userId } }], role: { in: ['INVESTOR', 'AGENT'] } }, select: { id: true } });
+    if (!target) throw new NotFoundException({ code: 'NOT_FOUND', message: 'That person was not found.' });
+    const t = await this.prisma.$transaction(async (tx) => {
+      const ticket = await tx.supportTicket.create({ data: { reference: await this.refs.next('TKT', tx), userId: target.id, subject: d.subject, category: 'MESSAGE', status: 'ANSWERED' } });
+      await tx.ticketMessage.create({ data: { ticketId: ticket.id, authorId: a.id, fromAdmin: true, message: d.message } });
+      await this.audit.log({ actorId: a.id, actorRole: a.role, action: 'ADMIN_MESSAGE_SENT', recordType: 'SupportTicket', recordId: ticket.id, ipAddress: ip }, tx);
+      await this.notes.notify({ userId: target.id, type: 'SUPPORT', title: `New message: ${d.subject}`, message: d.message.slice(0, 200), link: '/support', push: true }, tx);
+      return ticket;
+    });
+    return this.view(t);
   }
 
   async mine(userId: string) { return (await this.prisma.supportTicket.findMany({ where: { userId }, orderBy: { updatedAt: 'desc' }, take: 100 })).map((t) => this.view(t)); }
@@ -216,6 +233,7 @@ export class SupportService {
     if (!EDITABLE.includes(key as SettingKey)) throw new BadRequestException({ code: 'NOT_EDITABLE', message: 'This setting cannot be changed here.' });
     if (!reason || reason.trim().length < 5) throw new BadRequestException({ code: 'REASON_REQUIRED', field: 'reason', message: 'Please write why you are changing this.' });
     const def = SETTING_DEFAULTS[key as SettingKey];
+    if (key === 'plans.dailyHour' && (!Number.isInteger(Number(value)) || Number(value) < 0 || Number(value) > 23)) throw new BadRequestException({ code: 'VALIDATION', field: 'value', message: 'Enter an hour from 0 to 23 (Malaysia time). 12 means 12:00 noon.' });
     let v: string | number = value as string | number;
     if (typeof def === 'number') { v = Number(value); if (!Number.isFinite(v) || v < 0 || v > 100_000) throw new BadRequestException({ code: 'VALIDATION', field: 'value', message: 'Enter a number.' }); }
     else if (key.startsWith('money.withdrawal') && key !== 'money.withdrawalProcessingText') { if (!/^\d{1,9}(\.\d{1,2})?$/.test(String(value))) throw new BadRequestException({ code: 'VALIDATION', field: 'value', message: 'Enter an amount like 100.00.' }); v = String(value); }

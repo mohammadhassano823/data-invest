@@ -7,13 +7,14 @@ import { PlansService } from './plans.service';
 export class PublicPlansController {
   constructor(private readonly plans: PlansService) {}
 
-  @Public() @Get()
+  /** Real plans are shown only to people who are logged in. The public website shows an example plan only. */
+  @Get()
   list() { return this.plans.publicList(); }
 
-  @Public() @Get(':id')
+  @Get(':id')
   get(@Param('id', ParseUUIDPipe) id: string) { return this.plans.publicGet(id); }
 
-  @Public() @Post(':id/preview') @HttpCode(200)
+  @Post(':id/preview') @HttpCode(200)
   preview(@Param('id', ParseUUIDPipe) id: string, @Body() dto: PreviewDto) { return this.plans.preview(id, dto); }
 }
 

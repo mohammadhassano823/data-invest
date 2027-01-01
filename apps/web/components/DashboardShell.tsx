@@ -82,6 +82,9 @@ export default function DashboardShell({
         <header className="topbar">
           <h1>{title}</h1>
           <div className="top-right">
+            <a className="bell" href={role === 'SUPER_ADMIN' ? '/admin/support' : '/support'} aria-label="Messages" title="Messages" style={{ position: 'relative', color: 'inherit', marginRight: 6 }}>
+              <Icon name="mail" size={20} />{bell.items.some((n) => !n.read && (n.link === '/support' || n.link === '/admin/support')) ? <i /> : null}
+            </a>
             <span className="bell" style={{ position: 'relative', cursor: 'pointer' }} onClick={() => setOpen((o) => !o)} aria-label="Notifications">
               <Icon name="bell" size={20} />{bell.unread > 0 ? <i /> : null}
               {open ? (
@@ -95,13 +98,13 @@ export default function DashboardShell({
                 </div>
               ) : null}
             </span>
-            <span className="who" style={{ position: 'relative', cursor: 'pointer' }} tabIndex={0} role="button" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)} onBlur={() => setTimeout(() => setMenu(false), 150)}>
+            <span className="who" style={{ position: 'relative', cursor: 'pointer' }} tabIndex={0} role="button" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMenu(false); }}>
               <span className="avatar">{initialsOf(name)}</span>{name}<Icon name="down" size={14} />
               {menu ? (
-                <div className="user-menu" role="menu" onClick={(e) => e.stopPropagation()}>
+                <div className="user-menu" role="menu" onMouseDown={(e) => e.preventDefault()} onClick={(e) => e.stopPropagation()}>
                   <Link href="/" role="menuitem">Home page</Link>
                   <Link href={role === 'SUPER_ADMIN' ? '/admin/settings' : role === 'AGENT' ? '/agent/profile' : '/investor/profile'} role="menuitem">{role === 'SUPER_ADMIN' ? 'Settings' : role === 'AGENT' ? 'My profile' : 'My profile'}</Link>
-                  <a href="#" role="menuitem" onClick={async (e) => { e.preventDefault(); await logout(); router.replace('/login'); }}>Log out</a>
+                  <a href="#" role="menuitem" onClick={(e) => { e.preventDefault(); setMenu(false); void logout().finally(() => { window.location.assign('/login'); }); }}>Log out</a>
                 </div>
               ) : null}
             </span>

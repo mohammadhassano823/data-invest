@@ -13,6 +13,7 @@ export class RealMoneyService {
 
   async status() {
     const switchedOn = (await this.settings.get('system.realMoneyMode')) === true;
+    const staffOtpOn = (await this.settings.get('security.staffLoginOtp')) !== false;
     const today = new Date();
     const docs = await this.prisma.complianceDocument.findMany({ orderBy: { createdAt: 'desc' } });
     const latestByType = new Map<string, (typeof docs)[number]>();
@@ -22,7 +23,7 @@ export class RealMoneyService {
       const d = latestByType.get(t);
       return !d || d.status !== 'APPROVED' || (d.expiresOn !== null && d.expiresOn < today);
     });
-    return { switchedOn, missing, testMode: env.testMode, open: env.testMode || (switchedOn && missing.length === 0) };
+    return { switchedOn, missing, staffOtpOn, testMode: env.testMode, open: env.testMode || (switchedOn && missing.length === 0 && staffOtpOn) };
   }
 
   /** New deposits, investments and withdrawals call this first. */

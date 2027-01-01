@@ -35,7 +35,7 @@ async function activate(token: string, userId: string) {
     await http().post(`/api/admin/plans/${made.id}/publish`).set(A()).expect(200);
     p = await prisma.plan.findFirstOrThrow();
   }
-  const pub = (await http().get(`/api/plans/${p.id}`).expect(200)).body;
+  const pub = (await http().get(`/api/plans/${p.id}`).set(A()).expect(200)).body;
   await fundWallet(app, userId, '500.00');
   const inv = (await http().post('/api/investor/investments').set({ Authorization: `Bearer ${token}` }).set('Idempotency-Key', key()).send({ planId: p.id, planVersionId: pub.versionId, amount: '100.00', acceptTerms: true }).expect(201)).body;
   await http().post(`/api/admin/investments/${inv.id}/approve`).set(A()).expect(200);

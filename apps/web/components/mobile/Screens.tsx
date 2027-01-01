@@ -25,7 +25,7 @@ export function Welcome() {
 export function LoginScreen() {
   return (
     <div className="m-pad">
-      <div className="m-center"><LogoMark size={44} /><h3>Welcome Back!</h3><small>Sign in to your account</small></div>
+      <div className="m-center"><LogoMark size={44} onLight /><h3>Welcome Back!</h3><small>Sign in to your account</small></div>
       <label className="m-field"><Icon name="mail" size={16} /><span>Email Address</span></label>
       <label className="m-field"><Icon name="lock" size={16} /><span>Password</span><Icon name="eye" size={16} /></label>
       <div className="m-row"><span>☑ Remember me</span><b className="link">Forgot?</b></div>

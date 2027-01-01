@@ -118,6 +118,7 @@ export class AuthService {
     });
 
     await this.audit.log({ actorId: user.id, actorRole: 'INVESTOR', action: 'AUTH_REGISTER', recordType: 'User', recordId: user.id, ipAddress: ctx.ip });
+    await this.tellAdmins('New investor registered', `${dto.fullName} created an account. Email: ${user.email}. Phone: ${user.phone}.${agentId ? ' They used an agent registration code.' : ' No agent referred them.'}`, '/admin/investors');
     if (agentId) await this.tellAgent(agentId, 'New customer registered with your code', `${dto.fullName} created an account using your registration code.`, '/agent/investors');
     const otp = await this.otp.issue({ purpose: 'EMAIL_VERIFY', email: user.email, userId: user.id });
     return { message: 'Account created. Enter the 6-digit code we emailed you to verify your email.', referralNote, ...otp };
@@ -221,7 +222,7 @@ export class AuthService {
       }
       return this.startSession(user, ctx);
     }
-    if (isStaff(user.role) && !env.testMode) {
+    if (isStaff(user.role) && !env.testMode && (await this.settings.get('security.staffLoginOtp')) !== false) {
       const otp = await this.otp.issue({ purpose: 'LOGIN', email: user.email, userId: user.id });
       return { otpRequired: true, ...otp };
     }
@@ -373,6 +374,14 @@ export class AuthService {
     try {
       const a = await this.prisma.agent.findUnique({ where: { id: agentId }, select: { userId: true } });
       if (a) await this.notifications.notify({ userId: a.userId, type: 'SYSTEM', title, message, link, push: true });
+    } catch { /* ignore */ }
+  }
+
+  // Every Super Admin is told about a new investor with their name, email and phone. A failure here must never block the sign-up.
+  private async tellAdmins(title: string, message: string, link: string) {
+    try {
+      const admins = await this.prisma.user.findMany({ where: { role: 'SUPER_ADMIN', status: 'ACTIVE' }, select: { id: true } });
+      for (const a of admins) await this.notifications.notify({ userId: a.id, type: 'SYSTEM', title, message, link, push: true, email: true });
     } catch { /* ignore */ }
   }
 

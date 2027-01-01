@@ -15,7 +15,7 @@ function Card({ title, sub, children, size = 56 }: { title: string; sub: string;
     <main className="login-wrap">
       <div className="login-card">
         <div style={{ textAlign: 'left' }}><BackButton className="back-btn dark" /></div>
-        <Link href="/" aria-label="Go to the home page" style={{ display: 'grid', placeItems: 'center' }}><LogoMark size={size} /></Link>
+        <Link href="/" aria-label="Go to the home page" style={{ display: 'grid', placeItems: 'center' }}><LogoMark size={size} onLight /></Link>
         <div style={{ fontSize: 28, fontWeight: 800, marginTop: 6, letterSpacing: -0.5 }}>DataNexaPro</div>
         <h1>{title}</h1>
         <div className="sub">{sub}</div>

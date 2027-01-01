@@ -22,6 +22,15 @@ export default function Deposit() {
   const [bankRef, setBankRef] = useState<Record<string, { ref: string; date: string; file: File | null }>>({});
   const [rowErr, setRowErr] = useState<Record<string, string>>({});
 
+  const [asked, setAsked] = useState<string | null>(null);
+  const [askBusy, setAskBusy] = useState(false);
+  async function askAdmin() {
+    setAskBusy(true); setError(null);
+    try {
+      const r = await post<{ message: string }>('/support/tickets', { subject: amount ? `I want to add RM ${amount}` : 'I want to invest and need the account details', message: amount ? `I want to add RM ${amount} and invest. Please send me the account details to pay into.` : 'I want to invest. Please send me the account details to pay into.', category: 'PAYMENT' });
+      setAsked(r.message);
+    } catch (x) { setError(x instanceof Error ? x.message : 'Could not send your request.'); } finally { setAskBusy(false); }
+  }
   const method = methods.data?.find((m) => m.id === (methodId || methods.data?.[0]?.id));
 
   async function create(e: React.FormEvent) {
@@ -49,6 +58,16 @@ export default function Deposit() {
       <div className="grid-2">
         <section className="panel page-stack">
           <h2>Add money by bank transfer</h2>
+          <div style={{ background: '#F3F7FF', border: '1px solid #D6E4FF', borderRadius: 12, padding: 14 }}>
+            <b>How it works</b>
+            <ol style={{ margin: '8px 0 10px 18px', padding: 0, lineHeight: 1.6 }}>
+              <li>Press <b>Ask admin for account details</b>. The admin is told and will message you the account to pay into.</li>
+              <li>Read the message (the envelope icon at the top). Send the money to that account only.</li>
+              <li>Come back here, send your bank reference and upload the receipt. The admin checks it and adds the money.</li>
+            </ol>
+            {asked ? <Note>{asked}</Note> : <button className="btn btn-gold" type="button" disabled={askBusy} onClick={askAdmin}>{askBusy ? 'Sending…' : 'Ask admin for account details'}</button>}
+            <div style={{ fontSize: 12, color: '#5B6B86', marginTop: 8 }}>Only pay into account details that you received from the admin here in your messages. Never pay anyone who asks you on WhatsApp or phone to use a different account.</div>
+          </div>
           {methods.busy && !methods.data ? <Spinner /> : null}
           {methods.data?.length === 0 ? <Empty>Deposits are not open yet.</Empty> : null}
           {method ? (

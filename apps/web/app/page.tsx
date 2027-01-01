@@ -3,7 +3,7 @@ import { Icon } from '@/components/Icons';
 import Logo from '@/components/Logo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import PlanCards from '@/components/PlanCards';
+import ExamplePlans from '@/components/ExamplePlans';
 import CmsSections from '@/components/site/CmsSections';
 
 const stats = [
@@ -50,8 +50,8 @@ export default function Home() {
       <section className="plans" id="plans">
         <div className="plans-inner">
           <h2>Our Investment Plans</h2>
-          <p className="sub">Choose the best plan that suits your investment goals</p>
-          <PlanCards limit={3} />
+          <p className="sub">These are examples to help you learn. Our real plans change every day and are shown inside your own dashboard.</p>
+          <ExamplePlans limit={3} />
         </div>
       </section>
 

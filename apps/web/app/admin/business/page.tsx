@@ -36,7 +36,7 @@ export default function BusinessAccounts() {
         <div className="kv"><div><span>Income</span><b>{rm(s.total.income)}</b></div><div><span>Costs</span><b>{rm(s.total.expenses)}</b></div><div><span>Losses</span><b className="lossc">{rm(s.total.losses)}</b></div><div className="total"><span>Net profit or loss</span><Net t={s.total} /></div></div>
       </section> : null}
 
-      {s?.units.length === 0 ? <Empty>No business unit yet. Add the first one below (for example your data centre).</Empty> : s?.units.map((x) => (
+      {s?.units.length === 0 ? <Empty>No business unit yet. Add the first one below (for example your main business).</Empty> : s?.units.map((x) => (
         <section className="panel" key={x.id} style={{ marginBottom: 16 }}>
           <h2>{x.name} <Pill text={x.mode} /> {!x.active ? <Pill text="INACTIVE" /> : null}</h2>
           <small style={{ color: 'var(--muted)' }}>{[x.location, x.website, x.description].filter(Boolean).join(' · ')}</small>
@@ -50,7 +50,7 @@ export default function BusinessAccounts() {
       <div className="grid-2">
         <section className="panel page-stack">
           <h2>Add a business unit</h2>
-          <Field label="Name" required><input value={u.name} onChange={(x) => setU({ ...u, name: x.target.value })} placeholder="Data centre, Kuala Lumpur" /></Field>
+          <Field label="Name" required><input value={u.name} onChange={(x) => setU({ ...u, name: x.target.value })} placeholder="Business name, Kuala Lumpur" /></Field>
           <Field label="Type" required><select value={u.mode} onChange={(x) => setU({ ...u, mode: x.target.value })}><option value="OFFLINE">Offline (a physical place)</option><option value="ONLINE">Online (hosting, cloud, services)</option></select></Field>
           <Field label="What it does"><textarea rows={2} value={u.description} onChange={(x) => setU({ ...u, description: x.target.value })} /></Field>
           <Field label="Location"><input value={u.location} onChange={(x) => setU({ ...u, location: x.target.value })} /></Field>

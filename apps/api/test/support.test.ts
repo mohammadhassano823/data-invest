@@ -21,7 +21,7 @@ beforeEach(async () => { await resetDb(prisma); await seedBasics(prisma); await 
 async function activeInvestment() {
   const made = (await http().post('/api/admin/plans').set(A()).send(planBody({ startRule: 'FIXED_DATE', fixedStartDate: '2026-12-15' })).expect(201)).body;
   await http().post(`/api/admin/plans/${made.id}/publish`).set(A()).expect(200);
-  const pub = (await http().get(`/api/plans/${made.id}`).expect(200)).body;
+  const pub = (await http().get(`/api/plans/${made.id}`).set(A()).expect(200)).body;
   await fundWallet(app, U.investorUserId, '500.00');
   const inv = (await http().post('/api/investor/investments').set(I()).set('Idempotency-Key', key()).send({ planId: made.id, planVersionId: pub.versionId, amount: '100.00', acceptTerms: true }).expect(201)).body;
   await http().post(`/api/admin/investments/${inv.id}/approve`).set(A()).expect(200);
@@ -42,6 +42,23 @@ describe('support, reports, cooling-off, books check, settings, personal data', 
     await http().post(`/api/admin/tickets/${t.id}/close`).set(A()).expect(200);
     await http().post(`/api/support/tickets/${t.id}/messages`).set(I()).send({ message: 'one more thing' }).expect(409);
     await http().get('/api/admin/tickets').set(I()).expect(403);
+  });
+
+  it('an investor can ask for payment details: the admin is told, the investor is told to wait, and the admin can message one person privately', async () => {
+    const t = (await http().post('/api/support/tickets').set(I()).send({ subject: 'I want to invest RM 500', message: 'Please send me the account to pay into.', category: 'PAYMENT' }).expect(201)).body;
+    expect(t.message).toContain('An admin will message you shortly');
+    const adminNotes = (await http().get('/api/notifications').set(A()).expect(200)).body.items as { title: string }[];
+    expect(adminNotes.some((x) => x.title.startsWith('Payment details wanted'))).toBe(true);
+    await http().post(`/api/admin/tickets/${t.id}/reply`).set(A()).send({ message: 'Please pay into Maybank 5142 8830 7719, name DataNexaPro.' }).expect(200);
+    const thread = (await http().get(`/api/support/tickets/${t.id}`).set(I()).expect(200)).body;
+    expect(thread.messages.some((m: { fromAdmin: boolean; message: string }) => m.fromAdmin && m.message.includes('Maybank'))).toBe(true);
+    // an agent cannot use the payment request, and a private admin message reaches only its owner
+    const other = await addInvestor(prisma, http, 'p@example.com', '+60111444555');
+    const started = (await http().post('/api/admin/tickets/new').set(A()).send({ userId: U.investorUserId, subject: 'Account to pay into', message: 'Hello, please pay into the account below.' }).expect(200)).body;
+    expect(started.reference).toMatch(/^TKT-/);
+    await http().get(`/api/support/tickets/${started.id}`).set({ Authorization: `Bearer ${other.token}` }).expect(404);
+    expect((await http().get(`/api/support/tickets/${started.id}`).set(I()).expect(200)).body.messages[0].fromAdmin).toBe(true);
+    await http().post('/api/admin/tickets/new').set(I()).send({ userId: U.investorUserId, subject: 'Hack', message: 'Hello hello' }).expect(403);
   });
 
   it('a monthly report uses real figures, is published once, and cannot be changed afterwards', async () => {

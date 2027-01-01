@@ -1,15 +1,16 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
-import { IsBoolean, IsDefined, IsIn, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
+import { Body, Controller, ForbiddenException, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
+import { IsBoolean, IsDefined, IsIn, IsOptional, IsString, IsUUID, Matches, MaxLength, MinLength } from 'class-validator';
 import { ClientIp, CurrentUser, Roles, type AuthUser } from '../common/decorators';
 import { SupportService } from './support.service';
 
 class OpenDto {
   @IsString() @MinLength(3) @MaxLength(150) subject!: string;
   @IsString() @MinLength(5) @MaxLength(4000) message!: string;
-  @IsIn(['SUPPORT', 'COMPLAINT']) category!: 'SUPPORT' | 'COMPLAINT';
+  @IsIn(['SUPPORT', 'COMPLAINT', 'PAYMENT']) category!: 'SUPPORT' | 'COMPLAINT' | 'PAYMENT';
   @IsOptional() @IsString() @MaxLength(40) relatedType?: string;
   @IsOptional() @IsString() @MaxLength(60) relatedId?: string;
 }
+class StartDto { @IsUUID() userId!: string; @IsString() @MinLength(3) @MaxLength(150) subject!: string; @IsString() @MinLength(2) @MaxLength(4000) message!: string; }
 class MsgDto { @IsString() @MinLength(2) @MaxLength(4000) message!: string; }
 class ReportDto { @IsString() @MinLength(3) @MaxLength(150) title!: string; @IsString() @MinLength(10) @MaxLength(8000) summary!: string; }
 class SettingDto { @IsString() key!: string; @IsDefined() value!: string | number; @IsString() @MinLength(5) @MaxLength(300) reason!: string; }
@@ -20,7 +21,10 @@ const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 @Controller()
 export class SupportController {
   constructor(private readonly s: SupportService) {}
-  @Post('support/tickets') open(@CurrentUser() u: AuthUser, @Body() d: OpenDto) { return this.s.open(u.id, d); }
+  @Post('support/tickets') open(@CurrentUser() u: AuthUser, @Body() d: OpenDto) {
+    if (d.category === 'PAYMENT' && u.role !== 'INVESTOR') throw new ForbiddenException({ code: 'INVESTORS_ONLY', message: 'Only investors can ask for payment details.' });
+    return this.s.open(u.id, d);
+  }
   @Get('support/tickets') mine(@CurrentUser() u: AuthUser) { return this.s.mine(u.id); }
   @Get('support/tickets/:id') one(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.s.thread(id, u.id); }
   @Post('support/tickets/:id/messages') @HttpCode(200) reply(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body() d: MsgDto) { return this.s.reply(id, u, d.message, false); }
@@ -38,6 +42,7 @@ export class SupportController {
 export class AdminSupportController {
   constructor(private readonly s: SupportService) {}
   @Get('tickets') list(@Query('status') status?: string, @Query('category') category?: string) { return this.s.adminList(status, category); }
+  @Post('tickets/new') @HttpCode(200) start(@CurrentUser() u: AuthUser, @Body() d: StartDto, @ClientIp() ip: string) { return this.s.adminStart(u, d, ip); }
   @Get('tickets/:id') one(@Param('id', ParseUUIDPipe) id: string) { return this.s.thread(id, null); }
   @Post('tickets/:id/reply') @HttpCode(200) reply(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string, @Body() d: MsgDto) { return this.s.reply(id, u, d.message, true); }
   @Post('tickets/:id/close') @HttpCode(200) close(@CurrentUser() u: AuthUser, @Param('id', ParseUUIDPipe) id: string) { return this.s.close(id, u); }

@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { C } from '../src/theme';
 import { useState } from 'react';
 import { Screen, Button, ErrorText, Field, P } from '../src/ui';
@@ -30,7 +30,7 @@ export default function Login() {
   return (
     <Screen>
       <View style={{ alignItems: 'center', gap: 6, marginTop: 10, marginBottom: 6 }}>
-        <View style={{ backgroundColor: C.gold, borderRadius: 16, width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}><Text style={{ color: C.navy, fontWeight: '900', fontSize: 22 }}>DI</Text></View>
+        <Image source={require('../assets/logo-light.png')} style={{ width: 96, height: 96 }} resizeMode="contain" />
         <Text style={{ fontSize: 26, fontWeight: '800', color: C.navy }}>{who === 'Welcome back' ? 'Welcome Back!' : who}</Text>
         <Text style={{ color: C.steel }}>Sign in to your account</Text>
       </View>

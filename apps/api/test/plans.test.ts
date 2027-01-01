@@ -30,10 +30,12 @@ describe('plans', () => {
 
   it('a draft is hidden; publishing makes it visible with correct figures', async () => {
     const plan = await create();
-    expect((await http().get('/api/plans').expect(200)).body).toHaveLength(0);
-    await http().get(`/api/plans/${plan.id}`).expect(404);
+    await http().get('/api/plans').expect(401); // the real plans are only for people who are logged in
+    await http().get(`/api/plans/${plan.id}`).expect(401);
+    expect((await http().get('/api/plans').set('Authorization', `Bearer ${admin}`).expect(200)).body).toHaveLength(0);
+    await http().get(`/api/plans/${plan.id}`).set('Authorization', `Bearer ${admin}`).expect(404);
     await publish(plan.id);
-    const list = (await http().get('/api/plans').expect(200)).body;
+    const list = (await http().get('/api/plans').set('Authorization', `Bearer ${admin}`).expect(200)).body;
     expect(list).toHaveLength(1);
     expect(list[0]).toMatchObject({ name: 'Daily Profit Plan', exampleProfit: '80.00', exampleTotal: '180.00' });
   });
@@ -41,7 +43,7 @@ describe('plans', () => {
   it('the preview matches the client example: RM 100 from 15 Dec 2026 matures 12 Jan 2027', async () => {
     const plan = await create();
     await publish(plan.id);
-    const r = (await http().post(`/api/plans/${plan.id}/preview`).send({ amount: '100.00', startDate: '2026-12-15' }).expect(200)).body;
+    const r = (await http().post(`/api/plans/${plan.id}/preview`).set('Authorization', `Bearer ${admin}`).send({ amount: '100.00', startDate: '2026-12-15' }).expect(200)).body;
     expect(r).toMatchObject({ amount: '100.00', totalProfit: '80.00', totalReturn: '180.00', startDate: '2026-12-15', maturityDate: '2027-01-12', totalDays: 28 });
     expect(r.schedule).toEqual([{ number: 1, dueDate: '2027-01-12', profit: '80.00', principal: '100.00' }]);
   });
@@ -60,7 +62,7 @@ describe('plans', () => {
   it('refuses an amount outside the plan limits', async () => {
     const plan = await create();
     await publish(plan.id);
-    const r = await http().post(`/api/plans/${plan.id}/preview`).send({ amount: '150.00' }).expect(422);
+    const r = await http().post(`/api/plans/${plan.id}/preview`).set('Authorization', `Bearer ${admin}`).send({ amount: '150.00' }).expect(422);
     expect(r.body.code).toBe('AMOUNT_OUT_OF_RANGE');
   });
 
@@ -77,10 +79,10 @@ describe('plans', () => {
     expect(next.versions.map((x: { version: number }) => x.version)).toEqual([2, 1]);
     await http().patch(`/api/admin/plans/${plan.id}/draft`).set('Authorization', `Bearer ${admin}`).send(planBody({ roiPercent: '90' })).expect(200);
     // Investors still see version 1 until version 2 is published.
-    let r = (await http().post(`/api/plans/${plan.id}/preview`).send({ amount: '100.00' }).expect(200)).body;
+    let r = (await http().post(`/api/plans/${plan.id}/preview`).set('Authorization', `Bearer ${admin}`).send({ amount: '100.00' }).expect(200)).body;
     expect(r.totalProfit).toBe('80.00');
     await publish(plan.id);
-    r = (await http().post(`/api/plans/${plan.id}/preview`).send({ amount: '100.00' }).expect(200)).body;
+    r = (await http().post(`/api/plans/${plan.id}/preview`).set('Authorization', `Bearer ${admin}`).send({ amount: '100.00' }).expect(200)).body;
     expect(r.totalProfit).toBe('90.00');
   });
 
@@ -95,7 +97,7 @@ describe('plans', () => {
     const plan = await create();
     await publish(plan.id);
     await http().post(`/api/admin/plans/${plan.id}/status`).set('Authorization', `Bearer ${admin}`).send({ status: 'PAUSED', reason: 'Checking numbers' }).expect(200);
-    expect((await http().get('/api/plans').expect(200)).body).toHaveLength(0);
+    expect((await http().get('/api/plans').set('Authorization', `Bearer ${admin}`).expect(200)).body).toHaveLength(0);
     const actions = (await prisma.auditLog.findMany({ select: { action: true } })).map((a) => a.action);
     expect(actions).toEqual(expect.arrayContaining(['PLAN_CREATED', 'PLAN_PUBLISHED', 'PLAN_STATUS_CHANGED']));
   });
@@ -117,6 +119,19 @@ describe('daily plans (12:00 noon Malaysia time)', () => {
     await http().post(`/api/admin/plans/${p.id}/daily-copy`).set('Authorization', `Bearer ${investor}`).send({}).expect(403);
   });
 
+  it('lets the admin change the daily opening hour in settings, and rejects a bad hour', async () => {
+    const p = await create();
+    const set = (value: unknown) => http().post('/api/admin/settings').set('Authorization', `Bearer ${admin}`).send({ key: 'plans.dailyHour', value, reason: 'Client wants a different time' });
+    await set(25).expect(400);
+    await set(15).expect(200);
+    try {
+      const r = (await http().post(`/api/admin/plans/${p.id}/daily-copy`).set('Authorization', `Bearer ${admin}`).send({ day: '2099-04-10' }).expect(200)).body;
+      const v = await prisma.planVersion.findFirstOrThrow({ where: { planId: r.id } });
+      expect(v.opensAt?.toISOString()).toBe('2099-04-10T07:00:00.000Z'); // 15:00 in Malaysia
+      expect(v.closesAt?.toISOString()).toBe('2099-04-11T07:00:00.000Z');
+    } finally { await set(12).expect(200); }
+  });
+
   it('opens a scheduled plan at its start time and closes it at its end time, and a closed plan is not offered', async () => {
     const { JobsService } = await import('../src/jobs/jobs.service');
     const jobs = app.get(JobsService);
@@ -134,7 +149,7 @@ describe('daily plans (12:00 noon Malaysia time)', () => {
     expect(await status(early.id)).toBe('SCHEDULED'); // before 12:00 it stays closed
     expect(await status(live.id)).toBe('ACTIVE');
     expect(await status(old.id)).toBe('CLOSED');
-    const shown = (await http().get('/api/plans').expect(200)).body.map((x: { name: string }) => x.name);
+    const shown = (await http().get('/api/plans').set('Authorization', `Bearer ${admin}`).expect(200)).body.map((x: { name: string }) => x.name);
     expect(shown).toEqual(['Live']);
   });
 });

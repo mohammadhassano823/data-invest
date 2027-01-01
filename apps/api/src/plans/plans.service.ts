@@ -4,6 +4,7 @@ import type { PlanVersion } from '../generated/prisma/client';
 import type { Role } from '../generated/prisma/enums';
 import { rm } from '../common/money';
 import { AuditService } from '../common/services/audit.service';
+import { SettingsService } from '../common/services/settings.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../storage/storage.service';
 import type { PlanDto, PreviewDto } from './plans.dto';
@@ -38,7 +39,7 @@ export function versionView(v: PlanVersion) {
 
 @Injectable()
 export class PlansService {
-  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService, private readonly storage: StorageService) {}
+  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService, private readonly storage: StorageService, private readonly settings: SettingsService) {}
 
   // ───────── checks shared by create and update ─────────
   private check(dto: PlanDto) {
@@ -199,16 +200,18 @@ export class PlansService {
   }
 
   /**
-   * Daily plan: copies a plan as a draft that opens at 12:00 noon Malaysia time on the chosen day and closes at 12:00 noon the next day.
+   * Daily plan: copies a plan as a draft that opens at the daily hour (setting plans.dailyHour, default 12:00 noon Malaysia time) on the chosen day and closes at the same hour the next day.
    * Malaysia has no daylight saving (UTC+8), so noon is 04:00 UTC. The admin still reviews and publishes it.
    */
   async dailyCopy(planId: string, day: string | undefined, actor: { id: string; role: Role }, ip?: string) {
+    const hourSetting = Number(await this.settings.get('plans.dailyHour'));
+    const hour = Number.isInteger(hourSetting) && hourSetting >= 0 && hourSetting <= 23 ? hourSetting : 12;
     const klNow = new Date(Date.now() + 8 * 3_600_000);
     const klToday = klNow.toISOString().slice(0, 10);
-    const chosen = day ?? (klNow.getUTCHours() >= 12 ? new Date(klNow.getTime() + 86_400_000).toISOString().slice(0, 10) : klToday);
+    const chosen = day ?? (klNow.getUTCHours() >= hour ? new Date(klNow.getTime() + 86_400_000).toISOString().slice(0, 10) : klToday);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(chosen) || Number.isNaN(Date.parse(`${chosen}T00:00:00Z`))) throw new BadRequestException({ code: 'VALIDATION', field: 'day', message: 'Choose a valid date.' });
     if (chosen < klToday) throw new BadRequestException({ code: 'VALIDATION', field: 'day', message: 'The day cannot be in the past.' });
-    const opensAt = new Date(`${chosen}T04:00:00.000Z`);
+    const opensAt = new Date(Date.parse(`${chosen}T00:00:00.000Z`) + (hour - 8) * 3_600_000);
     const closesAt = new Date(opensAt.getTime() + 86_400_000);
     return this.copy(planId, actor, ip, { opensAt, closesAt, label: chosen });
   }

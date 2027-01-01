@@ -29,7 +29,7 @@ export default function About() {
         <div className="two-col">
           <div>
             <h2 className="h2">Who we are</h2>
-            <p className="lead">DataNexaPro is an investment platform built around a data-centre business. You choose a plan, we put the money to work, and you are paid on a date that is fixed on day one.</p>
+            <p className="lead">DataNexaPro is an investment platform. You choose a plan, we put the money to work, and you are paid on a date that is fixed on day one.</p>
             <p className="lead">We believe investing should never feel like guessing. That is why every plan shows the full picture up front, and why every number you see comes from our records, not from a sales page.</p>
             <Link href="/plans" className="btn btn-gold">See our plans <Icon name="arrow" size={15} /></Link>
           </div>

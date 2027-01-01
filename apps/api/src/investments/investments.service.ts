@@ -96,6 +96,15 @@ export class InvestmentsService {
       ] });
       return created;
     });
+    // The Super Admins get the investor's name, email, phone and what they want to invest in.
+    try {
+      const who = await this.prisma.user.findUnique({ where: { id: userId }, select: { email: true, phone: true, investor: { select: { fullName: true } } } });
+      const admins = await this.prisma.user.findMany({ where: { role: 'SUPER_ADMIN', status: 'ACTIVE' }, select: { id: true } });
+      const name = who?.investor?.fullName ?? who?.email ?? 'An investor';
+      for (const a of admins) {
+        await this.notes.notify({ userId: a.id, type: 'INVESTMENT', title: `${name} wants to invest RM ${rm(inv.amount)}`, message: `${name}. Email: ${who?.email ?? ''}. Phone: ${who?.phone ?? ''}. Plan: ${v.name}. Amount: RM ${rm(inv.amount)}. Reference: ${inv.reference}. Please check the payment and approve.`, link: '/admin/approvals', push: true, email: true });
+      }
+    } catch { /* a notification problem must never lose the investment */ }
     return this.view(inv);
   }
 

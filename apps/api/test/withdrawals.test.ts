@@ -29,7 +29,7 @@ const clearOtp = () => prisma.otpCode.deleteMany();
 
 async function verifiedBank() {
   await http().post('/api/investor/bank-accounts/otp').set(I()).expect(200);
-  const b = (await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'inv  one', accountNumber: '1122-3344-5566', code: lastOtp(EMAIL) }).expect(201)).body;
+  const b = (await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'inv  one', accountNumber: '5142-8830-7719', code: lastOtp(EMAIL) }).expect(201)).body;
   await http().post(`/api/admin/bank-accounts/${b.id}/verify`).set(A()).send({}).expect(200);
   await clearOtp();
   return b.id as string;
@@ -46,16 +46,22 @@ describe('bank accounts', () => {
   it('needs the email code, the holder name must match the verified identity, number is masked', async () => {
     await http().post('/api/investor/bank-accounts/otp').set(I()).expect(200);
     const code = lastOtp(EMAIL);
-    await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'Someone Else', accountNumber: '11223344', code }).expect(422);
-    await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'Inv One', accountNumber: '11223344', code: '000000' }).expect(400);
-    const b = (await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'Inv One', accountNumber: '11223344', code }).expect(201)).body;
-    expect(b).toMatchObject({ accountNumber: '•••• 3344', status: 'PENDING' });
-    expect(JSON.stringify((await http().get('/api/investor/bank-accounts').set(I()).expect(200)).body)).not.toContain('1122');
+    await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'Someone Else', accountNumber: '51428830', code }).expect(422);
+    await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'Inv One', accountNumber: '51428830', code: '000000' }).expect(400);
+    const b = (await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'Inv One', accountNumber: '51428830', code }).expect(201)).body;
+    expect(b).toMatchObject({ accountNumber: '•••• 8830', status: 'PENDING' });
+    expect(JSON.stringify((await http().get('/api/investor/bank-accounts').set(I()).expect(200)).body)).not.toContain('5142');
   });
+  it('refuses account numbers that are obviously made up', async () => {
+    for (const bad of ['1234567890', '11223344', '00000000', '12341234', '9999999999', '98765432']) {
+      await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'Inv One', accountNumber: bad, code: '000000' }).expect(400);
+    }
+  });
+
   it('an unverified account cannot be used for a withdrawal', async () => {
     await fundWallet(app, U.investorUserId, '100.00');
     await http().post('/api/investor/bank-accounts/otp').set(I()).expect(200);
-    const b = (await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'Inv One', accountNumber: '11223344', code: lastOtp(EMAIL) }).expect(201)).body;
+    const b = (await http().post('/api/investor/bank-accounts').set(I()).send({ bankName: 'Maybank', holderName: 'Inv One', accountNumber: '51428830', code: lastOtp(EMAIL) }).expect(201)).body;
     await clearOtp();
     expect((await withdraw(b.id, '50.00')).status).toBe(422);
   });
@@ -72,7 +78,7 @@ describe('withdrawals', () => {
     await http().post(`/api/admin/withdrawals/${w.id}/approve`).set(A()).expect(200);
     await http().post(`/api/admin/withdrawals/${w.id}/processing`).set(A()).expect(200);
     const detail = (await http().get(`/api/admin/withdrawals/${w.id}`).set(A()).expect(200)).body;
-    expect(detail.payTo.accountNumber).toBe('112233445566');
+    expect(detail.payTo.accountNumber).toBe('514288307719');
     await http().post(`/api/admin/withdrawals/${w.id}/paid`).set(A()).send({ paymentReference: 'TRX1', paymentDate: '2026-12-18', proofKey: 'nope' }).expect(400);
     const pay = { paymentReference: 'TRX1', paymentDate: '2026-12-18', proofKey: await proof() };
     await http().post(`/api/admin/withdrawals/${w.id}/paid`).set(A()).send(pay).expect(200);

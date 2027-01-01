@@ -12,6 +12,8 @@ export const SETTING_DEFAULTS = {
   'security.sessionDays': 30,
   'security.adminIps': [] as string[],
   'money.unpaidExpiryHours': 48,
+  /** Hour of the day (Malaysia time, 0-23) at which a daily plan opens and the previous one closes. Default 12 = noon. */
+  'plans.dailyHour': 12,
   'money.withdrawalMin': '0.00',
   'money.withdrawalMax': '0.00',
   'money.withdrawalFee': '0.00',
@@ -24,6 +26,8 @@ export const SETTING_DEFAULTS = {
   'registration.requireAgentCode': true,
   'shares.enabled': false,
   'shares.terms': 'DRAFT. The share terms must be replaced with the approved legal text before launch.',
+  /** Developer only (not in the admin screen). When false, staff log in with email and password alone. Real-money mode stays closed while this is false. */
+  'security.staffLoginOtp': true,
   'system.realMoneyMode': false,
   'system.maintenanceNotice': '',
   'system.minAppVersion': '0.0.0',

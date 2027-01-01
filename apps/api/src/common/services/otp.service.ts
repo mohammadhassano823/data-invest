@@ -4,6 +4,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { CryptoService } from './crypto.service';
 import { MailService } from './mail.service';
 import { SettingsService } from './settings.service';
+import { SmsService } from './sms.service';
 
 const PURPOSE_TEXT: Record<OtpPurpose, string> = {
   EMAIL_VERIFY: 'verify your email address',
@@ -21,6 +22,7 @@ export class OtpService {
     private readonly crypto: CryptoService,
     private readonly mail: MailService,
     private readonly settings: SettingsService,
+    private readonly sms: SmsService,
   ) {}
 
   async issue(params: { purpose: OtpPurpose; email: string; userId?: string }) {
@@ -64,6 +66,11 @@ export class OtpService {
       await this.settings.get('messages.otpSubject'),
       `Your code to ${PURPOSE_TEXT[params.purpose]} is ${code}. It is valid for ${minutes} minutes. Never share this code with anyone.`,
     );
+    // The same code also goes to the phone number on the account (when an SMS service is set up).
+    if (params.userId && this.sms.enabled) {
+      const u = await this.prisma.user.findUnique({ where: { id: params.userId }, select: { phone: true } });
+      if (u?.phone) void this.sms.send(u.phone, `DataNexaPro: your code to ${PURPOSE_TEXT[params.purpose]} is ${code}. Valid ${minutes} minutes. Never share it.`);
+    }
     return { resendAfterSeconds: resendSeconds, validMinutes: minutes };
   }
 

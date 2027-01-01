@@ -17,6 +17,15 @@ export default function Deposit() {
   const [busy, setBusy] = useState(false);
   const [f, setF] = useState<Record<string, { ref: string; date: string; photo: Picked | null }>>({});
   const [rowErr, setRowErr] = useState<Record<string, string>>({});
+  const [asked, setAsked] = useState<string | null>(null);
+  const [askBusy, setAskBusy] = useState(false);
+  async function askAdmin() {
+    setAskBusy(true); setError(null);
+    try {
+      const r = (await post('/support/tickets', { subject: amount ? `I want to add RM ${amount}` : 'I want to invest and need the account details', message: amount ? `I want to add RM ${amount} and invest. Please send me the account details to pay into.` : 'I want to invest. Please send me the account details to pay into.', category: 'PAYMENT' })) as { message: string };
+      setAsked(r.message);
+    } catch (e) { setError(e instanceof Error ? e.message : 'Could not send your request.'); } finally { setAskBusy(false); }
+  }
   const m = methods.data?.[0];
   const cur = (id: string) => f[id] ?? { ref: '', date: '', photo: null };
   const set = (id: string, patch: Partial<{ ref: string; date: string; photo: Picked | null }>) => setF((o) => ({ ...o, [id]: { ...cur(id), ...patch } }));
@@ -39,6 +48,12 @@ export default function Deposit() {
   return (
     <Screen>
       <H1>Add money</H1>
+      <Card>
+        <Text style={{ fontWeight: '800', color: C.navy }}>How it works</Text>
+        <P dim>1. Ask the admin for the account details. 2. Read the admin's message (Messages in Help) and pay only into that account. 3. Come back here, send your bank reference and upload the receipt.</P>
+        {asked ? <P>{asked}</P> : <Button title={askBusy ? 'Sending…' : 'Ask admin for account details'} kind="gold" onPress={askAdmin} disabled={askBusy} />}
+        <P dim>Never pay anyone who asks you on WhatsApp or by phone to use a different account.</P>
+      </Card>
       {!m ? <P dim>Deposits are not open yet.</P> : (
         <Card>
           <Row a="Bank" b={m.bankName} /><Row a="Account name" b={m.accountName} /><Row a="Account number" b={m.accountNumber} />

@@ -25,6 +25,13 @@ export default function InvestorDetail() {
   const [lossFor, setLossFor] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const x = d.data;
+  const [msg, setMsg] = useState({ subject: 'Account to pay into', message: '' });
+  const [msgState, setMsgState] = useState<string | null>(null);
+  async function sendMsg(e: React.FormEvent) {
+    e.preventDefault(); setMsgState(null);
+    try { await post('/admin/tickets/new', { userId: id, subject: msg.subject, message: msg.message }); setMsg({ subject: 'Account to pay into', message: '' }); setMsgState('Sent. The investor has been notified.'); }
+    catch (err) { setMsgState(err instanceof Error ? err.message : 'Could not send.'); }
+  }
 
   async function reveal(bankId: string) {
     if (!confirm('Show the full bank account number? This is written to the audit log with your name.')) return;
@@ -53,6 +60,16 @@ export default function InvestorDetail() {
                 <div><span>Agent</span><b>{x.agent ?? '—'}</b></div><div><span>Joined</span><b>{x.joined}</b></div>
                 <div><span>Wallet available</span><b>{rm(x.wallet.available)}</b></div><div><span>On hold</span><b>{rm(x.wallet.reserved)}</b></div>
               </div>
+            </section>
+            <section className="panel">
+              <h2>Send a private message</h2>
+              <form className="dform" onSubmit={sendMsg}>
+                <label>Subject<input value={msg.subject} onChange={(e) => setMsg({ ...msg, subject: e.target.value })} required minLength={3} /></label>
+                <label>Message<textarea rows={4} value={msg.message} onChange={(e) => setMsg({ ...msg, message: e.target.value })} required minLength={2} placeholder="For example: please send your money to this account…" /></label>
+                {msgState ? <div className="form-note">{msgState}</div> : null}
+                <button className="btn btn-gold" type="submit">Send message</button>
+              </form>
+              <div className="muted" style={{ fontSize: 12, marginTop: 6 }}>Only this investor can read it. They see it under Messages.</div>
             </section>
             <section className="panel">
               <h2>Bank accounts</h2>

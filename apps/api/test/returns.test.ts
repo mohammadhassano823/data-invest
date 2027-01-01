@@ -34,7 +34,7 @@ const receipt = async (amount: string) =>
 async function dueInvestment() {
   const p = (await http().post('/api/admin/plans').set(A()).send(planBody({ startRule: 'FIXED_DATE', fixedStartDate: '2026-12-15' })).expect(201)).body;
   await http().post(`/api/admin/plans/${p.id}/publish`).set(A()).expect(200);
-  const pub = (await http().get(`/api/plans/${p.id}`).expect(200)).body;
+  const pub = (await http().get(`/api/plans/${p.id}`).set(A()).expect(200)).body;
   await fundWallet(app, U.investorUserId, '500.00');
   const inv = (await http().post('/api/investor/investments').set(I()).set('Idempotency-Key', key()).send({ planId: p.id, planVersionId: pub.versionId, amount: '100.00', acceptTerms: true }).expect(201)).body;
   await http().post(`/api/admin/investments/${inv.id}/approve`).set(A()).expect(200);

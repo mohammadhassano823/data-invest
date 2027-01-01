@@ -25,7 +25,7 @@ beforeEach(async () => {
 async function plan(over = {}) {
   const p = (await http().post('/api/admin/plans').set(A()).send(planBody({ startRule: 'FIXED_DATE', fixedStartDate: '2026-12-15', ...over })).expect(201)).body;
   await http().post(`/api/admin/plans/${p.id}/publish`).set(A()).expect(200);
-  const pub = (await http().get(`/api/plans/${p.id}`).expect(200)).body;
+  const pub = (await http().get(`/api/plans/${p.id}`).set(A()).expect(200)).body;
   return { id: p.id as string, versionId: pub.versionId as string };
 }
 const invest = (token: string, p: { id: string; versionId: string }, amount = '100.00', extra = {}) =>

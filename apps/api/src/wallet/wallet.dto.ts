@@ -1,4 +1,5 @@
 import { Transform, Type } from 'class-transformer';
+import { IsRealAccountNumber } from '../common/bank-account';
 import { IsBoolean, IsDateString, IsInt, IsOptional, IsString, IsUUID, Matches, MaxLength, Min, MinLength } from 'class-validator';
 
 const MONEY = /^\d{1,13}(\.\d{1,2})?$/;
@@ -24,7 +25,7 @@ export class PaymentMethodDto {
   @trim() @IsString() @MinLength(2) @MaxLength(80) name!: string;
   @trim() @IsString() @MinLength(2) @MaxLength(80) bankName!: string;
   @trim() @IsString() @MinLength(2) @MaxLength(120) accountName!: string;
-  @trim() @IsString() @MinLength(4) @MaxLength(40) accountNumber!: string;
+  @trim() @IsString() @IsRealAccountNumber() accountNumber!: string;
   @trim() @IsString() @MinLength(5) @MaxLength(1000) instructions!: string;
   @Matches(MONEY, msgMoney) minAmount!: string;
   @Matches(MONEY, msgMoney) maxAmount!: string;
