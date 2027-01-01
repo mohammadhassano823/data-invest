@@ -6,7 +6,7 @@ services:
     runtime: node
     region: singapore
     plan: free
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @datainvest/api exec prisma generate && pnpm --filter @datainvest/api build
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @datainvest/shared build && pnpm --filter @datainvest/api exec prisma generate && pnpm --filter @datainvest/api build
     startCommand: node apps/api/dist/main
     healthCheckPath: /api/health
     envVars:
